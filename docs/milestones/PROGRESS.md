@@ -1,11 +1,11 @@
 # 开发进度
 
-更新日期：2026-12-03（Asia/Shanghai）。M0 的 13 项任务全部 DONE，G0 已通过本机与真实 GitHub Actions 验收。M1 的 18 项任务本机验收通过、远程 CI 验收中；M2–M11 的 239 项仍为 TODO。只依据实际验收更新。
+更新日期：2026-12-03（Asia/Shanghai）。M0 的 13 项任务全部 DONE，G0 已通过本机与真实 GitHub Actions 验收。M1 的 18 项任务全部DONE、G1通过；M2–M11 的 239 项仍为 TODO。只依据实际验收更新。
 
 | 里程碑 | 任务数 | 状态    | 验收记录                                                                      |
 | ------ | -----: | ------- | ----------------------------------------------------------------------------- |
 | M0     |     13 | DONE    | 本机及远程 CI 三作业成功；32 项浏览器通过、3 项受控跳过；证据见 M0-VALIDATION |
-| M1     |     18 | TESTING | 本机构建、35项核心测试、Kotlin5项兼容测试、跨语言门禁通过；远程CI待核验       |
+| M1 | 18 | DONE | 本机及远程CI四作业成功；Core35项/跨语言Fixtures/实际1000块逻辑基准；见M1-VALIDATION |
 | M2     |     20 | TODO    | 未执行                                                                        |
 | M3     |     20 | TODO    | 未执行                                                                        |
 | M4     |     23 | TODO    | 未执行                                                                        |
@@ -46,4 +46,5 @@
 - M1-17–18：人工推导2×2轨迹及独立Python预期，Kotlin最小整数/PRNG/JCS/字段/摘要/进度兼容。根目录 `bash scripts/check-core-fixtures.sh` 实际得到 `TS = Kotlin = Expected`；Kotlin不复制生成器、不执行M7完整命令重放。
 - 实际命令成功：`pnpm install --frozen-lockfile`、`pnpm check`（Vitest36 passed，Core35）、`./gradlew check test assemble --dependency-verification strict --no-daemon`（新增JUnit5/5及既有Ktor回归）、共享Fixtures门禁、`pnpm test:e2e`（32 passed/3既有受控skip/0 failed）。
 - 实际1000块（8:5、25×40）独立逻辑基准：999块组移动P95 0.047ms，1000组单块移动0.058ms，释放+双组合并0.084ms，全1000块同偏移闭包2.643ms，UNDO2.683ms，生成24.265ms。硬件、样本数、原始JSON及并发负载抖动见 [M1-VALIDATION](M1-VALIDATION.md)。不代表渲染/移动真机成绩。
-- M1-01–18暂记TESTING，等待新增core-contract与其他三个远程CI作业的真实结果后再标DONE。M2–M11保持TODO。无核心技术替换或规则修改。
+- 首轮远程CI的几何属性批量测试超过默认5s（9.359s）；仅给该50组测试设30s预算，未降低样本或断言。本机重新 `pnpm check` 成功；修复提交 `43cfc1e07c868b7903208e7c5c0cd340fbc5e8ff` 的 [GitHub Actions 46924615980](https://github.com/TooWhiteT/puzzle/actions/runs/46924615980) 四作业全部成功（frontend/backend/infrastructure/core-contract），G1通过，M1-01–18=DONE。M2–M11保持TODO，无核心技术替换或规则修改。
+- 本次最终验收文档提交仅同步上述已通过CI实现的状态与证据，使用[skip ci]避免重复流水线；不改变产品代码或检查配置。

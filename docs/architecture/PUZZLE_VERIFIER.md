@@ -42,4 +42,4 @@ Kt=0.7+0.6×Tref/(Tref+T)=(13Tref+7T)/(10(Tref+T))。系数万分比整数 c,r�
 ## 异步执行与验收
 Finish 事务冻结日志并建 verification_job。Worker 领取租约，流式读取批次，在事务外 CPU 线程池重放，短事务用执行版本防旧任务写入。资源预算限制命令数、解压大小、CPU 超时、并发；基础设施异常可重试。结算唯一 session_id，首次奖励唯一用户/图/预设，流水/余额/Outbox 同事务。候选 Worker 2–4 并发。
 
-Golden Fixtures：48 组合（4×3×4），再覆盖边界、负数、排序、历史耗尽、随机命令、非法输入及独立预期；A=B=Expected，而非仅两端相同。Vitest/fast-check + JUnit/Kotest。protocol/generator/rule/scoring/hash/verifier 版本独立；保留复核所需实现和日志归档。纯引擎候选 P95：100块/1000命令<100ms，500块/3000<300ms，1000块/10000≤1s；5000块专项。未执行代码及压测，不承诺实测。
+Golden Fixtures：48 组合（4×3×4），再覆盖边界、负数、排序、历史耗尽、随机命令、非法输入及独立预期；A=B=Expected，而非仅两端相同。Vitest/fast-check + JUnit/Kotest。protocol/generator/rule/scoring/hash/verifier 版本独立；保留复核所需实现和日志归档。纯引擎候选 P95：100块/1000命令<100ms，500块/3000<300ms，1000块/10000≤1s；5000块专项。上述完整M7重放及性能尚未实施；M1已通过最小协议兼容，不把其结果宣称为这些重放指标的实测。

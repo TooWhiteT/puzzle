@@ -1,6 +1,6 @@
 # M1 真实验收记录
 
-日期：2026-12-03（Asia/Shanghai）。状态：TESTING；本机验收成功，远程 CI 待核验后再标 DONE。未修改已确认的技术架构、P1–P9 或产品规则；M2–M11 未开始。
+日期：2026-12-03（Asia/Shanghai）。状态：**DONE，G1 PASS**；M1-01–18 的本机及远程CI验收完成。未修改已确认的技术架构、P1–P9 或产品规则；M2–M11 未开始。
 
 ## 交付与逐项证据
 
@@ -44,7 +44,9 @@
 
 本机 Gradle 先显式 `resolveAndLockAll --write-locks --write-verification-metadata sha256` 锁定新模块的编译、JUnit及静态检查配置；最终验收未使用更新锁参数。新增库已被既有校验文件覆盖，未关闭严格校验。浏览器回归使用项目既有 Playwright 流水线和缓存引擎，不新增产品页面或M2交互。
 
-远程 CI：首轮 [46923979456](https://github.com/TooWhiteT/puzzle/actions/runs/46923979456)，提交 `1f901b2efeebfb371d42e1b4a9c5274578d9b5bd`。backend / core-contract / infrastructure 成功；frontend 的50组几何属性测试在共享CI主机耗时9.359s，超过默认5s，未出现断言不一致。已只为该批量用例设置30s预算，保留固定种子、50组样本和全部断言；逻辑基准预算未改变。待修复后的完整四作业通过再记DONE。
+远程 CI：首轮 [46923979456](https://github.com/TooWhiteT/puzzle/actions/runs/46923979456)，提交 `1f901b2efeebfb371d42e1b4a9c5274578d9b5bd`。backend / core-contract / infrastructure 成功；frontend 的50组几何属性测试在共享CI主机耗时9.359s，超过默认5s，未出现断言不一致。已只为该批量用例设置30s预算，保留固定种子、50组样本和全部断言；逻辑基准预算未改变。修复后的验收结果如下。
+
+最终远程 CI：[46924615980](https://github.com/TooWhiteT/puzzle/actions/runs/46924615980)，验收实现提交 `43cfc1e07c868b7903208e7c5c0cd340fbc5e8ff`。frontend / backend / infrastructure / core-contract **四作业全部success**，包含冻结依赖、完整构建/测试、浏览器回归、真实Netty健康HTTP、Compose及三方Fixtures。G1通过，M1-01–18=DONE，无M1阻断项。最终状态文档提交仅引用该已通过CI的实现提交，以[skip ci]避免重复运行，不改变已验收代码。
 
 ## 实际1000块逻辑基准
 

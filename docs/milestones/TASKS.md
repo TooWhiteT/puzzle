@@ -1,6 +1,6 @@
 # 完整任务清单 · 270 项
 
-任务状态按实际验收维护；M0 的 13 项任务与 G0 已通过本机及真实远程 CI 验收；M1 的 18 项本机验收已通过，远程 CI 验收中；M2–M11 仍为 TODO。当前阶段之外不提前实现。候选方案以 DECISIONS 为准。
+任务状态按实际验收维护；M0 的 13 项任务与 G0 已通过本机及真实远程 CI 验收；M1 的 18 项任务已通过本机与远程四作业验收、G1通过；M2–M11 仍为 TODO。当前阶段之外不提前实现。候选方案以 DECISIONS 为准。
 
 ## M0 · 项目初始化与基础工程
 
@@ -33,27 +33,29 @@
 
 | 任务编号 | 开发任务 | 状态 |
 |---|---|---|
-| M1-01 | PuzzleConfig、PuzzleDefinition | TESTING |
-| M1-02 | 定点数坐标与统一几何模型 | TESTING |
-| M1-03 | 方块切割生成器 SquareGenerator | TESTING |
-| M1-04 | 拼块数量计算系统 | TESTING |
-| M1-05 | SharedEdge 与 AdjacencyGraph | TESTING |
-| M1-06 | PuzzleState 状态模型 | TESTING |
-| M1-07 | GroupRegistry 分组管理 | TESTING |
-| M1-08 | GroupOffset 坐标机制 | TESTING |
-| M1-09 | 自由拼图桌 Workspace | TESTING |
-| M1-10 | 自动吸附 SnapSystem | TESTING |
-| M1-11 | 拼块与拼图组合并 | TESTING |
-| M1-12 | Command System 原子命令 | TESTING |
-| M1-13 | 50步撤销及增量补丁 | TESTING |
-| M1-14 | 进度与完成条件计算 | TESTING |
-| M1-15 | 状态序列化与恢复 | TESTING |
-| M1-16 | 强类型事件与 StatePatch | TESTING |
-| M1-17 | 基础 Golden Fixtures | TESTING |
-| M1-18 | Kotlin 最小协议兼容测试 | TESTING |
+| M1-01 | PuzzleConfig、PuzzleDefinition | DONE |
+| M1-02 | 定点数坐标与统一几何模型 | DONE |
+| M1-03 | 方块切割生成器 SquareGenerator | DONE |
+| M1-04 | 拼块数量计算系统 | DONE |
+| M1-05 | SharedEdge 与 AdjacencyGraph | DONE |
+| M1-06 | PuzzleState 状态模型 | DONE |
+| M1-07 | GroupRegistry 分组管理 | DONE |
+| M1-08 | GroupOffset 坐标机制 | DONE |
+| M1-09 | 自由拼图桌 Workspace | DONE |
+| M1-10 | 自动吸附 SnapSystem | DONE |
+| M1-11 | 拼块与拼图组合并 | DONE |
+| M1-12 | Command System 原子命令 | DONE |
+| M1-13 | 50步撤销及增量补丁 | DONE |
+| M1-14 | 进度与完成条件计算 | DONE |
+| M1-15 | 状态序列化与恢复 | DONE |
+| M1-16 | 强类型事件与 StatePatch | DONE |
+| M1-17 | 基础 Golden Fixtures | DONE |
+| M1-18 | Kotlin 最小协议兼容测试 | DONE |
 
 **验收：** 几何覆盖与种子复现；邻接/组唯一；释放吸附；50步撤销；序列化恢复；自由完成；无 UI 依赖；基础 TS/Kotlin 一致；1000块逻辑基准。
 
+
+2026-12-03：M1-01–18=DONE，G1通过；[GitHub Actions 46924615980](https://github.com/TooWhiteT/puzzle/actions/runs/46924615980) 四作业全部成功，验收提交 `43cfc1e07c868b7903208e7c5c0cd340fbc5e8ff`。实际命令、逐项证据、1000块逻辑采样与限制见 [M1-VALIDATION](M1-VALIDATION.md)。
 
 ## M2 · Phaser 4 游戏渲染与基础交互
 

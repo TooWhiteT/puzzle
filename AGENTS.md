@@ -1,7 +1,7 @@
 # AGENTS.md — Puzzle Platform
 
 ## 项目目标与当前状态
-本仓库目标是 V1.0 网页拼图游戏平台。M0 已通过 G0；M1 本机验收通过、远程 CI 验收中，M2–M11 未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；M0 证据见 `docs/milestones/M0-VALIDATION.md`。
+本仓库目标是 V1.0 网页拼图游戏平台。M0 / M1 已通过 G0 / G1；M2–M11 未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；M0 证据见 `docs/milestones/M0-VALIDATION.md`。
 
 M1参数已由用户确认，实施前必读 `protocol/specifications/game-core-v1.md`。切割以完整覆盖原图为硬要求，数量允许近似；不得恢复已取消的数量误差门槛或数量偏差二次确认。M1 已有真实 Core / 最小 Kotlin 兼容模块，不重复创建；最终验收状态与限制见 M1-VALIDATION / PROGRESS。
 

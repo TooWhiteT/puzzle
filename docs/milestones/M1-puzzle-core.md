@@ -22,24 +22,24 @@ PUZZLE_CORE、GAME_RULES、共享协议；先读根 AGENTS 与 docs/DECISIONS.md
 
 | 任务编号 | 开发任务                       | 状态    |
 | -------- | ------------------------------ | ------- |
-| M1-01    | PuzzleConfig、PuzzleDefinition | TESTING |
-| M1-02    | 定点数坐标与统一几何模型       | TESTING |
-| M1-03    | 方块切割生成器 SquareGenerator | TESTING |
-| M1-04    | 拼块数量计算系统               | TESTING |
-| M1-05    | SharedEdge 与 AdjacencyGraph   | TESTING |
-| M1-06    | PuzzleState 状态模型           | TESTING |
-| M1-07    | GroupRegistry 分组管理         | TESTING |
-| M1-08    | GroupOffset 坐标机制           | TESTING |
-| M1-09    | 自由拼图桌 Workspace           | TESTING |
-| M1-10    | 自动吸附 SnapSystem            | TESTING |
-| M1-11    | 拼块与拼图组合并               | TESTING |
-| M1-12    | Command System 原子命令        | TESTING |
-| M1-13    | 50步撤销及增量补丁             | TESTING |
-| M1-14    | 进度与完成条件计算             | TESTING |
-| M1-15    | 状态序列化与恢复               | TESTING |
-| M1-16    | 强类型事件与 StatePatch        | TESTING |
-| M1-17    | 基础 Golden Fixtures           | TESTING |
-| M1-18    | Kotlin 最小协议兼容测试        | TESTING |
+| M1-01    | PuzzleConfig、PuzzleDefinition | DONE |
+| M1-02    | 定点数坐标与统一几何模型       | DONE |
+| M1-03    | 方块切割生成器 SquareGenerator | DONE |
+| M1-04    | 拼块数量计算系统               | DONE |
+| M1-05    | SharedEdge 与 AdjacencyGraph   | DONE |
+| M1-06    | PuzzleState 状态模型           | DONE |
+| M1-07    | GroupRegistry 分组管理         | DONE |
+| M1-08    | GroupOffset 坐标机制           | DONE |
+| M1-09    | 自由拼图桌 Workspace           | DONE |
+| M1-10    | 自动吸附 SnapSystem            | DONE |
+| M1-11    | 拼块与拼图组合并               | DONE |
+| M1-12    | Command System 原子命令        | DONE |
+| M1-13    | 50步撤销及增量补丁             | DONE |
+| M1-14    | 进度与完成条件计算             | DONE |
+| M1-15    | 状态序列化与恢复               | DONE |
+| M1-16    | 强类型事件与 StatePatch        | DONE |
+| M1-17    | 基础 Golden Fixtures           | DONE |
+| M1-18    | Kotlin 最小协议兼容测试        | DONE |
 
 ## Deliverables
 
@@ -59,6 +59,7 @@ PUZZLE_CORE、GAME_RULES、共享协议；先读根 AGENTS 与 docs/DECISIONS.md
 
 ## Completion Report
 
-- 状态：TESTING；M1-01–18 的实现及本机验收已通过，远程 CI 待核验。详见 [M1-VALIDATION](M1-VALIDATION.md)。
-- 验收门禁：G1；建议版本：v0.1.0。
-- 完成后补充变更文件、实际命令、输出摘要、未解决问题及验收证据，更新 TASKS/PROGRESS。
+- 状态：DONE；M1-01–18 的实现、本机和远程四作业验收全部通过；G1通过。逐项证据见 [M1-VALIDATION](M1-VALIDATION.md)。
+- 实际CI：[46924615980](https://github.com/TooWhiteT/puzzle/actions/runs/46924615980)；验收提交 `43cfc1e07c868b7903208e7c5c0cd340fbc5e8ff`。
+- 验收门禁：G1 PASS；Core包版本：v0.1.0。
+- TASKS / PROGRESS 已同步；M2–M11保持TODO。无M1阻断项，Kotlin完整重放、浏览器拼图交互和真机性能按后续阶段交付。
