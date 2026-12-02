@@ -1,10 +1,10 @@
 # 开发进度
 
-更新日期：2026-12-02（Asia/Shanghai）。M0 已完成本机验收：12 DONE、1 TESTING；等待远程 GitHub Actions。M1–M11 的 257 项任务仍为 TODO。只依据实际验收更新。
+更新日期：2026-12-02（Asia/Shanghai）。M0 的 13 项任务全部 DONE，G0 已通过本机与真实 GitHub Actions 验收。M1–M11 的 257 项任务仍为 TODO。只依据实际验收更新。
 
 | 里程碑 | 任务数 | 状态 | 验收记录 |
 |---|---:|---|---|
-| M0 | 13 | TESTING | 本机构建、协议、JUnit、Compose、32 项浏览器测试通过；3 项受控跳过；远程 CI 待运行 |
+| M0 | 13 | DONE | 本机及远程 CI 三作业成功；32 项浏览器通过、3 项受控跳过；证据见 M0-VALIDATION |
 | M1 | 18 | TODO | 未执行 |
 | M2 | 20 | TODO | 未执行 |
 | M3 | 20 | TODO | 未执行 |
@@ -27,6 +27,7 @@
 - M0-01–10、12–13：完成双端独立 Vite/React/TS、Ktor Netty 健康检查、Gradle 多模块及 Convention Plugin、依赖锁和校验、静态检查、bootstrap 协议、开发 Compose 与 Phaser/Worker POC。
 - 实际成功命令：`pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test:e2e`、`./gradlew check test assemble --dependency-verification strict`、真实 Ktor HTTP GET、`bash scripts/check-infra.sh`。
 - 结果：Vitest 1/1、JUnit 4/4、Spectral/Ajv + 4 个独立健康用例；浏览器 32 passed/3 skipped/0 failed，三个真实依赖容器 Healthy。详细环境、命令、初轮失败及修复见 [M0-VALIDATION](M0-VALIDATION.md)。
-- M0-11=TESTING：已建立 3 作业 GitHub Actions；未将本机成功代替远程 CI 成功，G0 尚未整体放行。
+- M0-11=DONE：[GitHub Actions 46895189932](https://github.com/TooWhiteT/puzzle/actions/runs/46895189932)，实现提交 `b8cdac5d0eb0796ae0d78478e9f7bf2c938a0d1e`，frontend/backend/infrastructure 三作业全部成功，包含完整测试、真实 HTTP/Compose 和缓存收尾。此前安装耗时、Firefox 会话目录用户和 pnpm 缓存路径问题已修复并记录。
 - 未变更 D01–D12 或游戏规则。工程落地及 Phaser 类型声明例外见 ADR-005；M1–M11 未提前开始。
-- 后续：运行远程 CI 并记录证据，再将 M0 转为 DONE；下一阶段先确认 M1 必需确定性参数，再从 M1-01 实施。
+- 本机临时 Vite/Netty/浏览器验收进程已停止，开发 Compose 保留运行；启动命令见 README。验收状态文档提交绑定上述已通过 CI 的实现提交，未改变实现或流水线。
+- 后续：下一阶段先确认 M1 必需确定性参数，再从 M1-01 实施；本任务未提前开始 M1。

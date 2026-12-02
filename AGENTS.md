@@ -1,7 +1,7 @@
 # AGENTS.md — Puzzle Platform
 
 ## 项目目标与当前状态
-本仓库目标是 V1.0 网页拼图游戏平台。M0 基础工程已建立，正在执行 G0 验收；M1–M11 未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；M0 证据见 `docs/milestones/M0-VALIDATION.md`。
+本仓库目标是 V1.0 网页拼图游戏平台。M0 的 13 项任务已完成并通过 G0；M1–M11 未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；M0 证据见 `docs/milestones/M0-VALIDATION.md`。
 
 ## 不可违反的约束
 - 玩家端 React + TypeScript + Phaser 4；管理端独立 React+TS；服务端统一 Kotlin+Ktor、Gradle 多模块模块化单体。PostgreSQL、Exposed、Redis、云厂商 OSS、JWT+Refresh、RBAC、Docker Compose。不得擅自更换或增设独立 Node.js 后端。

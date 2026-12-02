@@ -2,7 +2,7 @@
 
 本地优先的网页拼图游戏平台。玩家端 React + TypeScript + Phaser 4，独立 React 管理端，服务端 Kotlin + Ktor 模块化单体。
 
-当前正在验收 **M0 项目初始化与基础工程**。已建立可运行工程，尚未实现拼图玩法、账户或在线业务。逐项状态和真实验收记录见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M0 验收报告](docs/milestones/M0-VALIDATION.md)。M1–M11 仍为 TODO。
+**M0 项目初始化与基础工程已完成，G0 已通过。** 已建立可运行工程，尚未实现拼图玩法、账户或在线业务。[真实 CI](https://github.com/TooWhiteT/puzzle/actions/runs/46895189932) 的三个作业均成功。逐项状态和验收记录见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M0 验收报告](docs/milestones/M0-VALIDATION.md)。M1–M11 仍为 TODO。
 
 ## 工程目录
 

@@ -1,6 +1,6 @@
 # 完整任务清单 · 270 项
 
-任务状态按实际验收维护；M0 本机验收已通过，远程 CI 正在接入；M1–M11 仍为 TODO。当前阶段之外不提前实现。候选方案以 DECISIONS 为准。
+任务状态按实际验收维护；M0 的 13 项任务与 G0 已通过本机及真实远程 CI 验收；M1–M11 仍为 TODO。当前阶段之外不提前实现。候选方案以 DECISIONS 为准。
 
 ## M0 · 项目初始化与基础工程
 
@@ -18,13 +18,13 @@
 | M0-08 | 配置 ESLint、Prettier、ktlint、Detekt | DONE |
 | M0-09 | 创建 OpenAPI、JSON Schema、Fixtures 目录 | DONE |
 | M0-10 | 配置 Docker Compose 开发环境 | DONE |
-| M0-11 | 建立基础 CI 流水线 | TESTING |
+| M0-11 | 建立基础 CI 流水线 | DONE |
 | M0-12 | 编写 README、AGENTS.md、架构 ADR | DONE |
 | M0-13 | Phaser 4、Worker、动态纹理兼容性 POC | DONE |
 
 **验收：** 双端独立启动构建；Ktor 健康检查；PG/Redis Compose；目标浏览器基础纹理与输入；锁定依赖；CI 真实通过。
 
-2026-12-02：本机检查通过；M0-11 等待 GitHub Actions 实际运行。逐项证据见 [M0-VALIDATION](M0-VALIDATION.md)，G0 未在远程 CI 成功前放行。
+2026-12-02：本机检查及 [GitHub Actions 46895189932](https://github.com/TooWhiteT/puzzle/actions/runs/46895189932) 三个作业全部成功，M0-01–13=DONE，G0 通过。验收实现提交为 `b8cdac5d0eb0796ae0d78478e9f7bf2c938a0d1e`。逐项证据及限制见 [M0-VALIDATION](M0-VALIDATION.md)。
 
 
 ## M1 · Puzzle Core 最小可运行版本

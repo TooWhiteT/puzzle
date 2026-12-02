@@ -25,7 +25,7 @@ Git 仓库及前后端骨架、开发环境、CI、共享协议；Phaser 兼容�
 | M0-08 | 配置 ESLint、Prettier、ktlint、Detekt | DONE |
 | M0-09 | 创建 OpenAPI、JSON Schema、Fixtures 目录 | DONE |
 | M0-10 | 配置 Docker Compose 开发环境 | DONE |
-| M0-11 | 建立基础 CI 流水线 | TESTING |
+| M0-11 | 建立基础 CI 流水线 | DONE |
 | M0-12 | 编写 README、AGENTS.md、架构 ADR | DONE |
 | M0-13 | Phaser 4、Worker、动态纹理兼容性 POC | DONE |
 
@@ -42,7 +42,7 @@ Git 仓库及前后端骨架、开发环境、CI、共享协议；Phaser 兼容�
 未锁定的参数见 DECISIONS；POC 未通过时登记 BLOCKED 或提出 ADR，不擅自替换已确认架构。
 
 ## Completion Report
-- 状态：TESTING；12/13 任务已验收，本机构建、测试、HTTP 烟测、Compose 与浏览器 POC 均通过。
-- 验收门禁：G0 待远程 CI；建议版本 milestone/M0 尚未创建为发布标签。
+- 状态：DONE；13/13 任务已验收，本机与远程 CI 的构建、测试、HTTP 烟测、Compose 与浏览器 POC 均通过。
+- 验收门禁：G0 通过；[真实 CI 46895189932](https://github.com/TooWhiteT/puzzle/actions/runs/46895189932)，实现提交 `b8cdac5d0eb0796ae0d78478e9f7bf2c938a0d1e`。建议版本 milestone/M0 尚未创建为发布标签。
 - 逐项交付、实际命令、环境、32 项浏览器通过/3 项受控跳过及限制见 [M0-VALIDATION](M0-VALIDATION.md)。
 - 技术架构及游戏规则未变更；只落地 ADR-005 工程选择。M1–M11 未开始。
