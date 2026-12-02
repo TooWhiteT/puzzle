@@ -1,6 +1,6 @@
 # Game Core v1 · M1 已确认参数基线
 
-日期：2026-12-02。状态：**CONFIRMED，用户已确认参数基线**。P3 按用户修订为完整覆盖原图优先、数量允许近似；P4 无异议，其余项目全部同意。可执行 Schema、实现与 Golden Fixtures 由 M1 对应任务交付，尚未宣称代码或兼容性验收完成。M1 任务仍为 TODO。
+参数确认日期：2026-12-02。状态：**CONFIRMED，用户已确认参数基线**。P3 按用户修订为完整覆盖原图优先、数量允许近似；P4 无异议，其余项目全部同意。2026-12-03 落实 M1 字段与 Schema，验收状态以 TASKS / PROGRESS 和 M1-VALIDATION 为准。
 
 依据：DECISIONS R03/R04/R05/R06/R14，以及 M1 吸附所需的 R07 基础机制。M1 范围是纯 TS 方块生成、自由桌面核心、原子命令/撤销、快照和最小 Kotlin 协议兼容；其余切割、完整规则矩阵和评分按原里程碑实施。
 
@@ -43,7 +43,7 @@ P1–P9 均已确认。P3 的覆盖完整性优先于数量贴合；P4 及其余
 - 极端比例也允许生成较长的矩形格子。仅在数量、数值或几何合法性约束无法满足时返回明确错误；不因数量偏差或格形比例本身失败，不自动裁剪原图。
 - 网格坐标为 `x[i]=roundRatio(i×W,C)`、`y[j]=roundRatio(j×H,R)`，共享边复用同一坐标。数量、网格线及 ID 分配随 generatorVersion 固定。
 
-以下是按择优公式进行的独立有理数枚举，用于说明目标与实际数量的关系，不是已实现或已验收的 M1 Core：
+以下是按择优公式进行的独立有理数枚举；M1 测试验证同一选择结果：
 
 | 图像比例 | 目标 | 行×列 | 实际 |
 | -------- | ---: | ----- | ---: |
@@ -93,6 +93,23 @@ M1 的1000块逻辑基准必须使用实际1000块定义，不能以目标1000�
 
 四规则吸附比例12/8/8/4%、完整辅助矩阵、评分系数/参考时间、正式资格/心跳/断网政策、Voronoi/贝塞尔具体算法、四种初始摆放、数据库与OSS参数仍按原阶段确认。
 
-后续按此基线和 M1 任务编号实施及验证。参数确认不等于实现验收；尚未编写 M1 产品代码、生成 Golden Fixtures 或标记任务为 DONE。
+## M1 可执行字段与边界
+
+[Game Core v1 Schema](../json-schema/core/game-core.v1.schema.json) 固定必填字段、未知字段拒绝、类型和数值范围；跨字段语义由 Core reader 校验。所有范围均为定点单位，没有隐式像素或 LU 换算。M1 只接受 square / free / casual；版本不符拒绝，不做静默迁移。
+
+- 配置：版本、imageId/imageVersion、切割/操作/规则、targetPieceCount、rotationEnabled=false、maxUndoSteps=50、显式 snapDistanceFp、两个种子。configHash 覆盖全部生效字段。
+- 定义：版本、logicalWidth/Height、target/actualPieceCount、rows/columns、pieces、sharedEdges、definitionHash。definition 域排除 definitionHash 自身，包含其余字段。每块含 id、origin、localBounds、area2（正整数十进制串）、有向 boundary 引用、neighborIds、isBorderPiece。边含 id、pieceA/B（外边 B=null）、kind=line、start/end。
+- 方块边 ID：先全部水平边（从上到下、从左到右），再全部竖直边（从上到下、从左到右）；水平起点向右，竖直向下。块路径按上/右/下/左顺时针，后两条 reversed=true。共享边与邻接由定义保存，不依赖遍历顺序重建 ID。
+- 组：id、按数值排序的 pieceIds、单一 offset、anchored=false；组 ID 必须属于成员。state 含 revision 十进制串、sequence、ACTIVE/COMPLETED、groups、tray、workspace、randomState=null。M1 无随机摆放，不产生隐式随机消费。
+- 命令：`MOVE_GROUP {groupId,targetOffset:{x,y}}`（绝对偏移）或 `UNDO`；序号由核心在成功提交时分配。拖拽过程不提交，释放一次 MOVE_GROUP。M1 不开放托盘取放或独立 MERGE/Redo。
+- history：最多50条有序 `{sequence,command,forwardPatch,inversePatch}`；仅有效 MOVE_GROUP 入栈。几何补丁含 upsertGroups、removedGroupIds、workspace、status，不回退 sequence/revision 或累计统计。历史内的原始命令保留夹取前意图。
+- snapshot：protocolVersion/snapshotVersion/hashVersion、definitionHash/configHash、state、history、statistics、historyHash/stateHash。history 域覆盖规范化后的完整有序历史。state 域覆盖 `{protocolVersion,snapshotVersion,hashVersion,definitionHash,configHash,state,historyHash}`。统计独立校验但不进入状态摘要，不代表权威时间或评分。
+- StatePatch：fromRevision/revision/sequence、geometry、undoDepth、statistics、progress；副本检查 revision 和 sequence 连续。progress 为 `{numerator:N-G,denominator:N-1,basisPoints,completed}`，不使用浮点百分比作为完成条件。
+- 无序数组规范化：pieces/sharedEdges/groups/upsertGroups 按 id，pieceIds/neighborIds/removedGroupIds 按数值；boundary、tray、history 保留原序。
+- TS 快照恢复验证全部成员、连通性、桌面/最大边界、托盘单块、完成条件以及全部保留历史的逆向恢复和实际正向事务；全成功才替换。完成实例拒绝后续命令及回滚恢复，新建活动实例可恢复终态快照。
+
+JSON 边界采用整数子集：拒绝重复对象键、非精确整数、超出安全整数的 JSON number、孤立 Unicode 代理项及未知字段；`1.0`/`10e-1` 可精确归一为1，`1.00000000000000001` 拒绝。字符串不做 Unicode 归一化。实现输入解析保护为最大64层、16Mi UTF-16字符，足以容纳 M1 的1000块和50步快照；不将这些工程保护宣称为 M7 正式日志的资源门禁。
+
+基础跨语言命令为 `bash scripts/check-core-fixtures.sh`。Golden 来源及范围见 [Fixtures README](../fixtures/core-v1/README.md)。Kotlin M1 仅兼容字段、精确整数、PRNG、JCS/摘要和基础成员/进度；不执行生成器、吸附命令或历史重放，不作正式成绩校验。完整 Verifier 仍由 M7 交付。
 
 参考：[RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785)、[xoshiro128** 作者参考实现](https://prng.di.unimi.it/xoshiro128starstar.c)。

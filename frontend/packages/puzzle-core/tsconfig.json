@@ -1,0 +1,10 @@
+{
+  "extends": "@puzzle/typescript-config/core.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src/**/*.ts"]
+}

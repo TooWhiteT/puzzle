@@ -1,13 +1,17 @@
 # 共享协议
 
-M0 已建立以下可执行内容：
+已建立以下可执行内容：
 
 - `openapi/health-api.yaml`：三个内部 bootstrap 健康探针及共享 JSON Schema。
 - `openapi/player-api.yaml`、`admin-api.yaml`：独立命名空间骨架，尚无业务接口。
 - `json-schema/bootstrap/health-response.v1.schema.json`：严格健康响应结构。
 - `fixtures/bootstrap/`：人工定义的有效/无效健康响应及 Ktor 共用的预期响应。
-- `specifications/`：算法行为规范入口；M0仅建立目录，后续M1参数现已按用户确认记录为 [Game Core v1](specifications/game-core-v1.md)。
+- `specifications/game-core-v1.md`：已确认的参数、M1精确字段、规范化及摘要载荷。
+- `json-schema/core/game-core.v1.schema.json`：配置、定义、命令、快照、增量补丁的2020-12 Schema。
+- `fixtures/core-v1/`：独立 Python 预期、人工2×2状态轨迹、整数/PRNG/Unicode/JSON/JCS/摘要；来源与范围见目录 README。
 
 在 frontend 下执行 `pnpm protocol:check`：Spectral 检查全部 OpenAPI，Ajv 2020-12 检查 JSON Schema 和独立预期。Ktor `ApplicationTest` 与同一 `health-up.json` 对照；`./gradlew check` 是后端契约门禁。CI 同时执行两者。
 
-此健康契约不等于游戏跨语言Golden Fixtures。M1参数已确认，定义、命令、排序、边界的可执行Schema与基础两端兼容测试尚待M1任务交付；M7扩展到完整重放/哈希/评分。游戏协议、生成器、规则、评分、哈希版本独立；不自动用某一端输出覆盖预期。
+根目录执行 `bash scripts/check-core-fixtures.sh`，逐项确认 `TypeScript = Kotlin = 独立 Expected`。TS 实际执行7条命令并比较8个完整状态，Kotlin M1 做协议读取、基础成员/进度与摘要兼容，不执行生成器或命令重放；完整权威重放/规则/评分仍在 M7。CI 的 core-contract 单独执行三方门禁并保存报告。
+
+游戏协议、生成器、规则、评分、哈希版本独立；不自动用某一端输出覆盖预期。Schema 只描述结构，不能代替全量语义/历史校验；普通摘要不能证明正式成绩可信。

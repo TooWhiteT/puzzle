@@ -24,7 +24,34 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/*.mjs'],
+    files: ['packages/puzzle-core/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['node:*', 'react', 'react-*', 'phaser', 'dexie', '*webcrypto*'] },
+      ],
+      'no-restricted-globals': [
+        'error',
+        'window',
+        'document',
+        'fetch',
+        'indexedDB',
+        'Worker',
+        'Date',
+        'crypto',
+        'process',
+        'Buffer',
+        'console',
+        'setTimeout',
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: 'Pass an explicit seeded source.' },
+      ],
+    },
+  },
+  {
+    files: ['scripts/*.mjs', 'packages/puzzle-core/bench/*.mjs'],
     languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly' } },
   },
 );

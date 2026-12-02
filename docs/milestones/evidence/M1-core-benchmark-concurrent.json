@@ -1,0 +1,58 @@
+{
+  "node": "v24.11.1",
+  "machine": {
+    "cpu": "Apple M2 Pro",
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "24.6.0"
+  },
+  "actualPieceCount": 1000,
+  "rows": 25,
+  "columns": 40,
+  "warmupPerCase": 10,
+  "results": [
+    {
+      "name": "move_group_of_999_in_1000_piece_game",
+      "samples": 1000,
+      "p50Ms": 0.03695900000002439,
+      "p95Ms": 0.04483399999998028,
+      "maxMs": 0.11483300000003283
+    },
+    {
+      "name": "generate_actual_1000",
+      "samples": 50,
+      "p50Ms": 22.624500000000126,
+      "p95Ms": 23.991499999999974,
+      "maxMs": 24.845042000000035
+    },
+    {
+      "name": "move_1000_groups",
+      "samples": 1000,
+      "p50Ms": 0.05020799999988412,
+      "p95Ms": 0.05737500000009277,
+      "maxMs": 0.8085000000000946
+    },
+    {
+      "name": "undo_1000_groups",
+      "samples": 300,
+      "p50Ms": 1.6632920000001832,
+      "p95Ms": 2.405292000000145,
+      "maxMs": 8.076291999999967
+    },
+    {
+      "name": "release_snap_and_pair_merge",
+      "samples": 300,
+      "p50Ms": 0.06375000000025466,
+      "p95Ms": 0.09533299999975497,
+      "maxMs": 0.4520420000003469
+    },
+    {
+      "name": "exact_offset_closure_merge_all_1000",
+      "samples": 30,
+      "p50Ms": 2.134041999999681,
+      "p95Ms": 7.7268340000000535,
+      "maxMs": 9.303625000000466
+    }
+  ],
+  "scope": "Logic only. No renderer, textures, mobile-device FPS, HTTP or Kotlin replay measurements."
+}

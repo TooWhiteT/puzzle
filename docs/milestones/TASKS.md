@@ -1,6 +1,6 @@
 # 完整任务清单 · 270 项
 
-任务状态按实际验收维护；M0 的 13 项任务与 G0 已通过本机及真实远程 CI 验收；M1–M11 仍为 TODO。当前阶段之外不提前实现。候选方案以 DECISIONS 为准。
+任务状态按实际验收维护；M0 的 13 项任务与 G0 已通过本机及真实远程 CI 验收；M1 的 18 项本机验收已通过，远程 CI 验收中；M2–M11 仍为 TODO。当前阶段之外不提前实现。候选方案以 DECISIONS 为准。
 
 ## M0 · 项目初始化与基础工程
 
@@ -33,24 +33,24 @@
 
 | 任务编号 | 开发任务 | 状态 |
 |---|---|---|
-| M1-01 | PuzzleConfig、PuzzleDefinition | TODO |
-| M1-02 | 定点数坐标与统一几何模型 | TODO |
-| M1-03 | 方块切割生成器 SquareGenerator | TODO |
-| M1-04 | 拼块数量计算系统 | TODO |
-| M1-05 | SharedEdge 与 AdjacencyGraph | TODO |
-| M1-06 | PuzzleState 状态模型 | TODO |
-| M1-07 | GroupRegistry 分组管理 | TODO |
-| M1-08 | GroupOffset 坐标机制 | TODO |
-| M1-09 | 自由拼图桌 Workspace | TODO |
-| M1-10 | 自动吸附 SnapSystem | TODO |
-| M1-11 | 拼块与拼图组合并 | TODO |
-| M1-12 | Command System 原子命令 | TODO |
-| M1-13 | 50步撤销及增量补丁 | TODO |
-| M1-14 | 进度与完成条件计算 | TODO |
-| M1-15 | 状态序列化与恢复 | TODO |
-| M1-16 | 强类型事件与 StatePatch | TODO |
-| M1-17 | 基础 Golden Fixtures | TODO |
-| M1-18 | Kotlin 最小协议兼容测试 | TODO |
+| M1-01 | PuzzleConfig、PuzzleDefinition | TESTING |
+| M1-02 | 定点数坐标与统一几何模型 | TESTING |
+| M1-03 | 方块切割生成器 SquareGenerator | TESTING |
+| M1-04 | 拼块数量计算系统 | TESTING |
+| M1-05 | SharedEdge 与 AdjacencyGraph | TESTING |
+| M1-06 | PuzzleState 状态模型 | TESTING |
+| M1-07 | GroupRegistry 分组管理 | TESTING |
+| M1-08 | GroupOffset 坐标机制 | TESTING |
+| M1-09 | 自由拼图桌 Workspace | TESTING |
+| M1-10 | 自动吸附 SnapSystem | TESTING |
+| M1-11 | 拼块与拼图组合并 | TESTING |
+| M1-12 | Command System 原子命令 | TESTING |
+| M1-13 | 50步撤销及增量补丁 | TESTING |
+| M1-14 | 进度与完成条件计算 | TESTING |
+| M1-15 | 状态序列化与恢复 | TESTING |
+| M1-16 | 强类型事件与 StatePatch | TESTING |
+| M1-17 | 基础 Golden Fixtures | TESTING |
+| M1-18 | Kotlin 最小协议兼容测试 | TESTING |
 
 **验收：** 几何覆盖与种子复现；邻接/组唯一；释放吸附；50步撤销；序列化恢复；自由完成；无 UI 依赖；基础 TS/Kotlin 一致；1000块逻辑基准。
 

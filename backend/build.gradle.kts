@@ -30,12 +30,12 @@ tasks.register<JavaExec>("ktlintBuildLogicFormat") {
 
 tasks.named("check") {
     dependsOn(ktlintBuildLogicCheck)
-    dependsOn(":app:server-bootstrap:check", ":shared:protocol:check")
+    dependsOn(":app:server-bootstrap:check", ":shared:protocol:check", ":modules:puzzle-verifier-core:check")
     dependsOn(gradle.includedBuild("build-logic").task(":check"))
 }
 
 tasks.named("assemble") {
-    dependsOn(":app:server-bootstrap:assemble", ":shared:protocol:assemble")
+    dependsOn(":app:server-bootstrap:assemble", ":shared:protocol:assemble", ":modules:puzzle-verifier-core:assemble")
 }
 
 // Only used deliberately when updating committed lockfiles; never on normal CI runs.

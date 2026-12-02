@@ -12,4 +12,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "puzzle-platform"
-include(":app:server-bootstrap", ":shared:protocol")
+include(":app:server-bootstrap", ":shared:protocol", ":modules:puzzle-verifier-core")

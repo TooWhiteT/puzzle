@@ -1,0 +1,1902 @@
+{
+  "fixtureVersion": 1,
+  "provenance": "Python integer/json/hashlib oracle; hand-derived 2x2 command outcomes; never generated from a runtime under test",
+  "config": {
+    "protocolVersion": 1,
+    "generatorVersion": "square-grid-v1",
+    "prngVersion": "xoshiro128ss-v1",
+    "hashVersion": "jcs-sha256-v1",
+    "imageId": "独立参考/🧩",
+    "imageVersion": "1",
+    "cutStrategy": "square",
+    "playMode": "free",
+    "ruleMode": "casual",
+    "targetPieceCount": 4,
+    "rotationEnabled": false,
+    "maxUndoSteps": 50,
+    "snapDistanceFp": 100,
+    "cutSeed": "00000001000000020000000300000004",
+    "scatterSeed": "00000001000000020000000300000004"
+  },
+  "definition": {
+    "protocolVersion": 1,
+    "generatorVersion": "square-grid-v1",
+    "hashVersion": "jcs-sha256-v1",
+    "logicalWidth": 1048576,
+    "logicalHeight": 1048576,
+    "targetPieceCount": 4,
+    "actualPieceCount": 4,
+    "rows": 2,
+    "columns": 2,
+    "pieces": [
+      {
+        "id": 1,
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "localBounds": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 524288,
+          "maxY": 524288
+        },
+        "area2": "549755813888",
+        "boundary": [
+          {
+            "edgeId": 1,
+            "reversed": false
+          },
+          {
+            "edgeId": 8,
+            "reversed": false
+          },
+          {
+            "edgeId": 3,
+            "reversed": true
+          },
+          {
+            "edgeId": 7,
+            "reversed": true
+          }
+        ],
+        "neighborIds": [2, 3],
+        "isBorderPiece": true
+      },
+      {
+        "id": 2,
+        "origin": {
+          "x": 524288,
+          "y": 0
+        },
+        "localBounds": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 524288,
+          "maxY": 524288
+        },
+        "area2": "549755813888",
+        "boundary": [
+          {
+            "edgeId": 2,
+            "reversed": false
+          },
+          {
+            "edgeId": 9,
+            "reversed": false
+          },
+          {
+            "edgeId": 4,
+            "reversed": true
+          },
+          {
+            "edgeId": 8,
+            "reversed": true
+          }
+        ],
+        "neighborIds": [1, 4],
+        "isBorderPiece": true
+      },
+      {
+        "id": 3,
+        "origin": {
+          "x": 0,
+          "y": 524288
+        },
+        "localBounds": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 524288,
+          "maxY": 524288
+        },
+        "area2": "549755813888",
+        "boundary": [
+          {
+            "edgeId": 3,
+            "reversed": false
+          },
+          {
+            "edgeId": 11,
+            "reversed": false
+          },
+          {
+            "edgeId": 5,
+            "reversed": true
+          },
+          {
+            "edgeId": 10,
+            "reversed": true
+          }
+        ],
+        "neighborIds": [1, 4],
+        "isBorderPiece": true
+      },
+      {
+        "id": 4,
+        "origin": {
+          "x": 524288,
+          "y": 524288
+        },
+        "localBounds": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 524288,
+          "maxY": 524288
+        },
+        "area2": "549755813888",
+        "boundary": [
+          {
+            "edgeId": 4,
+            "reversed": false
+          },
+          {
+            "edgeId": 12,
+            "reversed": false
+          },
+          {
+            "edgeId": 6,
+            "reversed": true
+          },
+          {
+            "edgeId": 11,
+            "reversed": true
+          }
+        ],
+        "neighborIds": [2, 3],
+        "isBorderPiece": true
+      }
+    ],
+    "sharedEdges": [
+      {
+        "id": 1,
+        "pieceA": 1,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 524288,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "pieceA": 2,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 524288,
+          "y": 0
+        },
+        "end": {
+          "x": 1048576,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "pieceA": 1,
+        "pieceB": 3,
+        "kind": "line",
+        "start": {
+          "x": 0,
+          "y": 524288
+        },
+        "end": {
+          "x": 524288,
+          "y": 524288
+        }
+      },
+      {
+        "id": 4,
+        "pieceA": 2,
+        "pieceB": 4,
+        "kind": "line",
+        "start": {
+          "x": 524288,
+          "y": 524288
+        },
+        "end": {
+          "x": 1048576,
+          "y": 524288
+        }
+      },
+      {
+        "id": 5,
+        "pieceA": 3,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 0,
+          "y": 1048576
+        },
+        "end": {
+          "x": 524288,
+          "y": 1048576
+        }
+      },
+      {
+        "id": 6,
+        "pieceA": 4,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 524288,
+          "y": 1048576
+        },
+        "end": {
+          "x": 1048576,
+          "y": 1048576
+        }
+      },
+      {
+        "id": 7,
+        "pieceA": 1,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 524288
+        }
+      },
+      {
+        "id": 8,
+        "pieceA": 1,
+        "pieceB": 2,
+        "kind": "line",
+        "start": {
+          "x": 524288,
+          "y": 0
+        },
+        "end": {
+          "x": 524288,
+          "y": 524288
+        }
+      },
+      {
+        "id": 9,
+        "pieceA": 2,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 1048576,
+          "y": 0
+        },
+        "end": {
+          "x": 1048576,
+          "y": 524288
+        }
+      },
+      {
+        "id": 10,
+        "pieceA": 3,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 0,
+          "y": 524288
+        },
+        "end": {
+          "x": 0,
+          "y": 1048576
+        }
+      },
+      {
+        "id": 11,
+        "pieceA": 3,
+        "pieceB": 4,
+        "kind": "line",
+        "start": {
+          "x": 524288,
+          "y": 524288
+        },
+        "end": {
+          "x": 524288,
+          "y": 1048576
+        }
+      },
+      {
+        "id": 12,
+        "pieceA": 4,
+        "pieceB": null,
+        "kind": "line",
+        "start": {
+          "x": 1048576,
+          "y": 524288
+        },
+        "end": {
+          "x": 1048576,
+          "y": 1048576
+        }
+      }
+    ],
+    "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d"
+  },
+  "initial": {
+    "offsets": [
+      {
+        "pieceId": 1,
+        "offset": {
+          "x": 1000,
+          "y": 0
+        }
+      },
+      {
+        "pieceId": 2,
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "pieceId": 3,
+        "offset": {
+          "x": 5000,
+          "y": 0
+        }
+      },
+      {
+        "pieceId": 4,
+        "offset": {
+          "x": 9000,
+          "y": 0
+        }
+      }
+    ],
+    "workspace": {
+      "minX": -3670016,
+      "minY": -3670016,
+      "maxX": 4718592,
+      "maxY": 4718592
+    }
+  },
+  "rounding": [
+    {
+      "numerator": "1",
+      "denominator": "2",
+      "expected": "1"
+    },
+    {
+      "numerator": "-1",
+      "denominator": "2",
+      "expected": "-1"
+    },
+    {
+      "numerator": "5",
+      "denominator": "2",
+      "expected": "3"
+    },
+    {
+      "numerator": "-5",
+      "denominator": "2",
+      "expected": "-3"
+    },
+    {
+      "numerator": "7",
+      "denominator": "3",
+      "expected": "2"
+    },
+    {
+      "numerator": "-7",
+      "denominator": "3",
+      "expected": "-2"
+    },
+    {
+      "numerator": "0",
+      "denominator": "7",
+      "expected": "0"
+    },
+    {
+      "numerator": "9007199254740991",
+      "denominator": "17",
+      "expected": "529835250278882"
+    },
+    {
+      "numerator": "-9007199254740991",
+      "denominator": "17",
+      "expected": "-529835250278882"
+    }
+  ],
+  "random": [
+    {
+      "seed": "00000001000000020000000300000004",
+      "outputs": [
+        11520, 0, 5927040, 70819200, 2031721883, 1637235492, 1287239034,
+        3734860849, 3729100597, 4258142804, 337829053, 2142557243, 3576906021,
+        2006103318, 3870238204, 1001584594
+      ],
+      "finalState": "e83c194bb7818bc1fb0d50b68369c2d9"
+    }
+  ],
+  "canonical": [
+    {
+      "inputJson": "{\"z\":1,\"a\":-0,\"דּ\":2,\"😀\":3,\"€\":\"汉字\\n\"}",
+      "expected": {
+        "canonical": "{\"a\":0,\"z\":1,\"€\":\"汉字\\n\",\"😀\":3,\"דּ\":2}",
+        "hash": "0cd6ae92cb9831dd938b41ad0177ee1ca4de00dd60ac94efffe9e94438b97867"
+      }
+    },
+    {
+      "inputJson": "{\"array\":[true,false,null,\"\\b\\t\\n\\f\\r\\\"\\\\\",\"🧩\"],\"n\":1000}",
+      "expected": {
+        "canonical": "{\"array\":[true,false,null,\"\\b\\t\\n\\f\\r\\\"\\\\\",\"🧩\"],\"n\":1000}",
+        "hash": "3f18c82463c074b86cd834b61b90bd3d814eb6192ffb70a5bf83f2f01a6e9834"
+      }
+    },
+    {
+      "inputJson": "{\"x\":10e-1,\"y\":1.000,\"z\":0e100}",
+      "expected": {
+        "canonical": "{\"x\":1,\"y\":1,\"z\":0}",
+        "hash": "7c86b319d309924235ac37f903d85ffe842fcdfb28161b7732e7b90dc2b5e6b6"
+      }
+    },
+    {
+      "inputJson": "{}",
+      "expected": {
+        "canonical": "{}",
+        "hash": "e2e0b0865d9ea76e2c146f1e860cf83d7111aacfe31e853f2601e01094f70e99"
+      }
+    },
+    {
+      "inputJson": "[]",
+      "expected": {
+        "canonical": "[]",
+        "hash": "6f8f08ea351bb5d7385b9ad35beb8227b05fabd92a03438a518f5af7364fc3e8"
+      }
+    },
+    {
+      "inputJson": "{\"a\":1,\"a\":2}",
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "inputJson": "{\"x\":1.00000000000000001}",
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "inputJson": "{\"x\":9007199254740993}",
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "inputJson": "[1,]",
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "inputJson": "{\"x\":NaN}",
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "inputJson": "true false",
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "inputJson": "\"\\ud800\"",
+      "expected": {
+        "rejected": true
+      }
+    }
+  ],
+  "trace": [
+    {
+      "command": null,
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "0",
+          "sequence": 0,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1],
+              "offset": {
+                "x": 1000,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 2,
+              "pieceIds": [2],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 3,
+              "pieceIds": [3],
+              "offset": {
+                "x": 5000,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 4,
+              "pieceIds": [4],
+              "offset": {
+                "x": 9000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "d4b4cf375c2d83af987d06db19e176a0073430662f6f619895171e5c78ff507e",
+        "history": [],
+        "statistics": {
+          "moves": 0,
+          "undos": 0,
+          "merges": 0
+        },
+        "stateHash": "c19354a22aa23409f769622199e2b49aabb4c92ff2e4f34d08a32a59f6dd9f47"
+      }
+    },
+    {
+      "command": {
+        "type": "MOVE_GROUP",
+        "groupId": 1,
+        "targetOffset": {
+          "x": 60,
+          "y": 80
+        }
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "1",
+          "sequence": 1,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 3,
+              "pieceIds": [3],
+              "offset": {
+                "x": 5000,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 4,
+              "pieceIds": [4],
+              "offset": {
+                "x": 9000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "d442fda58433d2f3842e58c725f5a88a64efa03dbe3de8b402a8916b78cea206",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 1,
+          "undos": 0,
+          "merges": 1
+        },
+        "stateHash": "fccbc35495934de55035c060dc30b0a2de1b1196d47c00742f8097057c3ce571"
+      }
+    },
+    {
+      "command": {
+        "type": "MOVE_GROUP",
+        "groupId": 3,
+        "targetOffset": {
+          "x": 3,
+          "y": 4
+        }
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "2",
+          "sequence": 2,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2, 3],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 4,
+              "pieceIds": [4],
+              "offset": {
+                "x": 9000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "739c4fe24684c9c6f55806fac6d3d3da46e69b39e20b782f583145a0fec54927",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          },
+          {
+            "sequence": 2,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 3,
+              "targetOffset": {
+                "x": 3,
+                "y": 4
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2, 3],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [3],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 3,
+                  "pieceIds": [3],
+                  "offset": {
+                    "x": 5000,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 2,
+          "undos": 0,
+          "merges": 2
+        },
+        "stateHash": "fc32096b3e3b7895388e83d137658760d77ebf6b4486b8fef4d2aca7bee78cf3"
+      }
+    },
+    {
+      "command": {
+        "type": "UNDO"
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "3",
+          "sequence": 3,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 3,
+              "pieceIds": [3],
+              "offset": {
+                "x": 5000,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 4,
+              "pieceIds": [4],
+              "offset": {
+                "x": 9000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "d442fda58433d2f3842e58c725f5a88a64efa03dbe3de8b402a8916b78cea206",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 2,
+          "undos": 1,
+          "merges": 2
+        },
+        "stateHash": "fe71ae83c3fa6a76a995609170e7d43925d49823bac543801d4147c70ef64856"
+      }
+    },
+    {
+      "command": {
+        "type": "MOVE_GROUP",
+        "groupId": 3,
+        "targetOffset": {
+          "x": 20000,
+          "y": 0
+        }
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "4",
+          "sequence": 4,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 3,
+              "pieceIds": [3],
+              "offset": {
+                "x": 20000,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 4,
+              "pieceIds": [4],
+              "offset": {
+                "x": 9000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "827f65c3413e537e91b3ac156033ce1386d04982a2cc274a1452f69132f0a6b5",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          },
+          {
+            "sequence": 4,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 3,
+              "targetOffset": {
+                "x": 20000,
+                "y": 0
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 3,
+                  "pieceIds": [3],
+                  "offset": {
+                    "x": 20000,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 3,
+                  "pieceIds": [3],
+                  "offset": {
+                    "x": 5000,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 3,
+          "undos": 1,
+          "merges": 2
+        },
+        "stateHash": "430dd7e1871d96d7c42404b68849c9d3faa6739a9df18f6cf12e285f6999e64e"
+      }
+    },
+    {
+      "command": {
+        "type": "UNDO"
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "5",
+          "sequence": 5,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 3,
+              "pieceIds": [3],
+              "offset": {
+                "x": 5000,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 4,
+              "pieceIds": [4],
+              "offset": {
+                "x": 9000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "d442fda58433d2f3842e58c725f5a88a64efa03dbe3de8b402a8916b78cea206",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 3,
+          "undos": 2,
+          "merges": 2
+        },
+        "stateHash": "1491cca57025cd82b5743bffa93c20c86429b6fa2212cd37ccc09c4c26f143f0"
+      }
+    },
+    {
+      "command": {
+        "type": "MOVE_GROUP",
+        "groupId": 4,
+        "targetOffset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "6",
+          "sequence": 6,
+          "status": "ACTIVE",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2, 4],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            },
+            {
+              "id": 3,
+              "pieceIds": [3],
+              "offset": {
+                "x": 5000,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "abca247340f1c2962a7d202137840c085490c18707c33da1de456a6b41fe1402",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          },
+          {
+            "sequence": 6,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 4,
+              "targetOffset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2, 4],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [4],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 4,
+                  "pieceIds": [4],
+                  "offset": {
+                    "x": 9000,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 4,
+          "undos": 2,
+          "merges": 3
+        },
+        "stateHash": "4045c6a9db2d7cb36aa1b0d4d6f00d6cbf8127d9893c1ff88abee9c7173f6cb5"
+      }
+    },
+    {
+      "command": {
+        "type": "MOVE_GROUP",
+        "groupId": 3,
+        "targetOffset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "snapshotVersion": 1,
+        "hashVersion": "jcs-sha256-v1",
+        "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+        "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+        "state": {
+          "revision": "7",
+          "sequence": 7,
+          "status": "COMPLETED",
+          "groups": [
+            {
+              "id": 1,
+              "pieceIds": [1, 2, 3, 4],
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "anchored": false
+            }
+          ],
+          "tray": [],
+          "workspace": {
+            "minX": -3670016,
+            "minY": -3670016,
+            "maxX": 4718592,
+            "maxY": 4718592
+          },
+          "randomState": null
+        },
+        "historyHash": "e58cf9bbb6d33f4f1a8e7dbffc558325e15617facd77d1eaefdc278325ef275b",
+        "history": [
+          {
+            "sequence": 1,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 1,
+              "targetOffset": {
+                "x": 60,
+                "y": 80
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [2],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1],
+                  "offset": {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 2,
+                  "pieceIds": [2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          },
+          {
+            "sequence": 6,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 4,
+              "targetOffset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2, 4],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [4],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 4,
+                  "pieceIds": [4],
+                  "offset": {
+                    "x": 9000,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          },
+          {
+            "sequence": 7,
+            "command": {
+              "type": "MOVE_GROUP",
+              "groupId": 3,
+              "targetOffset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "forwardPatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2, 3, 4],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [3],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "COMPLETED"
+            },
+            "inversePatch": {
+              "upsertGroups": [
+                {
+                  "id": 1,
+                  "pieceIds": [1, 2, 4],
+                  "offset": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchored": false
+                },
+                {
+                  "id": 3,
+                  "pieceIds": [3],
+                  "offset": {
+                    "x": 5000,
+                    "y": 0
+                  },
+                  "anchored": false
+                }
+              ],
+              "removedGroupIds": [],
+              "workspace": {
+                "minX": -3670016,
+                "minY": -3670016,
+                "maxX": 4718592,
+                "maxY": 4718592
+              },
+              "status": "ACTIVE"
+            }
+          }
+        ],
+        "statistics": {
+          "moves": 5,
+          "undos": 2,
+          "merges": 4
+        },
+        "stateHash": "2220c7ec15cb66d17c9765cccef09f8adc9a32b3d7e1a78481549efe6d5f5f32"
+      }
+    }
+  ],
+  "expected": {
+    "rounding": [
+      "1",
+      "-1",
+      "3",
+      "-3",
+      "2",
+      "-2",
+      "0",
+      "529835250278882",
+      "-529835250278882"
+    ],
+    "random": [
+      {
+        "outputs": [
+          11520, 0, 5927040, 70819200, 2031721883, 1637235492, 1287239034,
+          3734860849, 3729100597, 4258142804, 337829053, 2142557243, 3576906021,
+          2006103318, 3870238204, 1001584594
+        ],
+        "finalState": "e83c194bb7818bc1fb0d50b68369c2d9"
+      }
+    ],
+    "canonical": [
+      {
+        "canonical": "{\"a\":0,\"z\":1,\"€\":\"汉字\\n\",\"😀\":3,\"דּ\":2}",
+        "hash": "0cd6ae92cb9831dd938b41ad0177ee1ca4de00dd60ac94efffe9e94438b97867"
+      },
+      {
+        "canonical": "{\"array\":[true,false,null,\"\\b\\t\\n\\f\\r\\\"\\\\\",\"🧩\"],\"n\":1000}",
+        "hash": "3f18c82463c074b86cd834b61b90bd3d814eb6192ffb70a5bf83f2f01a6e9834"
+      },
+      {
+        "canonical": "{\"x\":1,\"y\":1,\"z\":0}",
+        "hash": "7c86b319d309924235ac37f903d85ffe842fcdfb28161b7732e7b90dc2b5e6b6"
+      },
+      {
+        "canonical": "{}",
+        "hash": "e2e0b0865d9ea76e2c146f1e860cf83d7111aacfe31e853f2601e01094f70e99"
+      },
+      {
+        "canonical": "[]",
+        "hash": "6f8f08ea351bb5d7385b9ad35beb8227b05fabd92a03438a518f5af7364fc3e8"
+      },
+      {
+        "rejected": true
+      },
+      {
+        "rejected": true
+      },
+      {
+        "rejected": true
+      },
+      {
+        "rejected": true
+      },
+      {
+        "rejected": true
+      },
+      {
+        "rejected": true
+      },
+      {
+        "rejected": true
+      }
+    ],
+    "configHash": "0ede56167afb6a9c6bba40ed0e0541cb516b27ec6b3daedbc5bcd85565aca7a8",
+    "definitionHash": "3e799bc2f03bca313603e879a457c86384474eddb1499d8138215200a34a103d",
+    "snapshots": [
+      {
+        "stateHash": "c19354a22aa23409f769622199e2b49aabb4c92ff2e4f34d08a32a59f6dd9f47",
+        "historyHash": "d4b4cf375c2d83af987d06db19e176a0073430662f6f619895171e5c78ff507e",
+        "progress": {
+          "numerator": 0,
+          "denominator": 3,
+          "basisPoints": 0,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "fccbc35495934de55035c060dc30b0a2de1b1196d47c00742f8097057c3ce571",
+        "historyHash": "d442fda58433d2f3842e58c725f5a88a64efa03dbe3de8b402a8916b78cea206",
+        "progress": {
+          "numerator": 1,
+          "denominator": 3,
+          "basisPoints": 3333,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "fc32096b3e3b7895388e83d137658760d77ebf6b4486b8fef4d2aca7bee78cf3",
+        "historyHash": "739c4fe24684c9c6f55806fac6d3d3da46e69b39e20b782f583145a0fec54927",
+        "progress": {
+          "numerator": 2,
+          "denominator": 3,
+          "basisPoints": 6666,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "fe71ae83c3fa6a76a995609170e7d43925d49823bac543801d4147c70ef64856",
+        "historyHash": "d442fda58433d2f3842e58c725f5a88a64efa03dbe3de8b402a8916b78cea206",
+        "progress": {
+          "numerator": 1,
+          "denominator": 3,
+          "basisPoints": 3333,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "430dd7e1871d96d7c42404b68849c9d3faa6739a9df18f6cf12e285f6999e64e",
+        "historyHash": "827f65c3413e537e91b3ac156033ce1386d04982a2cc274a1452f69132f0a6b5",
+        "progress": {
+          "numerator": 1,
+          "denominator": 3,
+          "basisPoints": 3333,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "1491cca57025cd82b5743bffa93c20c86429b6fa2212cd37ccc09c4c26f143f0",
+        "historyHash": "d442fda58433d2f3842e58c725f5a88a64efa03dbe3de8b402a8916b78cea206",
+        "progress": {
+          "numerator": 1,
+          "denominator": 3,
+          "basisPoints": 3333,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "4045c6a9db2d7cb36aa1b0d4d6f00d6cbf8127d9893c1ff88abee9c7173f6cb5",
+        "historyHash": "abca247340f1c2962a7d202137840c085490c18707c33da1de456a6b41fe1402",
+        "progress": {
+          "numerator": 2,
+          "denominator": 3,
+          "basisPoints": 6666,
+          "completed": false
+        }
+      },
+      {
+        "stateHash": "2220c7ec15cb66d17c9765cccef09f8adc9a32b3d7e1a78481549efe6d5f5f32",
+        "historyHash": "e58cf9bbb6d33f4f1a8e7dbffc558325e15617facd77d1eaefdc278325ef275b",
+        "progress": {
+          "numerator": 3,
+          "denominator": 3,
+          "basisPoints": 10000,
+          "completed": true
+        }
+      }
+    ]
+  }
+}

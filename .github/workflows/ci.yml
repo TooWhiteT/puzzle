@@ -1,4 +1,4 @@
-name: M0 checks
+name: Project checks
 on:
   push:
     branches: [main]
@@ -82,3 +82,32 @@ jobs:
       - name: Stop CI infrastructure
         if: always()
         run: docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml down --volumes
+  core-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SCARF_ANALYTICS: "false"
+      npm_config_store_dir: ${{ github.workspace }}/.cache/pnpm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.5.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm --dir frontend install --frozen-lockfile
+      - name: TypeScript = Kotlin = independent Expected
+        run: bash scripts/check-core-fixtures.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-fixture-reports
+          path: .cache/fixtures/*.json

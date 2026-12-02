@@ -1,21 +1,21 @@
 # 开发进度
 
-更新日期：2026-12-02（Asia/Shanghai）。M0 的 13 项任务全部 DONE，G0 已通过本机与真实 GitHub Actions 验收。M1–M11 的 257 项任务仍为 TODO。只依据实际验收更新。
+更新日期：2026-12-03（Asia/Shanghai）。M0 的 13 项任务全部 DONE，G0 已通过本机与真实 GitHub Actions 验收。M1 的 18 项任务本机验收通过、远程 CI 验收中；M2–M11 的 239 项仍为 TODO。只依据实际验收更新。
 
-| 里程碑 | 任务数 | 状态 | 验收记录 |
-|---|---:|---|---|
-| M0 | 13 | DONE | 本机及远程 CI 三作业成功；32 项浏览器通过、3 项受控跳过；证据见 M0-VALIDATION |
-| M1 | 18 | TODO | 参数基线已确认；编码与验收未执行 |
-| M2 | 20 | TODO | 未执行 |
-| M3 | 20 | TODO | 未执行 |
-| M4 | 23 | TODO | 未执行 |
-| M5 | 26 | TODO | 未执行 |
-| M6 | 26 | TODO | 未执行 |
-| M7 | 22 | TODO | 未执行 |
-| M8 | 27 | TODO | 未执行 |
-| M9 | 27 | TODO | 未执行 |
-| M10 | 23 | TODO | 未执行 |
-| M11 | 25 | TODO | 未执行 |
+| 里程碑 | 任务数 | 状态    | 验收记录                                                                      |
+| ------ | -----: | ------- | ----------------------------------------------------------------------------- |
+| M0     |     13 | DONE    | 本机及远程 CI 三作业成功；32 项浏览器通过、3 项受控跳过；证据见 M0-VALIDATION |
+| M1     |     18 | TESTING | 本机构建、35项核心测试、Kotlin5项兼容测试、跨语言门禁通过；远程CI待核验       |
+| M2     |     20 | TODO    | 未执行                                                                        |
+| M3     |     20 | TODO    | 未执行                                                                        |
+| M4     |     23 | TODO    | 未执行                                                                        |
+| M5     |     26 | TODO    | 未执行                                                                        |
+| M6     |     26 | TODO    | 未执行                                                                        |
+| M7     |     22 | TODO    | 未执行                                                                        |
+| M8     |     27 | TODO    | 未执行                                                                        |
+| M9     |     27 | TODO    | 未执行                                                                        |
+| M10    |     23 | TODO    | 未执行                                                                        |
+| M11    |     25 | TODO    | 未执行                                                                        |
 
 状态：TODO / IN_PROGRESS / BLOCKED / REVIEW / TESTING / DONE / DEFERRED。任务级状态维护在 TASKS.md。
 
@@ -38,3 +38,12 @@
 - 已锁定 [Game Core v1](../../protocol/specifications/game-core-v1.md)：坐标/取整、数量范围、完整覆盖及近似网格、工作区、吸附/合并顺序、随机、ID/序列/快照、规范化/哈希与版本。
 - 已同步DECISIONS、核心/Verifier架构、游戏规则、M1验收要求和共享规范入口；移除已废弃的数量误差筛选与格形硬门槛。完整规则比例、评分和后续业务仍按原里程碑确认。
 - 本次为参数与设计文档落盘，M1产品代码、Schema/Golden Fixtures和编译/跨语言验收尚未交付，18项任务仍为TODO。后续从M1-01按基线实施。
+
+## 2026-12-03 · M1 实现与本机验收
+
+- M1-01–05：按已确认基线实现配置/定义、定点整数、完整方块网格、近似数量选择、共享边与双向邻接；不恢复数量误差或格形硬门槛。
+- M1-06–16：实现纯TS组/偏移/工作区、确定性吸附和有序闭包合并、原子MOVE_GROUP/UNDO、50步增量历史、精确进度/完成冻结、严格JSON与快照恢复、类型事件/StatePatch。保留托盘顺序和单块约束，未实现M2取放命令。
+- M1-17–18：人工推导2×2轨迹及独立Python预期，Kotlin最小整数/PRNG/JCS/字段/摘要/进度兼容。根目录 `bash scripts/check-core-fixtures.sh` 实际得到 `TS = Kotlin = Expected`；Kotlin不复制生成器、不执行M7完整命令重放。
+- 实际命令成功：`pnpm install --frozen-lockfile`、`pnpm check`（Vitest36 passed，Core35）、`./gradlew check test assemble --dependency-verification strict --no-daemon`（新增JUnit5/5及既有Ktor回归）、共享Fixtures门禁、`pnpm test:e2e`（32 passed/3既有受控skip/0 failed）。
+- 实际1000块（8:5、25×40）独立逻辑基准：999块组移动P95 0.047ms，1000组单块移动0.058ms，释放+双组合并0.084ms，全1000块同偏移闭包2.643ms，UNDO2.683ms，生成24.265ms。硬件、样本数、原始JSON及并发负载抖动见 [M1-VALIDATION](M1-VALIDATION.md)。不代表渲染/移动真机成绩。
+- M1-01–18暂记TESTING，等待新增core-contract与其他三个远程CI作业的真实结果后再标DONE。M2–M11保持TODO。无核心技术替换或规则修改。
