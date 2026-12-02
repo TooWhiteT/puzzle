@@ -9,6 +9,8 @@ M0。先检查前置验收和 PROGRESS，不重复已有实现。
 ## Scope & references
 PUZZLE_CORE、GAME_RULES、共享协议；先读根 AGENTS 与 docs/DECISIONS.md。
 
+2026-12-02用户已确认 [Game Core v1参数基线](../../protocol/specifications/game-core-v1.md)。P3以完整覆盖原图优先，数量允许近似，不设数量误差门槛；P4与其余参数已同意。编码须按该基线实施，参数确认不计任务完成。
+
 ## Out of Scope
 不实现后续里程碑或 V1.1+ 功能；必要前置依赖在当前阶段补齐并记录。
 
@@ -38,7 +40,7 @@ PUZZLE_CORE、GAME_RULES、共享协议；先读根 AGENTS 与 docs/DECISIONS.md
 纯 TypeScript 核心、方块切割、自由模式、撤销及基础跨语言测试。
 
 ## Acceptance Criteria
-几何覆盖与种子复现；邻接/组唯一；释放吸附；50步撤销；序列化恢复；自由完成；无 UI 依赖；基础 TS/Kotlin 一致；1000块逻辑基准。
+原图完整覆盖、无缝隙/内部重叠、各块正面积、种子复现；数量可近似但须展示实际数，不以误差阈值判失败；邻接/组唯一；释放吸附；50步撤销；序列化恢复；自由完成；无UI依赖；基础TS/Kotlin一致；实际1000块逻辑基准。
 
 ## Test Commands
 前端：pnpm lint/typecheck/test/build；后端：./gradlew check/test；共享协议：M0 建立并记录实际运行命令；涉及真实基础设施时 Testcontainers/E2E；具体命令以初始化工程脚本为准。

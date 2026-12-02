@@ -82,4 +82,4 @@ bash scripts/check-infra.sh
 
 先读 [AGENTS.md](AGENTS.md)、[DECISIONS](docs/DECISIONS.md)、[PRD](docs/product/PRD.md)、当前里程碑和相关模块 AGENTS。已确认架构与规则不变：本地图片及衍生资源不上传；TS Core 与 Kotlin Verifier 独立；Phaser 不保存权威规则；正式成绩、积分和排名由服务端定义。M0 的 POC 不提供任何游戏规则、评分、认证或正式成绩能力。
 
-工程版本、Phaser 声明检查例外及 POC 范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md)。游戏参数仍按 DECISIONS 的对应阶段确认。下一阶段为 M1：先锁定必要的确定性协议参数，再实现纯 TS Core 和基础跨语言 Fixtures。
+工程版本、Phaser声明检查例外及POC范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md)。M1必需参数已获用户确认，见 [Game Core v1](protocol/specifications/game-core-v1.md)；其他游戏参数仍按DECISIONS的对应阶段确认。下一步从M1-01开始，按基线实现纯TS Core和基础跨语言Fixtures。

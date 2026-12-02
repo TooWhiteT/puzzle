@@ -4,7 +4,7 @@
 `puzzle-verifier-core` 纯 Kotlin：model/protocol/geometry/topology/state/command/replay/snap/group/tray/workspace/history/rules/progress/scoring/hashing/validation。`puzzle-verifier` 外层负责日志读取、任务及风险。Kotlin 不重复四种几何生成器、不加载图片/GPU；从权威定义重放。官方定义由可信 TS Definition Builder 生成、几何发布检查后写入 PostgreSQL。发布检查复杂几何，验证前检查结构、哈希、拓扑、初始独立组/托盘/坐标。200 图×7 预设×4 策略×1 种子=5600 定义候选；按需生成与热门预生成，复用几何而非为所有规则重复创建。
 
 ## 确定性协议
-固定整数、种子算法及排序，不依赖 HashMap/Map/Set 默认顺序。最大坐标候选 ±2^24 定点单位，dx 最大 2^25，距离平方和最大 2^51，处于 JS 安全整数范围；其它乘积/加法另校验。正式配置保存量化吸附阈值，避免两端浮点 sqrt 差异。组 ID、合并次序、整理随机源（会话种子+序号+策略）、工作区扩展、无效/无操作判定、撤销补丁、评分取整均写入规范。
+固定整数、种子算法及排序，不依赖HashMap/Map/Set默认顺序。M1基础约定已确认，见 [Game Core v1](../../protocol/specifications/game-core-v1.md)。最大坐标±2^24定点单位，dx最大2^25，距离平方和最大2^51，处于JS安全整数范围；其它乘积/加法另校验。配置保存显式定点整数吸附距离，避免两端浮点sqrt差异。M1覆盖基础组ID、合并次序、随机种子、工作区、无效/无操作、撤销与序列化约定；整理随机源和评分等完整业务语义在对应阶段补充并版本化。
 
 ```kotlin
 interface PuzzleVerifier {
@@ -15,8 +15,10 @@ VerificationInput 含定义、初始状态、rule/scoring policy、按序 operat
 
 状态不变量：碎片数恒定、每块唯一归属、membership/groups 一致、组内连通且 offset 统一、托盘仅未锁定单块、合法锁定与边界、50 步上限、进度与状态一致。固定/混合全部上板才完成，自由全部一个组且托盘空；撤销不重新吸附，不回退时间/累计统计，终态禁止。生产用增量检查+最终全量检查，测试逐步检查。
 
-## 哈希规范（推荐）
+## 哈希规范（M1基础已确认）
 RFC 8785 JCS + SHA-256。规范化对象属性，数组顺序由项目规范：组按 ID，成员按 Piece ID，无序边固定排序，托盘和撤销保留真实顺序。大整数以字符串；明确 UTF-8、域分隔与版本，哈希不包含自身。definitionHash/configHash/initialStateHash/chunkHash/historyHash/finalStateHash 分域。核心哈希含配置/规则、操作序号、组/成员/offset/锁定、托盘、工作区、撤销栈摘要、随机状态；排除 Camera、DPR、纹理、动画、系统时间。协议必须说明派生缓存是否排除，并由两端一致重建。哈希不是防伪签名。
+
+M1先落实definition/config/history/state四个基础域及基线字段范围；initialState/chunk/finalState等正式日志扩展随M7/M8定版，新增内容不得静默改变M1的v1摘要行为。M1最小Kotlin协议兼容不等于完整Verifier已经实现。
 
 ## 服务端计时与资格
 普通有效时长为服务端确认的 START/RESUME 至 PAUSE/FINISH 区间之和；时间事件绑定日志序号，暂停期禁止正式操作。挑战 deadline=startedAt+timeLimit，后台/退出/断网连续倒计时；完整 finish 的服务端受理时间判定，验证完成时间无关。候选 heartbeat=15s，45s 异常阈值。客户端时钟只参考。初始化资源完成才 start，不能重试重置截止。

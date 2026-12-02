@@ -1,5 +1,5 @@
 # 算法规范范围
 
 M0 只建立契约检查管线和 `bootstrap/health-response.v1`，未发布游戏协议。
-M1 再确认坐标精度、排序、版本、随机源、命令及独立预期；M7 完成重放与评分。
-此处不将 DECISIONS 中的候选参数固化为正式 Schema 或 Golden Fixtures。
+M1参数已由用户确认，唯一基线为 [Game Core v1](game-core-v1.md)，涵盖坐标精度、完整覆盖/近似数量、工作区、排序、随机源、命令、快照和哈希/版本约定。
+M1对应任务再交付可执行Schema和独立预期；M7完成正式重放与评分。参数确认不代表Schema、Golden Fixtures或兼容性测试已完成。
