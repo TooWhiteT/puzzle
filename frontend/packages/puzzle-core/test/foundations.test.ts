@@ -88,6 +88,8 @@ describe('M1-03/04/05 complete partition and shared topology', () => {
     );
     expect(() => selectGrid(10, 10, 3)).toThrow();
   });
+  // This batches 50 full definitions and thousands of topology assertions. CI took 9.4s;
+  // keep every case/assertion and give this batch its own budget, separate from logic benchmarks.
   it('covers every quantized pixel exactly once and shares reversed internal edges', () => {
     fc.assert(
       fc.property(
@@ -124,7 +126,7 @@ describe('M1-03/04/05 complete partition and shared topology', () => {
       ),
       { seed: 10305, numRuns: 50 },
     );
-  });
+  }, 30000);
   it('rejects corrupt edges/geometry/hash and freezes generated definitions', () => {
     const { config, definition } = setup();
     expect(() => readDefinition({ ...definition, actualPieceCount: 5 })).toThrow();

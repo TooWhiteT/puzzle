@@ -44,7 +44,7 @@
 
 本机 Gradle 先显式 `resolveAndLockAll --write-locks --write-verification-metadata sha256` 锁定新模块的编译、JUnit及静态检查配置；最终验收未使用更新锁参数。新增库已被既有校验文件覆盖，未关闭严格校验。浏览器回归使用项目既有 Playwright 流水线和缓存引擎，不新增产品页面或M2交互。
 
-远程 CI：待核验。本次将新增 core-contract 作业，连同 frontend / backend / infrastructure 四作业通过后补充提交SHA和实际运行链接。
+远程 CI：首轮 [46923979456](https://github.com/TooWhiteT/puzzle/actions/runs/46923979456)，提交 `1f901b2efeebfb371d42e1b4a9c5274578d9b5bd`。backend / core-contract / infrastructure 成功；frontend 的50组几何属性测试在共享CI主机耗时9.359s，超过默认5s，未出现断言不一致。已只为该批量用例设置30s预算，保留固定种子、50组样本和全部断言；逻辑基准预算未改变。待修复后的完整四作业通过再记DONE。
 
 ## 实际1000块逻辑基准
 
@@ -76,4 +76,4 @@
 
 ## 下一阶段
 
-G1通过后从 M2-01 开始。优先建立 GameController 生命周期与Scene，再实现渲染注册表、拖动预览/释放命令、StatePatch增量应用和GameBridge；按M2门禁补齐托盘核心取放命令并同步Schema/Fixtures。M2的相机和每帧渲染状态不进入Core哈希，React只接收低频汇总。M3前仍需确认完整规则比例、辅助矩阵与评分参数。
+G1通过后从 M2-01 开始。优先建立 GameController 生命周期与Scene，再实现渲染注册表、拖动预览/释放命令、StatePatch增量应用和GameBridge；按M2门禁补齐托盘核心取放命令，遵守版本升级约定、保留v1兼容Fixtures并同步Schema。M2的相机和每帧渲染状态不进入Core哈希，React只接收低频汇总。M3前仍需确认完整规则比例、辅助矩阵与评分参数。

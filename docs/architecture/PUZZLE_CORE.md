@@ -1,5 +1,7 @@
 # Puzzle Core 核心引擎
 
+M1 实际模块为 `frontend/packages/puzzle-core`（v0.1.0）：方块/自由/休闲基础状态，显式初始布局，MOVE_GROUP/UNDO、50步历史、快照与类型事件。API 使用 `new PuzzleEngine(config, definition, layout)`、`getState()`、`getSummary()`、`getSnapshot()`、`serialize()`、`restore()`、`subscribe()`、`dispose()`；见 [包说明](../../frontend/packages/puzzle-core/README.md) 及 [M1验收](../milestones/M1-VALIDATION.md)。以下完整版模型/命令是后续目标，M1 精确字段由 [v1规范](../../protocol/specifications/game-core-v1.md) 和 Schema 固定。membership、组bounds及外围邻接是可重建缓存，不序列化、不进入摘要。
+
 ## 职责与数据结构
 纯 TypeScript Package；engine/model/geometry/generator/topology/systems/rules/commands/history/progress/clock/statistics/scoring/serialization/protocol/events。引擎通过接口接受定义与初始状态，执行命令并返回补丁和事件；不依赖 React、Phaser、DOM、存储、网络。生成器、规则和操作模式均采用策略抽象。
 
@@ -32,6 +34,8 @@ M1方块网格用R×C形成完整原图分割，目标数量仅作近似引导�
 已确认最大工作区为原图宽高各8倍、围绕原图中心，初始边界由初始状态提供。按原图对应边长25%向所需边扩展，数值越界拒绝，合法坐标超出最大工作区时夹取整组；普通操作不自动缩小，UNDO同时还原该命令产生的工作区扩展。具体整数公式和多边扩展顺序见基线。边界只为逻辑数据，不创建等尺寸纹理。桌面允许重叠；初始尽量无重叠。单托盘只存独立未锁定碎片。整理保持组，边缘过滤不改变状态。四种scatter策略在M3实现。
 
 ## Command 与事件
+下方为完整版目标接口；start/pause/resume、计时/评分、其他模式及辅助命令按后续里程碑补齐，M1 不提供这些入口。
+
 ```typescript
 interface PuzzleEngine {
   initialize(config: PuzzleConfig, definition: PuzzleDefinition): Promise<void>;

@@ -1,5 +1,7 @@
 # Kotlin Puzzle Verifier 与正式结算
 
+M1 已建立 `backend/modules/puzzle-verifier-core` 最小纯 Kotlin 模块：严格整数JSON、版本/字段读取、PRNG、JCS/四域摘要、基础成员/进度与独立Fixtures。它不执行生成器、权威初态、几何发布验证、吸附或命令/撤销重放；下述完整Verifier仍属于M7。M1的 `CoreProtocol.snapshot` 兼容通过不能作为正式成绩证明，实际范围见 [M1验收](../milestones/M1-VALIDATION.md)。
+
 ## 独立验证核心
 `puzzle-verifier-core` 纯 Kotlin：model/protocol/geometry/topology/state/command/replay/snap/group/tray/workspace/history/rules/progress/scoring/hashing/validation。`puzzle-verifier` 外层负责日志读取、任务及风险。Kotlin 不重复四种几何生成器、不加载图片/GPU；从权威定义重放。官方定义由可信 TS Definition Builder 生成、几何发布检查后写入 PostgreSQL。发布检查复杂几何，验证前检查结构、哈希、拓扑、初始独立组/托盘/坐标。200 图×7 预设×4 策略×1 种子=5600 定义候选；按需生成与热门预生成，复用几何而非为所有规则重复创建。
 
