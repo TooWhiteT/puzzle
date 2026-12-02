@@ -12,6 +12,9 @@ concurrency:
 jobs:
   frontend:
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+      options: --ipc=host --init
     timeout-minutes: 20
     defaults:
       run:
@@ -30,7 +33,8 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Verify bundled browser engines
+        run: pnpm exec playwright install --list
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

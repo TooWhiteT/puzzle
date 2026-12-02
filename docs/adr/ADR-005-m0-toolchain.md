@@ -16,4 +16,6 @@ POC 位于 web/src/poc，验证 Worker ImageBitmap/ArrayBuffer 传输、主线�
 
 CI 使用设计推荐的 GitHub Actions，尚未配置远程仓库时仅交付可审查的流水线并执行本机同等命令，不把本机结果写成远程 CI 通过。生产部署、云资源和运维参数仍由 R18/M11 决策。
 
+首轮真实 CI 的 backend/infrastructure 成功，但 frontend 浏览器安装持续约 13 分钟，尚未进入 E2E。改用与依赖同版本的官方 `mcr.microsoft.com/playwright:v1.65.2-noble`，固定 Registry 摘要 `sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5`，直接使用预装浏览器和系统依赖。Node/pnpm 仍按工程版本安装，测试项目和断言不变。此镜像仅用于 CI；不改变开发 Compose 或产品部署架构。依据 [Playwright 官方 CI](https://playwright.dev/docs/ci) 与 [Docker 文档](https://playwright.dev/docs/docker)。
+
 参考：[Phaser 官方发布](https://phaser.io/download/phaser4)、[Ktor 发布](https://ktor.io/docs/releases.html)、[Kotlin/Gradle 兼容范围](https://kotlinlang.org/docs/gradle-configure-project.html)、[Detekt 编译器隔离说明](https://detekt.dev/docs/1.23.8/gettingstarted/gradle/)。
