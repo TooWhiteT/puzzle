@@ -315,5 +315,6 @@ export function applyStatePatch(state: PuzzleState, patch: StatePatch): PuzzleSt
     groups: applyGeometry(state.groups, patch.geometry),
     workspace: patch.geometry.workspace,
     status: patch.geometry.status,
+    tray: patch.geometry.tray ?? state.tray,
   });
 }

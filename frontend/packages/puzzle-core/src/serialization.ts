@@ -9,10 +9,10 @@ import {
   MAX_REVISION,
   MAX_SEQUENCE,
   record,
-  VERSIONS,
 } from './model.js';
 import type {
   GeometryDelta,
+  CoreProtocolVersion,
   HistoryEntry,
   MoveGroupCommand,
   PieceGroup,
@@ -25,15 +25,27 @@ import type {
 } from './model.js';
 import { AdjacencyGraph } from './geometry.js';
 import { applyGeometry, GroupRegistry, validateGeometryState } from './state.js';
-import { moveTransaction } from './transaction.js';
+import { commandTransaction } from './mutation.js';
 
-export function readCommand(input: unknown): PuzzleCommand {
+export function readCommand(input: unknown, version: CoreProtocolVersion = 1): PuzzleCommand {
+  ensure(version === 1 || version === 2, 'Unsupported command version', 'UNSUPPORTED_VERSION');
   const value = cloneDto(input);
   ensure(typeof value === 'object' && value !== null, 'Invalid command');
   const type = (value as Record<string, unknown>).type;
   if (type === 'UNDO') {
     record(value, ['type'], 'UNDO');
     return { type: 'UNDO' };
+  }
+  if (version === 2 && (type === 'PLACE_FROM_TRAY' || type === 'RETURN_TO_TRAY')) {
+    record(
+      value,
+      type === 'PLACE_FROM_TRAY' ? ['type', 'pieceId', 'targetOffset'] : ['type', 'pieceId'],
+      type,
+    );
+    integer(value.pieceId, 1, 1000, 'piece ID');
+    if (type === 'RETURN_TO_TRAY') return deepFreeze({ type, pieceId: value.pieceId });
+    assertPoint(value.targetOffset);
+    return deepFreeze({ type, pieceId: value.pieceId, targetOffset: { ...value.targetOffset } });
   }
   ensure(type === 'MOVE_GROUP', 'Unsupported command', 'UNSUPPORTED_MODE');
   record(value, ['type', 'groupId', 'targetOffset'], 'MOVE_GROUP');
@@ -61,8 +73,23 @@ export function assertGroup(value: unknown): asserts value is PieceGroup {
     'INVALID_STATE',
   );
 }
-function assertDelta(value: unknown): asserts value is GeometryDelta {
-  record(value, ['upsertGroups', 'removedGroupIds', 'workspace', 'status'], 'geometry delta');
+function assertDelta(value: unknown, version: CoreProtocolVersion): asserts value is GeometryDelta {
+  record(
+    value,
+    version === 2
+      ? ['upsertGroups', 'removedGroupIds', 'workspace', 'status', 'tray']
+      : ['upsertGroups', 'removedGroupIds', 'workspace', 'status'],
+    'geometry delta',
+  );
+  if (version === 2) {
+    ensure(
+      Array.isArray(value.tray) &&
+        value.tray.length <= 1000 &&
+        new Set(value.tray).size === value.tray.length,
+      'Invalid delta tray',
+    );
+    value.tray.forEach((id) => integer(id, 1, 1000, 'tray ID'));
+  }
   ensure(
     Array.isArray(value.upsertGroups) && value.upsertGroups.length <= 1000,
     'Invalid upsert groups',
@@ -83,17 +110,20 @@ function assertDelta(value: unknown): asserts value is GeometryDelta {
   assertBounds(value.workspace);
   ensure(value.status === 'ACTIVE' || value.status === 'COMPLETED', 'Invalid delta status');
 }
-function assertHistory(value: unknown): asserts value is readonly HistoryEntry[] {
+function assertHistory(
+  value: unknown,
+  version: CoreProtocolVersion,
+): asserts value is readonly HistoryEntry[] {
   ensure(Array.isArray(value) && value.length <= 50, 'Invalid history depth', 'INVALID_HISTORY');
   let previous = 0;
   for (const entry of value) {
     record(entry, ['sequence', 'command', 'forwardPatch', 'inversePatch'], 'history entry');
     integer(entry.sequence, previous + 1, MAX_SEQUENCE, 'history sequence');
     previous = entry.sequence;
-    const command = readCommand(entry.command);
-    ensure(command.type === 'MOVE_GROUP', 'UNDO cannot be a history entry', 'INVALID_HISTORY');
-    assertDelta(entry.forwardPatch);
-    assertDelta(entry.inversePatch);
+    const command = readCommand(entry.command, version);
+    ensure(command.type !== 'UNDO', 'UNDO cannot be a history entry', 'INVALID_HISTORY');
+    assertDelta(entry.forwardPatch, version);
+    assertDelta(entry.inversePatch, version);
   }
 }
 function normalizeGroups(groups: readonly PieceGroup[]): readonly PieceGroup[] {
@@ -135,20 +165,21 @@ export function createSnapshot(
   state: PuzzleState,
   history: readonly HistoryEntry[],
   statistics: Statistics,
+  version: CoreProtocolVersion = 1,
 ): PuzzleSnapshot {
   const normalized = normalizedHistory(history);
   const data: Omit<PuzzleSnapshot, 'stateHash'> = {
-    protocolVersion: 1,
-    snapshotVersion: 1,
-    hashVersion: VERSIONS.hashVersion,
+    protocolVersion: version,
+    snapshotVersion: version,
+    hashVersion: version === 1 ? 'jcs-sha256-v1' : 'jcs-sha256-v2',
     definitionHash,
     configHash,
     state: normalizedState(state),
     history: normalized,
     statistics,
-    historyHash: domainHash('history', normalized),
+    historyHash: domainHash('history', normalized, version),
   };
-  return deepFreeze({ ...data, stateHash: domainHash('state', statePayload(data)) });
+  return deepFreeze({ ...data, stateHash: domainHash('state', statePayload(data), version) });
 }
 function assertState(value: unknown): asserts value is PuzzleState {
   record(
@@ -188,21 +219,22 @@ function verifyHistory(
   let registry = new GroupRegistry(graph, snapshot.state.groups, definition.actualPieceCount);
   let workspace = snapshot.state.workspace;
   let status = snapshot.state.status;
+  let tray = snapshot.state.tray;
   for (let index = snapshot.history.length - 1; index >= 0; index -= 1) {
     const entry = snapshot.history[index];
     ensure(entry, 'Missing history entry', 'INVALID_HISTORY');
     ensure(
-      entry.sequence <= snapshot.state.sequence &&
-        !snapshot.state.tray.includes(entry.command.groupId),
+      entry.sequence <= snapshot.state.sequence,
       'Invalid historical command',
       'INVALID_HISTORY',
     );
     const beforeGroups = applyGeometry(registry.groups(), entry.inversePatch);
+    const beforeTray = entry.inversePatch.tray ?? tray;
     const before = new GroupRegistry(graph, beforeGroups, definition.actualPieceCount);
     validateGeometryState(
       before,
       entry.inversePatch.workspace,
-      snapshot.state.tray,
+      beforeTray,
       entry.inversePatch.status,
       definition,
     );
@@ -211,10 +243,10 @@ function verifyHistory(
       'History starts from terminal state',
       'INVALID_HISTORY',
     );
-    const result = moveTransaction(
+    const result = commandTransaction(
       before,
       entry.inversePatch.workspace,
-      snapshot.state.tray,
+      beforeTray,
       entry.command,
       config,
       definition,
@@ -229,13 +261,15 @@ function verifyHistory(
     ensure(
       canonicalize(result.registry.groups()) === canonicalize(registry.groups()) &&
         canonicalize(result.forward.workspace) === canonicalize(workspace) &&
-        result.forward.status === status,
+        result.forward.status === status &&
+        canonicalize(result.tray) === canonicalize(tray),
       'History chain mismatch',
       'INVALID_HISTORY',
     );
     registry = before;
     workspace = entry.inversePatch.workspace;
     status = entry.inversePatch.status;
+    tray = beforeTray;
   }
 }
 export function readSnapshot(
@@ -261,20 +295,20 @@ export function readSnapshot(
     'snapshot',
   );
   ensure(
-    value.protocolVersion === 1 &&
-      value.snapshotVersion === 1 &&
-      value.hashVersion === VERSIONS.hashVersion,
+    value.protocolVersion === config.protocolVersion &&
+      value.snapshotVersion === config.protocolVersion &&
+      value.hashVersion === config.hashVersion,
     'Unsupported snapshot version',
     'UNSUPPORTED_VERSION',
   );
   ensure(
     value.definitionHash === definition.definitionHash &&
-      value.configHash === domainHash('config', config),
+      value.configHash === domainHash('config', config, config.protocolVersion),
     'Snapshot definition/config mismatch',
     'HASH_MISMATCH',
   );
   assertState(value.state);
-  assertHistory(value.history);
+  assertHistory(value.history, config.protocolVersion);
   record(value.statistics, ['moves', 'undos', 'merges'], 'statistics');
   integer(value.statistics.moves, 0, MAX_SEQUENCE, 'move count');
   integer(value.statistics.undos, 0, MAX_SEQUENCE, 'undo count');
@@ -297,6 +331,7 @@ export function readSnapshot(
     value.state,
     value.history,
     value.statistics as unknown as Statistics,
+    config.protocolVersion,
   );
   ensure(
     snapshot.historyHash === value.historyHash && snapshot.stateHash === value.stateHash,

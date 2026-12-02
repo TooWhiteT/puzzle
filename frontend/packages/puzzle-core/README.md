@@ -1,4 +1,4 @@
-# Puzzle Core · M1 / v0.1.0
+# Puzzle Core · M1–M2 / v0.2.0
 
 纯 TypeScript 权威逻辑包，仅依赖纯 JS SHA-256 实现；ES2022 编译不加载 DOM 或 Node 类型。规则基线见 [Game Core v1](../../../protocol/specifications/game-core-v1.md)，可执行结构见 [Schema](../../../protocol/json-schema/core/game-core.v1.schema.json)。
 
@@ -28,7 +28,9 @@ const saved = engine.serialize();
 
 只通过 `PuzzleEngine` 修改权威状态；`GroupRegistry`、邻接查询及整数/规范化工具供核心实现与离线验证使用。内部缓存可重建，不写入快照。restore 校验保留的全部正向/逆向历史与 TS 事务一致，但不证明历史淘汰前的初始状态或正式成绩。
 
-M1 仅实现方块、自由、休闲基础状态以及 MOVE_GROUP / UNDO。托盘顺序可以初始化、序列化和验证，取放命令由 M2 补齐；其他切割、摆放、操作/规则矩阵、计时、评分、IndexedDB、React/Phaser 桥接和正式验证属于后续阶段。
+M1实现方块、自由、休闲基础状态以及MOVE_GROUP / UNDO。M2显式使用 `createConfig({protocolVersion:2,...})` 启用 [v2托盘协议](../../../protocol/specifications/game-core-v2.md)：PLACE_FROM_TRAY一次取出/移动/吸附/合并，RETURN_TO_TRAY仅接受单块并追加末尾；UNDO恢复精确原顺序。未指定版本继续为v1，v1拒绝新命令，旧Golden不变。生成定义保持v1，v2仅改变配置/快照/历史/状态版本域。
+
+其他切割、摆放、操作/规则矩阵、计时、评分、IndexedDB和正式验证属于后续阶段。M2的React/Phaser接入位于独立game-bridge/game-engine/game-worker，不进入纯Core包。
 
 ```bash
 # frontend 下

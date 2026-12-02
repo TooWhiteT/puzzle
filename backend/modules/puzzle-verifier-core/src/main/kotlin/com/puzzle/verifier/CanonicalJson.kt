@@ -60,9 +60,11 @@ object CanonicalJson {
     fun hash(
         domain: String,
         payload: JsonElement,
+        version: Int = 1,
     ): String {
         require(domain in setOf("definition", "config", "history", "state")) { "Unknown hash domain" }
-        val bytes = ("puzzle:$domain:v1\n" + encode(payload)).toByteArray(Charsets.UTF_8)
+        require(version == 1 || (version == 2 && domain != "definition")) { "Unsupported hash domain version" }
+        val bytes = ("puzzle:$domain:v$version\n" + encode(payload)).toByteArray(Charsets.UTF_8)
         return MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
             (it.toInt() and 255).toString(16).padStart(2, '0')
         }

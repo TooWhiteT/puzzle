@@ -8,6 +8,12 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ['scripts/benchmark-game.mjs'],
+    languageOptions: {
+      globals: { window: 'readonly', document: 'readonly', requestAnimationFrame: 'readonly' },
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
@@ -48,6 +54,39 @@ export default tseslint.config(
         'error',
         { object: 'Math', property: 'random', message: 'Pass an explicit seeded source.' },
       ],
+    },
+  },
+  {
+    files: ['packages/game-engine/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@puzzle/puzzle-core',
+              importNames: ['PuzzleEngine', 'GroupRegistry'],
+              message: 'Render replicas receive commands and patches through GameBridge.',
+            },
+          ],
+          patterns: ['@puzzle/puzzle-core/src/*', '@puzzle/game-bridge', 'react', 'zustand*'],
+        },
+      ],
+      'no-restricted-globals': ['error', 'fetch', 'XMLHttpRequest', 'WebSocket', 'indexedDB'],
+    },
+  },
+  {
+    files: ['packages/game-bridge/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: ['react', 'react-*', 'phaser', 'dexie'] }],
+      'no-restricted-globals': ['error', 'window', 'document', 'fetch', 'indexedDB'],
+    },
+  },
+  {
+    files: ['packages/game-worker/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: ['react', 'react-*', 'phaser', 'dexie'] }],
+      'no-restricted-globals': ['error', 'fetch', 'XMLHttpRequest', 'WebSocket', 'indexedDB'],
     },
   },
   {

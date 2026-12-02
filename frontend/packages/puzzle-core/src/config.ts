@@ -22,12 +22,17 @@ const configKeys = [
 ] as const;
 export function assertConfig(value: unknown): asserts value is PuzzleConfig {
   record(value, configKeys, 'config');
-  for (const key of [
-    'protocolVersion',
-    'generatorVersion',
-    'prngVersion',
-    'hashVersion',
-  ] as const) {
+  ensure(
+    value.protocolVersion === 1 || value.protocolVersion === 2,
+    'Unsupported protocolVersion',
+    'UNSUPPORTED_VERSION',
+  );
+  ensure(
+    value.hashVersion === `jcs-sha256-v${value.protocolVersion}`,
+    'Unsupported hashVersion',
+    'UNSUPPORTED_VERSION',
+  );
+  for (const key of ['generatorVersion', 'prngVersion'] as const) {
     ensure(value[key] === VERSIONS[key], `Unsupported ${key}`, 'UNSUPPORTED_VERSION');
   }
   ensure(
@@ -47,6 +52,7 @@ export function assertConfig(value: unknown): asserts value is PuzzleConfig {
   assertSeed(value.scatterSeed);
 }
 export interface ConfigInput {
+  readonly protocolVersion?: 1 | 2;
   readonly imageId: string;
   readonly imageVersion: string;
   readonly targetPieceCount?: number;
@@ -56,10 +62,10 @@ export interface ConfigInput {
 }
 export function createConfig(input: ConfigInput): PuzzleConfig {
   const config: PuzzleConfig = {
-    protocolVersion: 1,
+    protocolVersion: input.protocolVersion ?? 1,
     generatorVersion: VERSIONS.generatorVersion,
     prngVersion: VERSIONS.prngVersion,
-    hashVersion: VERSIONS.hashVersion,
+    hashVersion: input.protocolVersion === 2 ? 'jcs-sha256-v2' : VERSIONS.hashVersion,
     imageId: input.imageId,
     imageVersion: input.imageVersion,
     cutStrategy: 'square',

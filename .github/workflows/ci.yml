@@ -37,6 +37,15 @@ jobs:
       - name: Verify bundled browser engines
         run: pnpm exec playwright install --list
       - run: pnpm test:e2e
+      - name: Measure real 1000-piece browser scenes
+        run: node scripts/benchmark-game.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendering-benchmark
+          path: |
+            .cache/benchmarks/game-m2.json
+            output/playwright/m2-*.png
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

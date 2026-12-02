@@ -1,0 +1,9 @@
+{
+  "extends": "@puzzle/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

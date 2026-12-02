@@ -38,10 +38,10 @@ object CoreProtocol {
                 "cutSeed",
                 "scatterSeed",
             )
-        version(data, "protocolVersion", JsonPrimitive(1))
+        val protocol = data.number("protocolVersion", 1, 2).toInt()
         version(data, "generatorVersion", JsonPrimitive("square-grid-v1"))
         version(data, "prngVersion", JsonPrimitive("xoshiro128ss-v1"))
-        version(data, "hashVersion", JsonPrimitive("jcs-sha256-v1"))
+        version(data, "hashVersion", JsonPrimitive("jcs-sha256-v$protocol"))
         require(data.text("imageId").isNotEmpty() && data.text("imageVersion").isNotEmpty())
         require(
             data.text(
@@ -57,7 +57,11 @@ object CoreProtocol {
         return data
     }
 
-    fun command(value: JsonElement): JsonObject {
+    fun command(
+        value: JsonElement,
+        protocol: Int = 1,
+    ): JsonObject {
+        require(protocol in 1..2) { "Unsupported command version" }
         val data = value.jsonObject
         return when (data.text("type")) {
             "UNDO" -> {
@@ -69,6 +73,19 @@ object CoreProtocol {
                     it.number("groupId", 1, 1000)
                     point(it.getValue("targetOffset"))
                 }
+            }
+
+            "PLACE_FROM_TRAY" -> {
+                require(protocol == 2) { "Tray commands require v2" }
+                value.fields("type", "pieceId", "targetOffset").also {
+                    it.number("pieceId", 1, 1000)
+                    point(it.getValue("targetOffset"))
+                }
+            }
+
+            "RETURN_TO_TRAY" -> {
+                require(protocol == 2) { "Tray commands require v2" }
+                value.fields("type", "pieceId").also { it.number("pieceId", 1, 1000) }
             }
 
             else -> {
@@ -175,14 +192,16 @@ object CoreProtocol {
                 "historyHash",
                 "stateHash",
             )
-        version(data, "protocolVersion", JsonPrimitive(1))
-        version(data, "snapshotVersion", JsonPrimitive(1))
-        version(data, "hashVersion", JsonPrimitive("jcs-sha256-v1"))
+        val protocol = config.number("protocolVersion", 1, 2).toInt()
+        version(data, "protocolVersion", JsonPrimitive(protocol))
+        version(data, "snapshotVersion", JsonPrimitive(protocol))
+        version(data, "hashVersion", JsonPrimitive("jcs-sha256-v$protocol"))
         require(data.digest("definitionHash") == definition.digest("definitionHash"))
-        require(data.digest("configHash") == CanonicalJson.hash("config", config))
+        require(data.digest("configHash") == CanonicalJson.hash("config", config, protocol))
         val state = state(data.getValue("state"))
         validateMembership(state, definition)
-        val history = history(data.getValue("history"), state.number("sequence", 0, CoreNumbers.SEQUENCE_LIMIT))
+        val history =
+            history(data.getValue("history"), state.number("sequence", 0, CoreNumbers.SEQUENCE_LIMIT), protocol)
         val statistics = data.getValue("statistics").fields("moves", "undos", "merges")
         val moves = statistics.number("moves", 0, CoreNumbers.SEQUENCE_LIMIT)
         val undos = statistics.number("undos", 0, CoreNumbers.SEQUENCE_LIMIT)
@@ -194,10 +213,12 @@ object CoreProtocol {
             statistics.number("merges", 0, CoreNumbers.SAFE_INTEGER) >=
                 definition.number("actualPieceCount", 4, 1000) - state.list("groups", 1, 1000).size,
         )
-        require(CanonicalJson.hash("history", history) == data.digest("historyHash")) { "History hash mismatch" }
+        require(
+            CanonicalJson.hash("history", history, protocol) == data.digest("historyHash"),
+        ) { "History hash mismatch" }
         val normalized = JsonObject(data + mapOf("state" to state, "history" to history))
         val payload = JsonObject(normalized - setOf("stateHash", "history", "statistics"))
-        require(CanonicalJson.hash("state", payload) == data.digest("stateHash")) { "State hash mismatch" }
+        require(CanonicalJson.hash("state", payload, protocol) == data.digest("stateHash")) { "State hash mismatch" }
         return normalized
     }
 
@@ -249,8 +270,19 @@ object CoreProtocol {
         return JsonArray(normalized)
     }
 
-    private fun delta(value: JsonElement): JsonObject {
-        val data = value.fields("upsertGroups", "removedGroupIds", "workspace", "status")
+    private fun delta(
+        value: JsonElement,
+        protocol: Int,
+    ): JsonObject {
+        val data =
+            if (protocol ==
+                2
+            ) {
+                value.fields("upsertGroups", "removedGroupIds", "workspace", "status", "tray")
+            } else {
+                value.fields("upsertGroups", "removedGroupIds", "workspace", "status")
+            }
+        if (protocol == 2) ids(data.getValue("tray"), 1000, 0, 1000)
         bounds(data.getValue("workspace"))
         require(data.text("status") in setOf("ACTIVE", "COMPLETED"))
         return JsonObject(
@@ -265,6 +297,7 @@ object CoreProtocol {
     private fun history(
         value: JsonElement,
         sequence: Long,
+        protocol: Int,
     ): JsonArray {
         require(value is JsonArray && value.size <= CoreNumbers.UNDO_LIMIT)
         var previous = 0L
@@ -272,12 +305,12 @@ object CoreProtocol {
             value.map {
                 val data = it.fields("sequence", "command", "forwardPatch", "inversePatch")
                 previous = data.number("sequence", previous + 1, sequence)
-                require(command(data.getValue("command")).text("type") == "MOVE_GROUP")
+                require(command(data.getValue("command"), protocol).text("type") != "UNDO")
                 JsonObject(
                     data +
                         mapOf(
-                            "forwardPatch" to delta(data.getValue("forwardPatch")),
-                            "inversePatch" to delta(data.getValue("inversePatch")),
+                            "forwardPatch" to delta(data.getValue("forwardPatch"), protocol),
+                            "inversePatch" to delta(data.getValue("inversePatch"), protocol),
                         ),
                 )
             },

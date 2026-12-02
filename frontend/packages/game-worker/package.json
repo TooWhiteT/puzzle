@@ -1,0 +1,21 @@
+{
+  "name": "@puzzle/game-worker",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/client.ts",
+    "./packing": "./src/packing.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.test.json",
+    "build": "pnpm typecheck"
+  },
+  "dependencies": {
+    "@puzzle/puzzle-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@puzzle/typescript-config": "workspace:*"
+  }
+}

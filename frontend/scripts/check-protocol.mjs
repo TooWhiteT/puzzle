@@ -73,3 +73,42 @@ for (const [name, value] of bad)
 console.log(
   `Protocol checks passed: OpenAPI, bootstrap + Core v1 Schema, ${cases.length} bootstrap and ${bad.length} negative Core cases, 8 Golden snapshots and 7 StatePatches.`,
 );
+
+const v2Schema = await readJson('json-schema/core/game-core.v2.schema.json');
+coreAjv.addSchema(v2Schema);
+const v2Validators = Object.fromEntries(
+  ['config', 'definition', 'command', 'snapshot', 'statePatch'].map((name) => [
+    name,
+    coreAjv.getSchema(`${v2Schema.$id}#/$defs/${name}`),
+  ]),
+);
+const v2 = await readJson('fixtures/core-v2/golden.json');
+for (const name of ['config', 'definition'])
+  assert(v2Validators[name](v2[name]), JSON.stringify(v2Validators[name].errors));
+const v2Engine = new PuzzleEngine(v2.config, v2.definition, v2.initial);
+for (const frame of v2.trace) {
+  assert(v2Validators.snapshot(frame.snapshot), JSON.stringify(v2Validators.snapshot.errors));
+  if (frame.command) {
+    assert(v2Validators.command(frame.command), JSON.stringify(v2Validators.command.errors));
+    const result = v2Engine.execute(frame.command);
+    assert.equal(result.status, frame.status);
+    if (result.status === 'APPLIED')
+      assert(v2Validators.statePatch(result.patch), JSON.stringify(v2Validators.statePatch.errors));
+  }
+}
+for (const value of [
+  { type: 'RETURN_TO_TRAY', pieceId: 1 },
+  { type: 'PLACE_FROM_TRAY', pieceId: 1, targetOffset: { x: 0, y: 0 } },
+])
+  assert.equal(validators.command(value), false, 'v1 must remain frozen');
+for (const value of [
+  { type: 'RETURN_TO_TRAY', pieceId: 1, extra: 1 },
+  { type: 'PLACE_FROM_TRAY', pieceId: 1 },
+  { type: 'PLACE_FROM_TRAY', pieceId: 1, targetOffset: { x: 0.5, y: 0 } },
+])
+  assert.equal(v2Validators.command(value), false);
+assert.equal(v2Validators.config({ ...v2.config, hashVersion: 'jcs-sha256-v1' }), false);
+assert.equal(v2Validators.snapshot({ ...v2.trace[0].snapshot, snapshotVersion: 1 }), false);
+console.log(
+  'Core v2 Schema passed: 15 tray checkpoints, 10 atomic patches, v1 isolation and negative DTO cases.',
+);

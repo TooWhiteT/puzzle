@@ -34,7 +34,7 @@ import {
   sameBounds,
   validateGeometryState,
 } from './state.js';
-import { moveTransaction } from './transaction.js';
+import { commandTransaction } from './mutation.js';
 
 export interface InitialLayout {
   readonly offsets: readonly { readonly pieceId: number; readonly offset: Point }[];
@@ -44,7 +44,7 @@ export interface InitialLayout {
 export interface EngineOptions {
   readonly onListenerError?: (error: unknown) => void;
 }
-/** Pure M1 authority: only MOVE_GROUP and UNDO, with an explicitly supplied initial layout. */
+/** Pure authority: frozen v1 semantics; explicit v2 adds atomic tray transfers. */
 export class PuzzleEngine {
   readonly #config: PuzzleConfig;
   readonly #definition: PuzzleDefinition;
@@ -76,7 +76,7 @@ export class PuzzleEngine {
       'Config/definition target mismatch',
       'INVALID_DEFINITION',
     );
-    this.#configHash = domainHash('config', this.#config);
+    this.#configHash = domainHash('config', this.#config, this.#config.protocolVersion);
     this.#graph = new AdjacencyGraph(this.#definition);
     ensure(
       Array.isArray(initial.offsets) &&
@@ -138,6 +138,7 @@ export class PuzzleEngine {
       this.getState(),
       this.#history,
       this.#statistics,
+      this.#config.protocolVersion,
     );
   }
   serialize(): string {
@@ -174,20 +175,15 @@ export class PuzzleEngine {
       ensure(!this.#disposed, 'Engine disposed', 'DISPOSED');
       ensure(!this.#notifying, 'Reentrant command rejected', 'REENTRANT_COMMAND');
       ensure(this.#status !== 'COMPLETED', 'Completed game is frozen', 'GAME_COMPLETED');
-      const command = readCommand(input);
+      const command = readCommand(input, this.#config.protocolVersion);
       let geometry;
       let registry;
       let history: HistoryEntry[];
       let statistics: Statistics;
       let events: GameEvent[];
-      if (command.type === 'MOVE_GROUP') {
-        const group = this.#registry.get(command.groupId);
-        ensure(
-          !group.pieceIds.some((id) => this.#tray.includes(id)),
-          'Group is in tray',
-          'GROUP_IN_TRAY',
-        );
-        const result = moveTransaction(
+      let nextTray = this.#tray;
+      if (command.type !== 'UNDO') {
+        const result = commandTransaction(
           this.#registry,
           this.#workspace,
           this.#tray,
@@ -197,6 +193,7 @@ export class PuzzleEngine {
         );
         if (!result) return deepFreeze({ status: 'NO_OP' });
         geometry = result.forward;
+        nextTray = result.tray;
         registry = result.registry;
         const entry: HistoryEntry = deepFreeze({
           sequence: this.#sequence + 1,
@@ -227,6 +224,7 @@ export class PuzzleEngine {
         const last = this.#history.at(-1);
         ensure(last, 'No undo history', 'NO_UNDO_HISTORY');
         geometry = last.inversePatch;
+        nextTray = geometry.tray ?? this.#tray;
         registry = new GroupRegistry(
           this.#graph,
           applyGeometry(this.#registry.groups(), geometry),
@@ -242,11 +240,17 @@ export class PuzzleEngine {
         'SEQUENCE_EXHAUSTED',
       );
       const fromRevision = this.#revision.toString();
+      if (
+        this.#tray.length !== nextTray.length ||
+        this.#tray.some((id, index) => id !== nextTray[index])
+      )
+        events.push({ type: 'TRAY_CHANGED', tray: nextTray });
       if (!sameBounds(this.#workspace, geometry.workspace))
         events.push({ type: 'WORKSPACE_CHANGED', workspace: geometry.workspace });
       this.#registry = registry;
       this.#workspace = geometry.workspace;
       this.#status = geometry.status;
+      this.#tray = nextTray;
       this.#history = history;
       this.#statistics = statistics;
       this.#sequence += 1;

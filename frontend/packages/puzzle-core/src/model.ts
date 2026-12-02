@@ -6,6 +6,8 @@ export const VERSIONS = Object.freeze({
   hashVersion: 'jcs-sha256-v1',
 } as const);
 export const FP_SCALE = 256;
+export type CoreProtocolVersion = 1 | 2;
+export type CoreHashVersion = 'jcs-sha256-v1' | 'jcs-sha256-v2';
 export const LOGICAL_LONG_SIDE = 4096 * FP_SCALE;
 export const MAX_COORDINATE = 2 ** 24;
 export const MAX_SEQUENCE = 2 ** 31 - 1;
@@ -24,10 +26,10 @@ export interface Bounds {
   readonly maxY: number;
 }
 export interface PuzzleConfig {
-  readonly protocolVersion: 1;
+  readonly protocolVersion: CoreProtocolVersion;
   readonly generatorVersion: 'square-grid-v1';
   readonly prngVersion: 'xoshiro128ss-v1';
-  readonly hashVersion: 'jcs-sha256-v1';
+  readonly hashVersion: CoreHashVersion;
   readonly imageId: string;
   readonly imageVersion: string;
   readonly cutStrategy: 'square';
@@ -99,17 +101,29 @@ export interface MoveGroupCommand {
 export interface UndoCommand {
   readonly type: 'UNDO';
 }
-export type PuzzleCommand = MoveGroupCommand | UndoCommand;
+export interface PlaceFromTrayCommand {
+  readonly type: 'PLACE_FROM_TRAY';
+  readonly pieceId: number;
+  readonly targetOffset: Point;
+}
+export interface ReturnToTrayCommand {
+  readonly type: 'RETURN_TO_TRAY';
+  readonly pieceId: number;
+}
+export type UndoableCommand = MoveGroupCommand | PlaceFromTrayCommand | ReturnToTrayCommand;
+export type PuzzleCommand = UndoableCommand | UndoCommand;
 /** Geometry only: revision, sequence and cumulative statistics never roll back. */
 export interface GeometryDelta {
   readonly upsertGroups: readonly PieceGroup[];
   readonly removedGroupIds: readonly number[];
   readonly workspace: Bounds;
   readonly status: CoreStatus;
+  /** Required by v2 and forbidden by v1 wire validation. Order is authoritative. */
+  readonly tray?: readonly number[];
 }
 export interface HistoryEntry {
   readonly sequence: number;
-  readonly command: MoveGroupCommand;
+  readonly command: UndoableCommand;
   readonly forwardPatch: GeometryDelta;
   readonly inversePatch: GeometryDelta;
 }
@@ -119,9 +133,9 @@ export interface Statistics {
   readonly merges: number;
 }
 export interface PuzzleSnapshot {
-  readonly protocolVersion: 1;
-  readonly snapshotVersion: 1;
-  readonly hashVersion: 'jcs-sha256-v1';
+  readonly protocolVersion: CoreProtocolVersion;
+  readonly snapshotVersion: CoreProtocolVersion;
+  readonly hashVersion: CoreHashVersion;
   readonly definitionHash: string;
   readonly configHash: string;
   readonly state: PuzzleState;
@@ -167,7 +181,8 @@ export type GameEvent =
   | { readonly type: 'PROGRESS_CHANGED'; readonly progress: Progress }
   | { readonly type: 'UNDO_CHANGED'; readonly depth: number }
   | { readonly type: 'GAME_COMPLETED' }
-  | { readonly type: 'STATE_RESTORED' };
+  | { readonly type: 'STATE_RESTORED' }
+  | { readonly type: 'TRAY_CHANGED'; readonly tray: readonly number[] };
 export type ErrorCode =
   | 'INVALID_INPUT'
   | 'UNSUPPORTED_VERSION'
@@ -178,6 +193,8 @@ export type ErrorCode =
   | 'HASH_MISMATCH'
   | 'UNKNOWN_GROUP'
   | 'GROUP_IN_TRAY'
+  | 'PIECE_NOT_IN_TRAY'
+  | 'ONLY_SINGLE_PIECE'
   | 'NO_UNDO_HISTORY'
   | 'GAME_COMPLETED'
   | 'SEQUENCE_EXHAUSTED'

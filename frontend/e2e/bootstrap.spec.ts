@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
 async function waitForScene(page: Page, query = ''): Promise<Locator> {
-  await page.goto(`/${query}`);
+  await page.goto(`/?poc=1${query ? '&' + query.replace(/^\?/, '') : ''}`);
   await expect(page.getByTestId('renderer')).toHaveText(/^(WebGL|Canvas)$/);
   await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(page.getByTestId('camera-count')).toHaveText('2');

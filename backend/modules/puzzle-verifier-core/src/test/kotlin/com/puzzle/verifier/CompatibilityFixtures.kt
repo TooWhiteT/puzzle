@@ -14,17 +14,23 @@ import java.math.BigInteger
 import java.nio.file.Files
 import java.nio.file.Path
 
-internal fun loadFixture(repository: Path): JsonObject =
-    CanonicalJson.parse(Files.readString(repository.resolve("protocol/fixtures/core-v1/golden.json"))).jsonObject
+internal fun loadFixture(
+    repository: Path,
+    name: String = "core-v1",
+): JsonObject =
+    CanonicalJson.parse(Files.readString(repository.resolve("protocol/fixtures/$name/golden.json"))).jsonObject
 
 internal fun compatibilityReport(fixture: JsonObject): JsonObject {
     val config = CoreProtocol.config(fixture.getValue("config"))
     val definition = CoreProtocol.definition(fixture.getValue("definition"))
+    val protocol = config.number("protocolVersion", 1, 2).toInt()
     return buildJsonObject {
-        put("rounding", roundingVectors(fixture))
-        put("random", randomVectors(fixture))
-        put("canonical", canonicalVectors(fixture))
-        put("configHash", CanonicalJson.hash("config", config))
+        if (protocol == 1) {
+            put("rounding", roundingVectors(fixture))
+            put("random", randomVectors(fixture))
+            put("canonical", canonicalVectors(fixture))
+        }
+        put("configHash", CanonicalJson.hash("config", config, protocol))
         put("definitionHash", definition.text("definitionHash"))
         put(
             "snapshots",
@@ -32,7 +38,7 @@ internal fun compatibilityReport(fixture: JsonObject): JsonObject {
                 fixture.getValue("trace").jsonArray.map {
                     val frame = it.jsonObject
                     if (frame["command"] != JsonNull) {
-                        CoreProtocol.command(frame.getValue("command"))
+                        CoreProtocol.command(frame.getValue("command"), protocol)
                     }
                     val snapshot = CoreProtocol.snapshot(frame.getValue("snapshot"), config, definition)
                     buildJsonObject {
@@ -90,11 +96,13 @@ private fun canonicalVectors(fixture: JsonObject): JsonArray =
 
 fun main(args: Array<String>) {
     val repository = Path.of(args.single())
-    val fixture = loadFixture(repository)
-    val report: JsonElement = compatibilityReport(fixture)
-    check(report == fixture.getValue("expected")) { "Kotlin must equal independent Expected" }
-    val output = repository.resolve(".cache/fixtures/kotlin.json")
-    Files.createDirectories(output.parent)
-    Files.writeString(output, CanonicalJson.encode(report) + "\n")
-    println("Kotlin = Expected: M1 integer/PRNG/JCS/hash/DTO/progress compatibility; M7 replay is not implemented.")
+    for ((name, outputName) in listOf("core-v1" to "kotlin.json", "core-v2" to "kotlin-v2.json")) {
+        val fixture = loadFixture(repository, name)
+        val report: JsonElement = compatibilityReport(fixture)
+        check(report == fixture.getValue("expected")) { "Kotlin $name must equal independent Expected" }
+        val output = repository.resolve(".cache/fixtures/$outputName")
+        Files.createDirectories(output.parent)
+        Files.writeString(output, CanonicalJson.encode(report) + "\n")
+    }
+    println("Kotlin v1 + v2 = Expected: minimal protocol/hash compatibility; M7 command replay is not implemented.")
 }

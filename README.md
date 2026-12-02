@@ -2,7 +2,7 @@
 
 本地优先的网页拼图游戏平台。玩家端 React + TypeScript + Phaser 4，独立 React 管理端，服务端 Kotlin + Ktor 模块化单体。
 
-**M1 纯核心已完成，G1 已通过本机及[真实 CI](https://github.com/TooWhiteT/puzzle/actions/runs/46924615980)四作业验收。** 方块完整切割、自由桌面分组/吸附/合并、50步撤销、快照和基础 TS/Kotlin Fixtures 已落地；浏览器可交互拼图由 M2 接入。逐项状态和证据见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M1 验收报告](docs/milestones/M1-VALIDATION.md)。M2–M11 仍为 TODO；M0 的证据保留在 [M0 验收报告](docs/milestones/M0-VALIDATION.md)。
+**M2浏览器拼图已实现并通过本机验收，远程CI待验收（TESTING）。** 默认页可取放、拖动、吸附合并、50步撤销、缩放/平移及完成冻结；支持实际1000块、虚拟托盘、Worker/Canvas回退及纹理恢复。Core v2显式扩展托盘，v1保持兼容。逐项状态和证据见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M2验收报告](docs/milestones/M2-VALIDATION.md)。M3–M11仍为TODO，M0/M1验收记录保留。
 
 ## 工程目录
 
@@ -12,6 +12,9 @@ frontend/
   apps/admin               # 独立管理端
   packages/typescript-config
   packages/puzzle-core     # M1 纯 TS 核心；无 DOM/Node/Phaser/存储依赖
+  packages/game-engine     # M2 Phaser4 渲染/输入/Camera/生命周期
+  packages/game-worker     # M2 Blob→Worker/Canvas→裁剪图集
+  packages/game-bridge     # M2 命令/补丁 + Zustand低频摘要
   e2e/                     # Chromium / Firefox / WebKit 与移动视口检查
   scripts/check-protocol.mjs
 backend/
@@ -50,7 +53,7 @@ pnpm --filter @puzzle/web dev
 pnpm --filter @puzzle/admin dev
 ```
 
-玩家端 [localhost:5173](http://127.0.0.1:5173)，管理端 [localhost:5174](http://127.0.0.1:5174)。M0 页面和纹理检查可在 Ktor 未启动时使用。
+玩家端 [localhost:5173](http://127.0.0.1:5173)，管理端 [localhost:5174](http://127.0.0.1:5174)。M2演示无需Ktor，默认目标64实际60、全托盘，创建前展示实际数；可选实际1000块。刷新不保存，不含本地图片导入、完整规则、计时或评分。M0纹理检查保留在 `/?poc=1`。
 
 ```bash
 cd backend
@@ -69,6 +72,7 @@ pnpm protocol:check      # 独立协议 CI 命令：Spectral + Ajv + 独立预�
 pnpm exec playwright install chromium firefox webkit
 pnpm test:e2e            # 对两个生产构建运行浏览器检查
 pnpm --filter @puzzle/puzzle-core benchmark # 实际1000块逻辑采样，非渲染FPS
+pnpm benchmark:game      # build后采样1000块真实Phaser场景，原始JSON在.cache/benchmarks
 
 # backend 下
 ./gradlew check test assemble --dependency-verification strict
@@ -78,7 +82,7 @@ bash scripts/check-infra.sh
 bash scripts/check-core-fixtures.sh # Python独立预期 + TS实际状态 + Kotlin协议，三方必须相等
 ```
 
-`check-infra.sh` 启动开发依赖后验证真实 PG 查询、Redis PING 和 Mailpit 就绪状态，保留数据卷。浏览器检查当前是基础兼容性与移动视口模拟，不是完整拼图、真机或性能验收。
+`check-infra.sh` 启动开发依赖后验证真实PG查询、Redis PING和Mailpit就绪状态，保留数据卷。E2E含M0兼容性和M2真实游戏交互，移动视口为模拟。基准记录实际GPU标识；本机headless实测为SwiftShader软件渲染，不能代替物理手机/硬件GPU或M11完整验收。
 
 [GitHub Actions](https://github.com/TooWhiteT/puzzle/actions) 配置为四个作业：frontend（含协议及浏览器）、backend（含 Netty HTTP 烟测）、infrastructure（真实 Compose）、core-contract（TS=Kotlin=独立预期，保存两端报告）。验收结果以 PROGRESS 中记录的实际运行链接和提交为准。
 
@@ -86,4 +90,4 @@ bash scripts/check-core-fixtures.sh # Python独立预期 + TS实际状态 + Kotl
 
 先读 [AGENTS.md](AGENTS.md)、[DECISIONS](docs/DECISIONS.md)、[PRD](docs/product/PRD.md)、当前里程碑和相关模块 AGENTS。已确认架构与规则不变：本地图片及衍生资源不上传；TS Core 与 Kotlin Verifier 独立；Phaser 不保存权威规则；正式成绩、积分和排名由服务端定义。M0 的 POC 不提供任何游戏规则、评分、认证或正式成绩能力。
 
-工程版本、Phaser声明检查例外及POC范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md)。用户确认的 [Game Core v1](protocol/specifications/game-core-v1.md) 未改变：数量可近似，完整覆盖优先。其他规则/评分参数按 DECISIONS 在对应阶段确认。下一阶段从 M2-01 接入 Phaser 4 / GameBridge / StatePatch 和托盘命令；Kotlin 完整命令重放仍在 M7。
+工程版本、Phaser声明检查例外及范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md) / [ADR-006](docs/adr/ADR-006-m2-rendering.md)。用户确认的 [Game Core v1](protocol/specifications/game-core-v1.md)保持兼容；[v2](protocol/specifications/game-core-v2.md)增加原子托盘事务，数量仍可近似、完整覆盖优先。下一阶段先确认M3切割/摆放/操作规则矩阵等必需参数，再从M3-01实施；Kotlin完整命令重放仍在M7。

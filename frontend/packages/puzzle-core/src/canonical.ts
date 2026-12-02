@@ -197,8 +197,13 @@ export function parseCoreJson(text: string): unknown {
   ensure(position === text.length, 'Trailing JSON content');
   return result;
 }
-export function domainHash(domain: HashDomain, payload: unknown): string {
-  return [...sha256(utf8(`puzzle:${domain}:v1\n${canonicalize(payload)}`))]
+export function domainHash(domain: HashDomain, payload: unknown, version: 1 | 2 = 1): string {
+  ensure(
+    version === 1 || (version === 2 && domain !== 'definition'),
+    'Unsupported hash domain version',
+    'UNSUPPORTED_VERSION',
+  );
+  return [...sha256(utf8(`puzzle:${domain}:v${version}\n${canonicalize(payload)}`))]
     .map((byte) => byte.toString(16).padStart(2, '0'))
     .join('');
 }

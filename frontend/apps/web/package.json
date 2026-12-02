@@ -12,7 +12,11 @@
   "dependencies": {
     "phaser": "4.2.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "@puzzle/puzzle-core": "workspace:*",
+    "@puzzle/game-engine": "workspace:*",
+    "@puzzle/game-bridge": "workspace:*",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@puzzle/typescript-config": "workspace:*"
