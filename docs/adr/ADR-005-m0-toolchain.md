@@ -20,4 +20,6 @@ CI 使用设计推荐的 GitHub Actions，尚未配置远程仓库时仅交付�
 
 第二轮 Firefox 日志确认容器 root 与 GitHub 挂载会话目录的 pwuser 所有权不匹配。容器以镜像已有 pwuser 运行，保持系统 HOME 定义；不修改测试或浏览器实现。
 
+CI job 通过 `npm_config_store_dir` 将根目录 setup-node 缓存查询和 frontend 安装统一到仓库 .cache/pnpm，避免跨工作目录读取不同 store。普通本地开发继续使用 frontend/.npmrc 的项目内缓存。
+
 参考：[Phaser 官方发布](https://phaser.io/download/phaser4)、[Ktor 发布](https://ktor.io/docs/releases.html)、[Kotlin/Gradle 兼容范围](https://kotlinlang.org/docs/gradle-configure-project.html)、[Detekt 编译器隔离说明](https://detekt.dev/docs/1.23.8/gettingstarted/gradle/)。

@@ -59,6 +59,7 @@ GPU 故障注入仅配置 Chromium 桌面/移动模拟，两个实例实际通�
 - 远程 CI 未成功前，M0-11=TESTING、M0=TESTING、G0 未放行。下一步提交初始化工程并在用户指定仓库运行三个作业，记录真实链接和结果。
 - 首轮 [CI 46890954104](https://github.com/TooWhiteT/puzzle/actions/runs/46890954104)，实现提交 `9ab75297d190091782782bd1c0a39e6ca16afe7f`：backend/infrastructure 成功；frontend 工程检查成功，但浏览器安装持续约 13 分钟未进入测试。切换到固定摘要的同版本官方 Playwright 镜像重新运行；首轮将由新推送取消，未宣称整体通过。Node/pnpm、浏览器测试矩阵和断言不变。
 - 第二轮 [CI 46893503062](https://github.com/TooWhiteT/puzzle/actions/runs/46893503062)，提交 `eb88b7d78dfe4a8e9a940869b1aaefb53e86c84a`：backend/infrastructure 成功；浏览器 26 passed/7 failed/2 skipped。7 项失败均为 Firefox 拒绝 root 在 pwuser 所有的会话目录启动。容器改用已有 pwuser，保持 HOME 定义、矩阵与断言，重新验收。
+- 第三轮 [CI 46894496039](https://github.com/TooWhiteT/puzzle/actions/runs/46894496039)，提交 `14cfbdce9220b225a4f110e94f25ce2bac9845ef`：backend/infrastructure 成功，浏览器 32 passed/3 skipped/0 failed（27.8s）；post setup-node 缓存步骤因路径不存在失败。缓存步骤在仓库根目录读取默认 store，而 Workspace 在 frontend 下按项目配置使用 .cache/pnpm；通过 CI job 级 npm_config_store_dir 统一绝对路径，重新验证整个流水线。
 - Phaser 声明检查例外及取消条件见 ADR-005。应用源码仍为严格类型检查，纯 Core 尚未实现。
 - Phaser 压缩前 chunk 约 1,367.67 kB / gzip 357.12 kB，触发 Vite 默认 500 kB 提示；它已独立延迟加载。M0 没有性能目标验收或体积达标承诺，M2/M11 按实际负载评估。
 - 未接入 Exposed/Flyway/Redis 应用层、JWT/RBAC、OSS、业务 API 或任何正式成绩；这是 M0 范围边界，相关后续任务仍 TODO。

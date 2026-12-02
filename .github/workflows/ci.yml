@@ -21,6 +21,7 @@ jobs:
         working-directory: frontend
     env:
       SCARF_ANALYTICS: "false"
+      npm_config_store_dir: ${{ github.workspace }}/.cache/pnpm
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
