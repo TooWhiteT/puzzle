@@ -1,0 +1,79 @@
+name: M0 checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      SCARF_ANALYTICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.5.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-reports
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check, test and build with strict dependency verification
+        working-directory: backend
+        run: ./gradlew check test assemble :app:server-bootstrap:installDist --dependency-verification strict --no-daemon
+      - name: Probe the real Netty server
+        working-directory: backend
+        run: |
+          app/server-bootstrap/build/install/server-bootstrap/bin/server-bootstrap > ../api-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for probe in live ready startup; do
+            curl --retry 40 --retry-connrefused --retry-delay 1 --fail "http://127.0.0.1:8080/health/$probe"
+          done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: backend-reports
+          path: |
+            backend/**/build/reports
+            api-smoke.log
+  infrastructure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-infra.sh
+      - name: Stop CI infrastructure
+        if: always()
+        run: docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml down --volumes

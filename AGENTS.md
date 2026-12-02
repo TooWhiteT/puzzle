@@ -1,0 +1,29 @@
+# AGENTS.md — Puzzle Platform
+
+## 项目目标与当前状态
+本仓库目标是 V1.0 网页拼图游戏平台。M0 基础工程已建立，正在执行 G0 验收；M1–M11 未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；M0 证据见 `docs/milestones/M0-VALIDATION.md`。
+
+## 不可违反的约束
+- 玩家端 React + TypeScript + Phaser 4；管理端独立 React+TS；服务端统一 Kotlin+Ktor、Gradle 多模块模块化单体。PostgreSQL、Exposed、Redis、云厂商 OSS、JWT+Refresh、RBAC、Docker Compose。不得擅自更换或增设独立 Node.js 后端。
+- Puzzle Core 纯 TS，不依赖 UI、DOM、Phaser、IndexedDB、网络；Kotlin Verifier Core 不依赖 Ktor、Exposed、Redis。GameBridge 传命令和补丁，Phaser 不修改权威规则；React 不保存每帧全量拼块状态。
+- 本地优先；本地上传图片及衍生资源禁止通过任何网络路径上传。V1.0 不云同步未完成游戏。
+- 四种切割、三种操作、四种规则；无旋转；50步撤销，Redo仅预留；拖拽+吸附原子；挑战持续倒计时、超时只重试/退出；完成后冻结。
+- 正式成绩仅服务端权威定义、重放、时间和评分；合法辅助/撤销不扣分、不做排名次级条件。用户/图/预设难度首次积分仅一次；PG 原子结算、流水和幂等约束；Redis 可重建，禁止直接修改排名。不要宣称反作弊无漏洞。
+- 图片内容版本不可变，普通下架保护历史；无推荐难度；版权撤销单独处理。权限服务端默认拒绝，敏感操作审计，密钥不入 Git/前端/日志。
+- 协议、规则、生成器、评分、哈希版本化；修改核心规则同步两端及 Golden Fixtures，A=B=Expected。禁止直接依赖默认浮点取整/Map 遍历/系统随机数。生产 DDL 由 Flyway 管理，不自动改表。
+
+## 工作流程
+1. 读取当前 milestone 与相关详细设计，核实前置依赖及 DECISIONS；未锁定高影响参数需先记录建议与影响，不静默把候选视为已确认。遇架构冲突登记 ADR，不能任意替换。
+2. 按任务编号实施，优先最小可运行闭环；不提前生成无用模块或后续版本功能。保留现有无关改动。
+3. 增加单元/集成/契约/跨语言/E2E 测试，执行真实命令，修复失败，不伪造测试/性能/部署结果。
+4. 更新 API/Schema/迁移/设计文档、TASKS 状态及 PROGRESS，报告改动、实际测试、遗留问题。未验收不得 DONE。
+
+## 实际命令与当前范围
+- frontend：`pnpm install --frozen-lockfile`（首次生成 lock 后），`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`，`pnpm --filter @puzzle/web dev`，admin 同理。
+- backend：`./gradlew check test assemble --dependency-verification strict`、`./gradlew :app:server-bootstrap:run`；Windows 用 gradlew.bat。migration-bootstrap、Flyway 与 DB/Redis 应用适配器在 M5 创建，M0 不做 DDL。
+- Compose：`docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml up -d postgres redis mailpit`；实际环境用 config 校验。
+- 共享协议：frontend 下 `pnpm protocol:check`；当前只有 bootstrap 健康契约。游戏 Golden Fixtures 从 M1 建立，任何核心改动执行两端 Fixtures。
+- M0 POC：`pnpm test:e2e`；只验证纹理/Worker/输入/生命周期。不要将其扩展成 M1/M2 核心实现。工具链决策及 web 声明检查例外见 ADR-005。
+
+## Definition of Done
+满足当前任务验收；正确架构与范围；真实构建与相关测试成功；异常/边界、安全、数据一致性；无敏感泄漏；契约/文档/进度同步。任何 P0 阻断不得发布。详细门禁见 `docs/engineering/TESTING_STRATEGY.md` 与 `docs/milestones/ACCEPTANCE_CRITERIA.md`。

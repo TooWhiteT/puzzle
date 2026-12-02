@@ -1,0 +1,10 @@
+openapi: 3.1.0
+info:
+  title: Puzzle Player API
+  version: 0.0.0
+  description: Reserved player namespace. M0 implements no business endpoints; contracts arrive in M5–M9.
+  contact:
+    name: Puzzle Platform
+servers:
+  - url: /api/v1
+paths: {}

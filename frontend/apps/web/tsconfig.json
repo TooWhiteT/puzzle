@@ -1,0 +1,6 @@
+{
+  "extends": "@puzzle/typescript-config/react.json",
+  "compilerOptions": { "types": ["vite/client"], "skipLibCheck": true },
+  "include": ["src"],
+  "exclude": ["src/poc/texture.worker.ts"]
+}

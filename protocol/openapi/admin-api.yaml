@@ -1,0 +1,10 @@
+openapi: 3.1.0
+info:
+  title: Puzzle Admin API
+  version: 0.0.0
+  description: Reserved admin namespace. M0 implements no authentication or management endpoints.
+  contact:
+    name: Puzzle Platform
+servers:
+  - url: /api/admin/v1
+paths: {}

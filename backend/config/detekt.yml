@@ -1,0 +1,6 @@
+config:
+  validation: true
+style:
+  MagicNumber:
+    active: true
+    ignoreNumbers: ['-1', '0', '1', '2', '3', '8080', '65535']

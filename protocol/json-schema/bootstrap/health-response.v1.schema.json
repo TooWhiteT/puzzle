@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:puzzle:bootstrap:health-response:v1",
+  "title": "Bootstrap health response",
+  "description": "Process-only health. Does not claim PostgreSQL or Redis readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "service", "scope"],
+  "properties": {
+    "status": { "const": "UP" },
+    "service": { "const": "puzzle-api" },
+    "scope": { "const": "bootstrap" }
+  }
+}

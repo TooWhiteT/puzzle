@@ -1,0 +1,31 @@
+[
+  {
+    "name": "bootstrap up",
+    "valid": true,
+    "value": { "status": "UP", "service": "puzzle-api", "scope": "bootstrap" }
+  },
+  {
+    "name": "scope required",
+    "valid": false,
+    "value": { "status": "UP", "service": "puzzle-api" }
+  },
+  {
+    "name": "unknown status",
+    "valid": false,
+    "value": {
+      "status": "READY",
+      "service": "puzzle-api",
+      "scope": "bootstrap"
+    }
+  },
+  {
+    "name": "unexpected data",
+    "valid": false,
+    "value": {
+      "status": "UP",
+      "service": "puzzle-api",
+      "scope": "bootstrap",
+      "token": "unexpected"
+    }
+  }
+]

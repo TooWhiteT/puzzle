@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: Puzzle Bootstrap Health API
+  version: 0.0.0
+  description: M0 process health only. Database and Redis readiness are introduced in M5.
+  contact:
+    name: Puzzle Platform
+servers:
+  - url: /
+tags:
+  - name: Health
+    description: Internal process probes.
+paths:
+  /health/live:
+    get:
+      operationId: getLiveness
+      summary: Check process liveness
+      description: Confirms the bootstrap process can serve requests.
+      tags: [Health]
+      responses:
+        "200":
+          $ref: "#/components/responses/HealthUp"
+  /health/ready:
+    get:
+      operationId: getBootstrapReadiness
+      summary: Check bootstrap readiness
+      description: M0 has no database or Redis connection and reports bootstrap scope only.
+      tags: [Health]
+      responses:
+        "200":
+          $ref: "#/components/responses/HealthUp"
+  /health/startup:
+    get:
+      operationId: getStartupHealth
+      summary: Check process startup
+      description: Confirms bootstrap routes have been installed.
+      tags: [Health]
+      responses:
+        "200":
+          $ref: "#/components/responses/HealthUp"
+components:
+  responses:
+    HealthUp:
+      description: The bootstrap process is available.
+      headers:
+        Cache-Control:
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/json:
+          schema:
+            $ref: ../json-schema/bootstrap/health-response.v1.schema.json

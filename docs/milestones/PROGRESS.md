@@ -1,0 +1,32 @@
+# 开发进度
+
+更新日期：2026-12-02（Asia/Shanghai）。M0 已完成本机验收：12 DONE、1 TESTING；等待远程 GitHub Actions。M1–M11 的 257 项任务仍为 TODO。只依据实际验收更新。
+
+| 里程碑 | 任务数 | 状态 | 验收记录 |
+|---|---:|---|---|
+| M0 | 13 | TESTING | 本机构建、协议、JUnit、Compose、32 项浏览器测试通过；3 项受控跳过；远程 CI 待运行 |
+| M1 | 18 | TODO | 未执行 |
+| M2 | 20 | TODO | 未执行 |
+| M3 | 20 | TODO | 未执行 |
+| M4 | 23 | TODO | 未执行 |
+| M5 | 26 | TODO | 未执行 |
+| M6 | 26 | TODO | 未执行 |
+| M7 | 22 | TODO | 未执行 |
+| M8 | 27 | TODO | 未执行 |
+| M9 | 27 | TODO | 未执行 |
+| M10 | 23 | TODO | 未执行 |
+| M11 | 25 | TODO | 未执行 |
+
+状态：TODO / IN_PROGRESS / BLOCKED / REVIEW / TESTING / DONE / DEFERRED。任务级状态维护在 TASKS.md。
+
+每次更新记录任务编号、变更、执行命令、实际结果、阻塞及后续事项。
+
+## 2026-12-02 · M0 初始化
+
+- 完整读取根与模块 AGENTS、README、全部原始设计文档。初始目录只有文档，无 Git 或业务代码；已初始化 main 并连接用户指定的空远程 `https://github.com/TooWhiteT/puzzle.git`。
+- M0-01–10、12–13：完成双端独立 Vite/React/TS、Ktor Netty 健康检查、Gradle 多模块及 Convention Plugin、依赖锁和校验、静态检查、bootstrap 协议、开发 Compose 与 Phaser/Worker POC。
+- 实际成功命令：`pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test:e2e`、`./gradlew check test assemble --dependency-verification strict`、真实 Ktor HTTP GET、`bash scripts/check-infra.sh`。
+- 结果：Vitest 1/1、JUnit 4/4、Spectral/Ajv + 4 个独立健康用例；浏览器 32 passed/3 skipped/0 failed，三个真实依赖容器 Healthy。详细环境、命令、初轮失败及修复见 [M0-VALIDATION](M0-VALIDATION.md)。
+- M0-11=TESTING：已建立 3 作业 GitHub Actions；未将本机成功代替远程 CI 成功，G0 尚未整体放行。
+- 未变更 D01–D12 或游戏规则。工程落地及 Phaser 类型声明例外见 ADR-005；M1–M11 未提前开始。
+- 后续：运行远程 CI 并记录证据，再将 M0 转为 DONE；下一阶段先确认 M1 必需确定性参数，再从 M1-01 实施。
