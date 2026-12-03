@@ -1,6 +1,6 @@
 # M2 实现与验收记录
 
-日期：2026-12-03（Asia/Shanghai）。当前状态：TESTING；本机G2检查通过，远程CI待验收，任务未标DONE。前置M1/G1证据见M1-VALIDATION。用户逐项确认P1–P3后实施，参数来源为 [M2-PARAMETER-PROPOSAL](M2-PARAMETER-PROPOSAL.md)，没有替换Phaser4、React/TS或Kotlin/Ktor架构。
+日期：2026-12-03（Asia/Shanghai）。当前状态：DONE；M2-01–20通过G2，本机及最终远程CI均已验收。前置M1/G1证据见M1-VALIDATION。用户逐项确认P1–P3后实施，参数来源为 [M2-PARAMETER-PROPOSAL](M2-PARAMETER-PROPOSAL.md)，没有替换Phaser4、React/TS或Kotlin/Ktor架构。
 
 ## 实际范围与任务证据
 
@@ -65,7 +65,7 @@ v2仅扩展托盘事务与版本域：definition保持v1，config/history/state�
 
 ## 1000块实际渲染基准
 
-原始数据：[M2-rendering-benchmark-local.json](evidence/M2-rendering-benchmark-local.json)。全量逐帧数据保留，未删除抖动样本。样例截图：[桌面完成图](evidence/M2-complete-desktop.png)、[移动视口完成图](evidence/M2-complete-mobile.png)。
+本机原始数据：[M2-rendering-benchmark-local.json](evidence/M2-rendering-benchmark-local.json)，采自首轮渲染提交5656fd6；最终生命周期修复另由CI重新独立采样，见下文。全量逐帧数据保留，未删除抖动样本。样例截图：[桌面完成图](evidence/M2-complete-desktop.png)、[移动视口完成图](evidence/M2-complete-mobile.png)。
 
 Chromium159.0.8154.6，headless，实际WebGL后端为 **ANGLE / Vulkan SwiftShader（软件渲染）**，MAX_TEXTURE_SIZE8192；不能把它写成Apple硬件GPU成绩。桌面1440×1000 DPR1，Pixel7视口模拟（渲染DPR封顶1.5）使用同一软件渲染设备。每场景warmup1秒、至少300次真实Scene.update间隔，固定8:5定义25×40=1000块。分散/重叠/大组场景采样前断言1000张图像均可见；托盘场景世界Image=0且池<60。采样过程中权威状态必须逐字段不变。
 
@@ -84,6 +84,23 @@ Chromium159.0.8154.6，headless，实际WebGL后端为 **ANGLE / Vulkan SwiftSha
 
 FPS按 `1000/原始间隔均值` 计算，P95按升序nearest-rank；这里是基准建立和实测，不将约59–60FPS改写成所有帧稳定60。手机真机、硬件GPU、30分钟内存/纹理趋势与M11完整性能门禁尚未验证，继续留在M4/M11。
 
+## 最终提交的CI性能证据
+
+最终实现 `9b26df118c9636ab37a40a5fc1bc9f1626b8bb5d`，CI CPU型号为AMD EPYC 9V74 80-Core Processor，Linux x64；WebGL为ANGLE/SwiftShader Subzero软件渲染。CPU型号不代表runner实际分配的核心数。与本机采用相同8场景及每场景300帧，实际GPU标识/浏览器/原始间隔保留在 [M2-rendering-benchmark-ci.json](evidence/M2-rendering-benchmark-ci.json)。
+
+| CI视口   | 场景              | 均值FPS | 帧间隔P95 ms | 最大间隔ms |
+| -------- | ----------------- | ------: | -----------: | ---------: |
+| 桌面     | 1000分散单块      |   20.94 |        51.10 |      94.10 |
+| 桌面     | 1000重叠单块      |   19.01 |        56.30 |     162.00 |
+| 桌面     | 999块组拖动+1单块 |   22.40 |        48.90 |      86.50 |
+| 桌面     | 1000托盘滚动      |   45.32 |        26.50 |      47.20 |
+| 移动模拟 | 1000分散单块      |   46.35 |        25.00 |      42.70 |
+| 移动模拟 | 1000重叠单块      |   40.60 |        26.80 |      49.90 |
+| 移动模拟 | 999块组拖动+1单块 |   47.95 |        24.10 |      40.30 |
+| 移动模拟 | 1000托盘滚动      |   60.00 |        17.00 |      22.00 |
+
+CI桌面1000全可见约19–22FPS，低于候选60FPS目标；不能将本机约59–60FPS推断为所有环境达标。M2-20验收为建立并执行真实基准；硬件GPU、物理移动设备及M11性能目标尚未认证。保持已确认标准预算和Phaser选型，按M4/M11继续测量与优化，不通过隐藏拼块或降低样本数制造达标。
+
 ## 实际发现与修复
 
 - 1000块初轮初始化过慢：逐块在2048²大页上自复制边缘会反复快照大页。改为复用小scratch tile裁剪/保护后一次blit，保留几何和采样保护；真实1000块托盘E2E约0.9–2.5s，单独初始化见表。
@@ -96,8 +113,17 @@ FPS按 `1000/原始间隔均值` 计算，P95按升序nearest-rank；这里是�
 
 ## 远程与遗留
 
-首轮实现 `5656fd62aaa7fed8f654e3cb00c03c3df88c85c8` 的 [CI 46935182414](https://github.com/TooWhiteT/puzzle/actions/runs/46935182414) 四作业全部成功；收尾暂停边界修复待最终提交的远程复验。CI保持frontend/backend/infrastructure/core-contract四作业，新增1000块软件渲染基准和截图artifact；不以性能候选值作未经设备确认的硬门禁。
+最终实现 `9b26df118c9636ab37a40a5fc1bc9f1626b8bb5d` 的 [GitHub Actions 47005007483](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483) 已完成且四作业全部success；其后的验收文档提交只更新状态/证据并使用[skip ci]，不改变代码或流水线。
 
-没有已知P0阻断。本阶段不交付本地图片导入/持久化、完整48组合、计时/评分/正式成绩；刷新演示会丢失本局，界面已明确提示。Phaser声明的两处上游错误仍以限定适配器skipLibCheck例外处理，详见ADR-005/006。
+| 作业           | 结果    | 证据                                                                                      |
+| -------------- | ------- | ----------------------------------------------------------------------------------------- |
+| frontend       | success | [实际运行](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483/job/143907647239) |
+| infrastructure | success | [实际运行](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483/job/143907647542) |
+| core-contract  | success | [实际运行](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483/job/143907647562) |
+| backend        | success | [实际运行](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483/job/143907647681) |
+
+frontend实际输出99 passed/6受控skip、0失败（3.4分钟），随后8场景基准成功；backend含严格构建和真实Netty HTTP烟测，infrastructure含真实PG/Redis/Mailpit。core-contract的四份artifact已下载重新逐字段比较，v1/v2均为TS=Kotlin=独立Expected。基准JSON同样从成功run下载；artifact ID、digest、源提交与四作业清单见 [M2-ci-evidence.json](evidence/M2-ci-evidence.json)。
+
+没有已知P0阻断；CI软件渲染下的性能目标缺口已如实登记，不能据此宣称全设备性能通过。本阶段不交付本地图片导入/持久化、完整48组合、计时/评分/正式成绩；刷新演示会丢失本局，界面已明确提示。Phaser声明的两处上游错误仍以限定适配器skipLibCheck例外处理，详见ADR-005/006。
 
 下一阶段为M3：先确认其余切割算法、四种初始摆放、三操作/四规则矩阵及吸附比例/辅助语义等高影响参数，再按M3-01开始；此任务没有提前开发M3。

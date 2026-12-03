@@ -1,6 +1,6 @@
 # 完整任务清单 · 270 项
 
-任务状态按实际验收维护；M0/M1共31项DONE，G0/G1已通过本机与远程CI；M2的20项本机通过、远程待验收，保留TESTING；M3–M11共219项TODO。当前阶段之外不提前实现。候选方案以DECISIONS为准。
+任务状态按实际验收维护；M0/M1/M2共51项DONE，G0/G1/G2已通过本机与远程CI；M3–M11共219项TODO。当前阶段之外不提前实现。候选方案以DECISIONS为准。
 
 ## M0 · 项目初始化与基础工程
 
@@ -63,26 +63,26 @@
 
 | 任务编号 | 开发任务 | 状态 |
 |---|---|---|
-| M2-01 | GameController 与 Phaser 生命周期 | TESTING |
-| M2-02 | BootScene、PuzzleScene | TESTING |
-| M2-03 | Web Worker 图片处理基础设施 | TESTING |
-| M2-04 | 拼块纹理动态裁剪 | TESTING |
-| M2-05 | MaxRects 多页纹理图集 | TESTING |
-| M2-06 | TextureAtlasManager | TESTING |
-| M2-07 | PieceRenderer | TESTING |
-| M2-08 | GroupRenderer | TESTING |
-| M2-09 | RenderRegistry | TESTING |
-| M2-10 | Camera 缩放、平移、边界控制 | TESTING |
-| M2-11 | 鼠标及触摸输入 | TESTING |
-| M2-12 | 空间索引与精确命中检测 | TESTING |
-| M2-13 | 拖拽预览与释放命令 | TESTING |
-| M2-14 | StatePatch 增量渲染 | TESTING |
-| M2-15 | 虚拟化碎片托盘 | TESTING |
-| M2-16 | GameBridge | TESTING |
-| M2-17 | React 游戏工作台 | TESTING |
-| M2-18 | 基础吸附动画及完成反馈 | TESTING |
-| M2-19 | 纹理资源释放及场景销毁 | TESTING |
-| M2-20 | 1000块渲染性能基准测试 | TESTING |
+| M2-01 | GameController 与 Phaser 生命周期 | DONE |
+| M2-02 | BootScene、PuzzleScene | DONE |
+| M2-03 | Web Worker 图片处理基础设施 | DONE |
+| M2-04 | 拼块纹理动态裁剪 | DONE |
+| M2-05 | MaxRects 多页纹理图集 | DONE |
+| M2-06 | TextureAtlasManager | DONE |
+| M2-07 | PieceRenderer | DONE |
+| M2-08 | GroupRenderer | DONE |
+| M2-09 | RenderRegistry | DONE |
+| M2-10 | Camera 缩放、平移、边界控制 | DONE |
+| M2-11 | 鼠标及触摸输入 | DONE |
+| M2-12 | 空间索引与精确命中检测 | DONE |
+| M2-13 | 拖拽预览与释放命令 | DONE |
+| M2-14 | StatePatch 增量渲染 | DONE |
+| M2-15 | 虚拟化碎片托盘 | DONE |
+| M2-16 | GameBridge | DONE |
+| M2-17 | React 游戏工作台 | DONE |
+| M2-18 | 基础吸附动画及完成反馈 | DONE |
+| M2-19 | 纹理资源释放及场景销毁 | DONE |
+| M2-20 | 1000块渲染性能基准测试 | DONE |
 
 **验收：** 方块图可拖动、吸附、撤销、托盘取放、Camera；React 不重建 Phaser；release 一次命令；1000块性能基准；托盘核心命令先补齐。
 

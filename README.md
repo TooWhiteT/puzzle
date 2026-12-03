@@ -2,7 +2,7 @@
 
 本地优先的网页拼图游戏平台。玩家端 React + TypeScript + Phaser 4，独立 React 管理端，服务端 Kotlin + Ktor 模块化单体。
 
-**M2浏览器拼图已实现并通过本机验收，远程CI待验收（TESTING）。** 默认页可取放、拖动、吸附合并、50步撤销、缩放/平移及完成冻结；支持实际1000块、虚拟托盘、Worker/Canvas回退及纹理恢复。Core v2显式扩展托盘，v1保持兼容。逐项状态和证据见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M2验收报告](docs/milestones/M2-VALIDATION.md)。M3–M11仍为TODO，M0/M1验收记录保留。
+**M2已完成，G2已通过本机及[真实CI](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483)四作业验收。** 默认页可取放、拖动、吸附合并、50步撤销、缩放/平移及完成冻结；支持实际1000块、虚拟托盘、Worker/Canvas回退及纹理恢复。Core v2显式扩展托盘，v1保持兼容。逐项状态和证据见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M2验收报告](docs/milestones/M2-VALIDATION.md)。M3–M11仍为TODO，M0/M1验收记录保留。
 
 ## 工程目录
 
