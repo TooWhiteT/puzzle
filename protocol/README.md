@@ -16,3 +16,5 @@
 根目录执行 `bash scripts/check-core-fixtures.sh`，对v1和v2分别确认 `TypeScript = Kotlin = 独立 Expected`。v1实际执行7条命令、比较8个完整状态；v2验证15个取放/撤销/拒绝/完成检查点。Kotlin M1/M2做协议读取、基础成员/进度与摘要兼容，不执行生成器或命令重放；完整权威重放/规则/评分仍在 M7。CI 的 core-contract 单独执行三方门禁并保存四份两端报告。
 
 游戏协议、生成器、规则、评分、哈希版本独立；不自动用某一端输出覆盖预期。Schema 只描述结构，不能代替全量语义/历史校验；普通摘要不能证明正式成绩可信。
+
+M3已确认的 [Game Core v3参数基线](specifications/game-core-v3.md) 目前是设计文档，尚无对应可执行Schema、Golden或实现；当前检查命令仍只验证已交付的v1/v2。M3需配套新增最小Kotlin协议/摘要/精确评分算术及独立预期，完整重放留M7。

@@ -90,4 +90,4 @@ bash scripts/check-core-fixtures.sh # Python独立预期 + TS实际状态 + Kotl
 
 先读 [AGENTS.md](AGENTS.md)、[DECISIONS](docs/DECISIONS.md)、[PRD](docs/product/PRD.md)、当前里程碑和相关模块 AGENTS。已确认架构与规则不变：本地图片及衍生资源不上传；TS Core 与 Kotlin Verifier 独立；Phaser 不保存权威规则；正式成绩、积分和排名由服务端定义。M0 的 POC 不提供任何游戏规则、评分、认证或正式成绩能力。
 
-工程版本、Phaser声明检查例外及范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md) / [ADR-006](docs/adr/ADR-006-m2-rendering.md)。用户确认的 [Game Core v1](protocol/specifications/game-core-v1.md)保持兼容；[v2](protocol/specifications/game-core-v2.md)增加原子托盘事务，数量仍可近似、完整覆盖优先。下一阶段先确认M3切割/摆放/操作规则矩阵等必需参数，再从M3-01实施；Kotlin完整命令重放仍在M7。
+工程版本、Phaser声明检查例外及范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md) / [ADR-006](docs/adr/ADR-006-m2-rendering.md)。用户确认的 [Game Core v1](protocol/specifications/game-core-v1.md)保持兼容；[v2](protocol/specifications/game-core-v2.md)增加原子托盘事务，数量仍可近似、完整覆盖优先。M3的P1–P6已全部确认，见 [Game Core v3参数基线](protocol/specifications/game-core-v3.md)；当前仅冻结设计，M3实现仍为TODO，正式开始后从M3-01实施。Kotlin完整命令重放仍在M7。

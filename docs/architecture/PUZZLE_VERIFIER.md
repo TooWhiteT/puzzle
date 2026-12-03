@@ -4,6 +4,8 @@ M1 已建立 `backend/modules/puzzle-verifier-core` 最小纯 Kotlin 模块：�
 
 M2同步增加Core v2 DTO、必填有序tray增量、配置/快照标签及v2摘要域；不可变definition继续v1，旧协议全部保留。`CoreProtocol.command(value, protocol=1)`默认仍拒绝新托盘命令，显式2才读取。v1/v2独立Fixtures都执行TS=Kotlin=Expected，M2增加2项JUnit兼容测试；这些仍不执行完整权威重放，范围见M2-VALIDATION。
 
+M3已确认 [Core v3参数基线](../../protocol/specifications/game-core-v3.md)：后续配套读取新通用定义/规则/时间字段，验证新域摘要和精确本地评分算术，并保留v1/v2独立Fixtures。当前仅参数冻结，尚未增加M3代码；完整重放继续属于M7。
+
 ## 独立验证核心
 
 `puzzle-verifier-core` 纯 Kotlin：model/protocol/geometry/topology/state/command/replay/snap/group/tray/workspace/history/rules/progress/scoring/hashing/validation。`puzzle-verifier` 外层负责日志读取、任务及风险。Kotlin 不重复四种几何生成器、不加载图片/GPU；从权威定义重放。官方定义由可信 TS Definition Builder 生成、几何发布检查后写入 PostgreSQL。发布检查复杂几何，验证前检查结构、哈希、拓扑、初始独立组/托盘/坐标。200 图×7 预设×4 策略×1 种子=5600 定义候选；按需生成与热门预生成，复用几何而非为所有规则重复创建。
@@ -36,7 +38,7 @@ M1先落实definition/config/history/state四个基础域及基线字段范围�
 
 ## 精确评分
 
-Kt=0.7+0.6×Tref/(Tref+T)=(13Tref+7T)/(10(Tref+T))。系数万分比整数 c,r；B=N×basePerPiece。分子 B×c×r×(13Tref+7T)，分母 10000²×10×(Tref+T)。非负 HALF_UP = floor((2num+den)/(2den))；Kotlin BigInteger 与 TS BigInt 精确中间值，最后检查 Long 范围。系数为候选参数；保存参考时间、策略版本、实际时长、评分依据。撤销/允许辅助不扣分。
+Kt=0.7+0.6×Tref/(Tref+T)=(13Tref+7T)/(10(Tref+T))。系数万分比整数 c,r；B=N×basePerPiece。分子 B×c×r×(13Tref+7T)，分母 10000²×10×(Tref+T)。非负 HALF_UP = floor((2num+den)/(2den))；Kotlin BigInteger 与 TS BigInt 精确中间值，最后检查 Long 范围。M3本地系数和Tref=max(60,6N)秒已确认，运算统一毫秒单位，最后一次HALF_UP；正式参数仍需M8确认。保存参考时间、策略版本、实际时长、评分依据，未来校准须升版。撤销/允许辅助不扣分。
 
 ## 反作弊边界与审核
 

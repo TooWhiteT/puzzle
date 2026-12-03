@@ -7,7 +7,7 @@
 | M0     |     13 | DONE | 本机及远程 CI 三作业成功；32 项浏览器通过、3 项受控跳过；证据见 M0-VALIDATION                                |
 | M1     |     18 | DONE | 本机及远程CI四作业成功；Core35项/跨语言Fixtures/实际1000块逻辑基准；见M1-VALIDATION                          |
 | M2     |     20 | DONE | 本机与最终CI四作业成功；46单测/99浏览器通过及6受控skip、v1/v2三方Fixtures、1000块双环境基准；见M2-VALIDATION |
-| M3     |     20 | TODO | 未执行                                                                                                       |
+| M3     |     20 | TODO | P1–P6已确认；实现/Schema/Fixtures尚未开始                                                                    |
 | M4     |     23 | TODO | 未执行                                                                                                       |
 | M5     |     26 | TODO | 未执行                                                                                                       |
 | M6     |     26 | TODO | 未执行                                                                                                       |
@@ -58,3 +58,15 @@
 - 最终实现 `9b26df118c9636ab37a40a5fc1bc9f1626b8bb5d` 的 [GitHub Actions 47005007483](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483) 四作业全部成功；远程浏览器99 passed/6受控skip（3.4分钟）。已下载四份TS/Kotlin报告并与v1/v2独立Expected逐字段相等，原始benchmark和artifact清单已提交。M2-01–20=DONE、G2通过，累计51 DONE/219 TODO。
 - CI软件渲染基准平均19.01–60.00FPS，桌面1000全可见场景19–22FPS，未达到候选60FPS目标；本机软件环境约59–60FPS。两套原始样本并列记录，不以本机数据替代CI或物理设备验收。M4/M11仍需硬件GPU/真机/长期内存验证。
 - M3–M11未开始，核心架构未替换；已知Phaser大chunk/限定声明例外、刷新不保存等范围限制见验收报告。最终验收文档提交仅更新状态和已验证证据，使用[skip ci]，不改变实现/流水线。
+
+## 2026-12-03 · M3 参数讨论
+
+- 按用户请求核对M3任务、游戏规则、Core/Verifier、UI_UX及v1/v2真实边界，新增 [M3-PARAMETER-PROPOSAL](M3-PARAMETER-PROPOSAL.md)。本次讨论时P1–P6均待确认，随后已完整确认，见下节；本次讨论未升级协议实现。
+- 本轮仅准备切割/摆放/规则矩阵及其必需计时评分/版本配套的建议，未改产品代码。M3-01–20全部保持TODO，累计51 DONE/219 TODO。
+
+## 2026-12-03 · M3 参数确认
+
+- 用户明确回复“P1-P6全部同意”，按原建议完整确认；[确认记录](M3-PARAMETER-PROPOSAL.md)标记CONFIRMED，唯一参数基线为 [Game Core v3](../../protocol/specifications/game-core-v3.md)。
+- 已同步DECISIONS、游戏规则、Core/Verifier设计、根AGENTS/README、协议入口与M3验收引用；旧v1/v2规范/Schema/Golden不变。
+- 本次仅冻结参数与设计，没有新增产品代码、v3 Schema或Golden，未执行M3构建/测试。M3-01–20全部TODO，累计51 DONE/219 TODO；后续正式开始M3时从M3-01按基线实施。
+- 文档格式、git diff检查、相对链接、吸附/评分数值例及270项任务状态检查通过；已确认参数与原建议一致，v1/v2规范/Schema/Golden未修改。
