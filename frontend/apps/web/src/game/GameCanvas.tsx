@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { GameBridge } from '@puzzle/game-bridge';
+import type { GameBridge, GameBridgeV3 } from '@puzzle/game-bridge';
 import { GameController, PuzzleSurface } from '@puzzle/game-engine';
 import { createDemoImage } from './demo';
 import type { Point } from '@puzzle/puzzle-core';
@@ -7,15 +7,18 @@ import type { Point } from '@puzzle/puzzle-core';
 export interface ViewActions {
   zoom(factor: number): void;
   fit(): void;
+  views(views: { ghost: boolean; edges: boolean; minimap: boolean; background: string }): void;
 }
 export function GameCanvas({
   bridge,
   retry,
   onActions,
+  onReference,
 }: {
-  readonly bridge: GameBridge;
+  readonly bridge: GameBridge | GameBridgeV3;
   readonly retry: number;
   readonly onActions: (actions: ViewActions | null) => void;
+  readonly onReference?: (url: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [report, setReport] = useState({ renderer: '', atlas: '' });
@@ -31,6 +34,8 @@ export function GameCanvas({
           bridge.setPhase(phase, error);
           if (surface)
             setReport({ renderer: controller.rendererName, atlas: surface.atlas.atlas.mode });
+          if (phase === 'ready' && surface?.atlas.reference)
+            onReference?.(surface.atlas.reference.toDataURL('image/png'));
         }
       },
       async createSurface(scene, signal) {
@@ -40,6 +45,8 @@ export function GameCanvas({
           image,
           definition: bridge.definition,
           state: bridge.getState(),
+          references: bridge.config.protocolVersion === 3,
+          board: bridge.config.protocolVersion === 3 && bridge.config.playMode !== 'free',
           workerMode:
             parameters.get('worker') === 'main'
               ? 'main'
@@ -60,7 +67,11 @@ export function GameCanvas({
     const detach = bridge.attach(controller);
     if (parameters.get('test') === '1' && parameters.get('pause') === '1')
       controller.pauseRendering();
-    onActions({ zoom: (factor) => surface?.zoom(factor), fit: () => surface?.fit() });
+    onActions({
+      zoom: (factor) => surface?.zoom(factor),
+      fit: () => surface?.fit(),
+      views: (views) => surface?.setViews(views),
+    });
     void controller.mount(host.current).catch((error: unknown) => {
       if (active)
         bridge.setPhase('error', error instanceof Error ? error.message : '画面初始化失败');
@@ -68,6 +79,7 @@ export function GameCanvas({
     // Read-only geometry + real command gateway for deterministic E2E/benchmark fixtures. No setState bypass.
     const debug = {
       state: () => bridge.getState(),
+      definition: () => bridge.definition,
       snapshot: () => JSON.parse(bridge.serialize()) as unknown,
       diagnostics: () => surface?.diagnostics(),
       frames: () => surface?.frameTimes.slice() ?? [],
@@ -85,10 +97,19 @@ export function GameCanvas({
       target(id: number, offset: Point) {
         if (!surface) return null;
         const piece = surface.registry.piece(id);
+        const source = surface.screenPiece(id);
+        const anchor =
+          source && bridge.getState().tray.includes(id)
+            ? surface.tray.hit(source)?.anchor
+            : undefined;
         return css(
           surface.cameras.model.screen({
-            x: piece.origin.x + piece.localBounds.maxX / 2 + offset.x,
-            y: piece.origin.y + piece.localBounds.maxY / 2 + offset.y,
+            x:
+              (anchor?.x ??
+                piece.origin.x + (piece.localBounds.minX + piece.localBounds.maxX) / 2) + offset.x,
+            y:
+              (anchor?.y ??
+                piece.origin.y + (piece.localBounds.minY + piece.localBounds.maxY) / 2) + offset.y,
           }),
         );
       },
@@ -96,6 +117,16 @@ export function GameCanvas({
         return surface ? css(surface.cameras.model.screen(point)) : null;
       },
       command: (command: unknown) => bridge.submit(command),
+      advanceTime: (ms: number) => {
+        if (
+          'clock' in bridge &&
+          'advanceForTest' in bridge.clock &&
+          typeof bridge.clock.advanceForTest === 'function'
+        ) {
+          bridge.clock.advanceForTest(ms);
+          bridge.tick();
+        }
+      },
       fit: () => surface?.fit(),
       cancel: () => surface?.cancelInput(),
       renderer: () => controller.rendererName,
@@ -120,7 +151,7 @@ export function GameCanvas({
       detach();
       controller.dispose();
     };
-  }, [bridge, retry, onActions]);
+  }, [bridge, retry, onActions, onReference]);
   return (
     <div
       className="game-host"

@@ -11,11 +11,12 @@ import type {
   StatePatch,
 } from '@puzzle/puzzle-core';
 
-export interface RenderPort {
+export interface RenderPort<S = PuzzleState, P = StatePatch> {
   readonly revision: string | undefined;
-  sync(state: PuzzleState): void;
-  patch(patch: StatePatch): void;
+  sync(state: S): void;
+  patch(patch: P): void;
 }
+export * from './v3.js';
 export interface BridgeSelection {
   readonly groupId: number | null;
   readonly pieceId: number | null;

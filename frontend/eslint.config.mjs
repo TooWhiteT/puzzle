@@ -8,7 +8,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['scripts/benchmark-game.mjs'],
+    files: ['scripts/benchmark-game*.mjs'],
     languageOptions: {
       globals: { window: 'readonly', document: 'readonly', requestAnimationFrame: 'readonly' },
     },
@@ -65,7 +65,7 @@ export default tseslint.config(
           paths: [
             {
               name: '@puzzle/puzzle-core',
-              importNames: ['PuzzleEngine', 'GroupRegistry'],
+              importNames: ['PuzzleEngine', 'GroupRegistry', 'GameEngineV3', 'GeometryIndexV3'],
               message: 'Render replicas receive commands and patches through GameBridge.',
             },
           ],

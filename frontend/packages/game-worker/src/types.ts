@@ -1,4 +1,4 @@
-import type { PuzzleDefinition } from '@puzzle/puzzle-core';
+import type { GameDefinition } from '@puzzle/puzzle-core';
 import type { PackedRect } from './packing.js';
 
 export const STANDARD_QUALITY = Object.freeze({
@@ -21,7 +21,7 @@ export interface AtlasFrame extends PackedRect {
 }
 export interface AtlasRequest {
   readonly image: Blob;
-  readonly definition: PuzzleDefinition;
+  readonly definition: GameDefinition;
   readonly options: AtlasOptions;
 }
 export interface AtlasReply {

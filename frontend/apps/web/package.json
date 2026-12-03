@@ -1,6 +1,6 @@
 {
   "name": "@puzzle/web",
-  "version": "0.0.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,7 +16,8 @@
     "@puzzle/puzzle-core": "workspace:*",
     "@puzzle/game-engine": "workspace:*",
     "@puzzle/game-bridge": "workspace:*",
-    "zustand": "5.1.0"
+    "zustand": "5.1.0",
+    "@puzzle/game-worker": "workspace:*"
   },
   "devDependencies": {
     "@puzzle/typescript-config": "workspace:*"

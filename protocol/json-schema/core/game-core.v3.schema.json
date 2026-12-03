@@ -1,0 +1,781 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:puzzle:game-core:v3",
+  "title": "M3 Game Core v3",
+  "description": "Core readers additionally enforce derived policy, exact geometry, lifecycle and retained history invariants.",
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minX", "minY", "maxX", "maxY"],
+      "properties": {
+        "minX": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "minY": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "maxX": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "maxY": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion",
+        "hashVersion",
+        "generatorVersion",
+        "prngVersion",
+        "ruleVersion",
+        "scatterVersion",
+        "scoringVersion",
+        "imageId",
+        "imageVersion",
+        "cutStrategy",
+        "playMode",
+        "ruleMode",
+        "scatterMode",
+        "targetPieceCount",
+        "rotationEnabled",
+        "maxUndoSteps",
+        "cutSeed",
+        "scatterSeed",
+        "snapDistanceFp",
+        "referenceTimeMs",
+        "timeLimitMs"
+      ],
+      "properties": {
+        "protocolVersion": {
+          "const": 3
+        },
+        "hashVersion": {
+          "const": "jcs-sha256-v3"
+        },
+        "generatorVersion": {
+          "enum": [
+            "square-grid-v1",
+            "classic-grid-v1",
+            "template-tiling-v1",
+            "voronoi-halfplane-v1"
+          ]
+        },
+        "prngVersion": {
+          "const": "xoshiro128ss-v1"
+        },
+        "ruleVersion": {
+          "const": "rules-v1"
+        },
+        "scatterVersion": {
+          "const": "scatter-v1"
+        },
+        "scoringVersion": {
+          "const": "local-score-v1"
+        },
+        "imageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "imageVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "cutStrategy": {
+          "enum": ["square", "classic", "geometric-template", "voronoi"]
+        },
+        "playMode": {
+          "enum": ["fixed", "free", "mixed"]
+        },
+        "ruleMode": {
+          "enum": ["casual", "classic", "challenge", "expert"]
+        },
+        "scatterMode": {
+          "enum": ["random", "grid", "mixed", "tray"]
+        },
+        "targetPieceCount": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 1000
+        },
+        "rotationEnabled": {
+          "const": false
+        },
+        "maxUndoSteps": {
+          "const": 50
+        },
+        "cutSeed": {
+          "type": "string",
+          "pattern": "^(?!0{32}$)[0-9a-f]{32}$"
+        },
+        "scatterSeed": {
+          "type": "string",
+          "pattern": "^(?!0{32}$)[0-9a-f]{32}$"
+        },
+        "snapDistanceFp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        },
+        "referenceTimeMs": {
+          "type": "integer",
+          "minimum": 60000,
+          "maximum": 6000000
+        },
+        "timeLimitMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 60000,
+              "maximum": 86400000,
+              "multipleOf": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ruleMode": {
+                "const": "challenge"
+              }
+            },
+            "required": ["ruleMode"]
+          },
+          "then": {
+            "properties": {
+              "timeLimitMs": {
+                "type": "integer",
+                "minimum": 60000,
+                "maximum": 86400000,
+                "multipleOf": 1000
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "timeLimitMs": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "definition": {
+      "oneOf": [
+        {
+          "$ref": "urn:puzzle:game-core:v1#/$defs/definition"
+        },
+        {
+          "$ref": "urn:puzzle:definition:v2"
+        }
+      ]
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pieceIds", "offset", "anchored"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "pieceIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "minItems": 1,
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "offset": {
+          "$ref": "#/$defs/point"
+        },
+        "anchored": {
+          "type": "boolean"
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lastAtMs", "elapsedMs"],
+      "properties": {
+        "lastAtMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "elapsedMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upsertGroups",
+        "removedGroupIds",
+        "workspace",
+        "tray",
+        "randomState"
+      ],
+      "properties": {
+        "upsertGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "removedGroupIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "minItems": 0,
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "workspace": {
+          "$ref": "#/$defs/bounds"
+        },
+        "tray": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "minItems": 0,
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "randomState": {
+          "type": "string",
+          "pattern": "^(?!0{32}$)[0-9a-f]{32}$"
+        }
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moves", "undos", "merges", "assistance"],
+      "properties": {
+        "moves": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "undos": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "merges": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "assistance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["preview", "ghost", "edges", "minimap", "organize"],
+          "properties": {
+            "preview": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "ghost": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "edges": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "minimap": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "organize": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        }
+      }
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "atMs", "groupId", "targetOffset"],
+          "properties": {
+            "type": {
+              "const": "MOVE_GROUP"
+            },
+            "atMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "groupId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "targetOffset": {
+              "$ref": "#/$defs/point"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "atMs", "pieceId", "targetOffset"],
+          "properties": {
+            "type": {
+              "const": "PLACE_FROM_TRAY"
+            },
+            "atMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "pieceId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "targetOffset": {
+              "$ref": "#/$defs/point"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "atMs", "pieceId"],
+          "properties": {
+            "type": {
+              "const": "RETURN_TO_TRAY"
+            },
+            "atMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "pieceId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "atMs"],
+          "properties": {
+            "type": {
+              "const": "ORGANIZE_PIECES"
+            },
+            "atMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "atMs"],
+          "properties": {
+            "type": {
+              "enum": ["START", "PAUSE", "RESUME", "EXIT", "TICK", "UNDO"]
+            },
+            "atMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "atMs", "assistance"],
+          "properties": {
+            "type": {
+              "const": "USE_ASSISTANCE"
+            },
+            "atMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "assistance": {
+              "enum": ["preview", "ghost", "edges", "minimap"]
+            }
+          }
+        }
+      ]
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "sequence",
+        "status",
+        "groups",
+        "tray",
+        "workspace",
+        "randomState",
+        "clock"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "status": {
+          "enum": ["READY", "RUNNING", "PAUSED", "COMPLETED", "TIMED_OUT"]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "tray": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "minItems": 0,
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "workspace": {
+          "$ref": "#/$defs/bounds"
+        },
+        "randomState": {
+          "type": "string",
+          "pattern": "^(?!0{32}$)[0-9a-f]{32}$"
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        }
+      }
+    },
+    "historyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "command", "forwardPatch", "inversePatch"],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "command": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "atMs", "groupId", "targetOffset"],
+              "properties": {
+                "type": {
+                  "const": "MOVE_GROUP"
+                },
+                "atMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "groupId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "targetOffset": {
+                  "$ref": "#/$defs/point"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "atMs", "pieceId", "targetOffset"],
+              "properties": {
+                "type": {
+                  "const": "PLACE_FROM_TRAY"
+                },
+                "atMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "pieceId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "targetOffset": {
+                  "$ref": "#/$defs/point"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "atMs", "pieceId"],
+              "properties": {
+                "type": {
+                  "const": "RETURN_TO_TRAY"
+                },
+                "atMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "pieceId": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "atMs"],
+              "properties": {
+                "type": {
+                  "const": "ORGANIZE_PIECES"
+                },
+                "atMs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              }
+            }
+          ]
+        },
+        "forwardPatch": {
+          "$ref": "#/$defs/delta"
+        },
+        "inversePatch": {
+          "$ref": "#/$defs/delta"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion",
+        "snapshotVersion",
+        "hashVersion",
+        "configHash",
+        "definitionHash",
+        "state",
+        "statistics",
+        "history",
+        "historyHash",
+        "stateHash"
+      ],
+      "properties": {
+        "protocolVersion": {
+          "const": 3
+        },
+        "snapshotVersion": {
+          "const": 3
+        },
+        "hashVersion": {
+          "const": "jcs-sha256-v3"
+        },
+        "configHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "definitionHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "statistics": {
+          "$ref": "#/$defs/statistics"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/historyEntry"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "historyHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stateHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "statePatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion",
+        "fromRevision",
+        "revision",
+        "sequence",
+        "geometry",
+        "status",
+        "clock",
+        "statistics",
+        "progress",
+        "undoDepth"
+      ],
+      "properties": {
+        "protocolVersion": {
+          "const": 3
+        },
+        "fromRevision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/delta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": ["READY", "RUNNING", "PAUSED", "COMPLETED", "TIMED_OUT"]
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        },
+        "statistics": {
+          "$ref": "#/$defs/statistics"
+        },
+        "progress": {
+          "$ref": "#/$defs/progress"
+        },
+        "undoDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numerator", "denominator", "basisPoints", "completed"],
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 999
+        },
+        "basisPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

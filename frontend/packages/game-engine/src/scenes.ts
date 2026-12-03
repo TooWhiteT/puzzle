@@ -1,9 +1,9 @@
 import type Phaser from 'phaser';
-import type { PuzzleState, StatePatch } from '@puzzle/puzzle-core';
+import type { RenderState, RenderPatch } from '@puzzle/puzzle-core';
 
 export interface SceneSurface {
-  sync(state: PuzzleState): void;
-  patch(patch: StatePatch): void;
+  sync(state: RenderState): void;
+  patch(patch: RenderPatch): void;
   resize(width: number, height: number, dpr: number): void;
   update(time: number, delta: number): void;
   cancelInput(): void;

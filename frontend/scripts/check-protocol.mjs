@@ -112,3 +112,51 @@ assert.equal(v2Validators.snapshot({ ...v2.trace[0].snapshot, snapshotVersion: 1
 console.log(
   'Core v2 Schema passed: 15 tray checkpoints, 10 atomic patches, v1 isolation and negative DTO cases.',
 );
+
+const geometryV2 = await readJson('json-schema/core/definition.v2.schema.json');
+const v3Schema = await readJson('json-schema/core/game-core.v3.schema.json');
+coreAjv.addSchema(geometryV2);
+coreAjv.addSchema(v3Schema);
+const v3Validators = Object.fromEntries(
+  ['config', 'definition', 'command', 'snapshot', 'statePatch'].map((name) => [
+    name,
+    coreAjv.getSchema(`${v3Schema.$id}#/$defs/${name}`),
+  ]),
+);
+const v3 = await readJson('fixtures/core-v3/golden.json');
+const { GameEngineV3 } = await import('../packages/puzzle-core/dist/index.js');
+for (const d of Object.values(v3.definitions))
+  assert(v3Validators.definition(d), JSON.stringify(v3Validators.definition.errors));
+for (const c of [...v3.cases, ...v3.boundaries]) {
+  assert(v3Validators.config(c.config), JSON.stringify(v3Validators.config.errors));
+  const engine = new GameEngineV3(c.config, v3.definitions[c.config.cutStrategy], c.initial);
+  for (const frame of c.trace) {
+    assert(v3Validators.snapshot(frame.snapshot), JSON.stringify(v3Validators.snapshot.errors));
+    if (frame.command) {
+      assert(v3Validators.command(frame.command), JSON.stringify(v3Validators.command.errors));
+      const result = engine.execute(frame.command);
+      if (result.status === 'APPLIED')
+        assert(
+          v3Validators.statePatch(result.patch),
+          JSON.stringify(v3Validators.statePatch.errors),
+        );
+    }
+  }
+}
+for (const [name, value] of [
+  ['command', { type: 'UNDO', atMs: 0, extra: 1 }],
+  ['command', { type: 'REDO', atMs: 0 }],
+  ['command', { type: 'TICK', atMs: -1 }],
+  ['command', { type: 'USE_ASSISTANCE', atMs: 0, assistance: 'organize' }],
+  ['command', { type: 'MOVE_GROUP', groupId: 1, targetOffset: { x: 0.5, y: 0 }, atMs: 0 }],
+  ['config', { ...v3.cases[0].config, rotationEnabled: true }],
+  ['config', { ...v3.cases[0].config, ruleMode: 'challenge', timeLimitMs: null }],
+  ['config', { ...v3.cases[0].config, timeLimitMs: 60000 }],
+  ['snapshot', { ...v3.cases[0].trace[0].snapshot, snapshotVersion: 2 }],
+])
+  assert.equal(v3Validators[name](value), false, `v3 Schema negative ${name}`);
+assert.equal(validators.config(v3.cases[0].config), false);
+assert.equal(v2Validators.config(v3.cases[0].config), false);
+console.log(
+  'Core v3 + geometry v2 Schema passed: 48 combinations, 768 snapshots, real clock/geometry patches, negative DTOs and legacy isolation.',
+);

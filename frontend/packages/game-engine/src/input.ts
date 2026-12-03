@@ -1,4 +1,5 @@
-import type { CommandResult, Point } from '@puzzle/puzzle-core';
+import type { RenderResult, Point } from '@puzzle/puzzle-core';
+import { isPlaying } from '@puzzle/puzzle-core';
 import { ResourceScope } from './lifecycle.js';
 import type { CameraRig } from './camera.js';
 import type { RenderRegistry } from './rendering.js';
@@ -41,6 +42,7 @@ export class PointerRouter {
   #dragging = false;
   #scrolling = false;
   #enabled = true;
+  #miniDragging = false;
   #last: Point | undefined;
   #selectedTray: { readonly pieceId: number; readonly anchor: Point } | undefined;
   #pinch:
@@ -60,10 +62,11 @@ export class PointerRouter {
     readonly registry: RenderRegistry,
     readonly tray: TrayInputPort,
     readonly preview: PreviewPort,
-    readonly submit: (command: unknown) => CommandResult,
+    readonly submit: (command: unknown) => RenderResult,
     readonly onSelection: (selection: Selection) => void,
     readonly onView: () => void,
     readonly beforeGesture: () => void = () => {},
+    readonly minimap?: { hit(point: Point): boolean; pan(point: Point): void },
   ) {
     this.#scope.listen(canvas, 'pointerdown', (event) => this.down(event as PointerEvent));
     this.#scope.listen(canvas, 'pointermove', (event) => this.move(event as PointerEvent));
@@ -107,6 +110,13 @@ export class PointerRouter {
       return;
     }
     this.#last = point;
+    if (this.minimap?.hit(point)) {
+      this.#miniDragging = true;
+      this.minimap.pan(point);
+      this.onView();
+      this.phase = 'MINIMAP_PANNING';
+      return;
+    }
     if (this.cameras.inTray(point)) {
       const hit = this.tray.hit(point);
       this.#pending = {
@@ -122,9 +132,7 @@ export class PointerRouter {
     }
     const world = this.cameras.model.world(point);
     const hit =
-      event.button === 0 && this.registry.state.status === 'ACTIVE'
-        ? this.registry.hit(world)
-        : undefined;
+      event.button === 0 && isPlaying(this.registry.state) ? this.registry.hit(world) : undefined;
     const group = hit ? this.registry.groups.get(hit.groupId) : undefined;
     if (hit && group) {
       this.#selectedTray = undefined;
@@ -158,6 +166,11 @@ export class PointerRouter {
     event.preventDefault();
     const point = this.point(event);
     this.#pointers.set(event.pointerId, point);
+    if (this.#miniDragging && !this.#pinch) {
+      this.minimap?.pan(point);
+      this.onView();
+      return;
+    }
     if (this.#pinch) {
       const [a, b] = [...this.#pointers.values()];
       if (!a || !b) return;
@@ -230,6 +243,11 @@ export class PointerRouter {
     this.#pointers.delete(event.pointerId);
     if (this.canvas.hasPointerCapture(event.pointerId))
       this.canvas.releasePointerCapture(event.pointerId);
+    if (this.#miniDragging) {
+      this.#miniDragging = false;
+      this.#cancelGesture();
+      return;
+    }
     if (this.#pinch) {
       if (this.#pointers.size === 0) this.cancel();
       return;
@@ -261,7 +279,7 @@ export class PointerRouter {
     } else if (
       pending.source === 'tray' &&
       pending.pieceId !== null &&
-      this.registry.state.status === 'ACTIVE'
+      isPlaying(this.registry.state)
     ) {
       this.#selectedTray = { pieceId: pending.pieceId, anchor: pending.anchor };
       this.tray.select(pending.pieceId);
@@ -307,6 +325,7 @@ export class PointerRouter {
     }
   }
   #cancelGesture(): void {
+    this.#miniDragging = false;
     this.registry.cancelPreview();
     this.preview.hide();
     this.#pending = undefined;

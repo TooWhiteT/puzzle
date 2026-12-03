@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { PhaserPoc } from './poc/PhaserPoc';
 import { Workbench } from './game/Workbench';
+import { LegacyWorkbench } from './game/LegacyWorkbench';
 
 export function App() {
   return new URLSearchParams(location.search).get('poc') === '1' ? (
     <CompatibilityPage />
+  ) : new URLSearchParams(location.search).get('legacy') === '1' ? (
+    <LegacyWorkbench />
   ) : (
     <Workbench />
   );

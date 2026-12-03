@@ -39,7 +39,7 @@ declare global {
   }
 }
 async function ready(page: Page, query = '', pieces = 4) {
-  await page.goto(`/?test=1&pieces=${pieces}${query}`);
+  await page.goto(`/?legacy=1&test=1&pieces=${pieces}${query}`);
   await expect(page.getByTestId('game-canvas')).toHaveAttribute(
     'data-renderer',
     /^(WebGL|Canvas)$/,

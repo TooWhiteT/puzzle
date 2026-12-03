@@ -1,5 +1,5 @@
 {
   "extends": "@puzzle/typescript-config/base.json",
   "compilerOptions": { "lib": ["ES2022", "WebWorker"], "types": [] },
-  "include": ["src/atlas.worker.ts"]
+  "include": ["src/atlas.worker.ts", "src/geometry.worker.ts"]
 }

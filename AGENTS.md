@@ -1,13 +1,13 @@
 # AGENTS.md — Puzzle Platform
 
 ## 项目目标与当前状态
-本仓库目标是 V1.0 网页拼图游戏平台。M0 / M1 / M2 已通过 G0 / G1 / G2；M3–M11 未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；证据见各阶段 VALIDATION。
+本仓库目标是 V1.0 网页拼图游戏平台。M0 / M1 / M2 已通过 G0 / G1 / G2；M3正在验收，M4–M11未开始。先读 `docs/DECISIONS.md`，再读 `docs/product/PRD.md`、`docs/product/GAME_RULES.md`、`docs/milestones/ROADMAP.md`、`docs/milestones/TASKS.md`、`docs/milestones/PROGRESS.md` 与当前里程碑文件。先检查真实代码和验收记录，不重复创建；证据见各阶段 VALIDATION。
 
 M1参数已由用户确认，实施前必读 `protocol/specifications/game-core-v1.md`。切割以完整覆盖原图为硬要求，数量允许近似；不得恢复已取消的数量误差门槛或数量偏差二次确认。M1 已有真实 Core / 最小 Kotlin 兼容模块，不重复创建；最终验收状态与限制见 M1-VALIDATION / PROGRESS。
 
 M2 P1–P3亦已确认：必读 `protocol/specifications/game-core-v2.md` 和 `docs/milestones/M2-PARAMETER-PROPOSAL.md`。v2原子托盘事务显式启用，默认v1及其Schema/Golden保留；definition保持v1，禁止静默迁移或修改摘要含义。渲染固定标准预算；M3参数确认见下段。
 
-M3 P1–P6已由用户全部确认，实施前必读 `protocol/specifications/game-core-v3.md`，确认来源为 `docs/milestones/M3-PARAMETER-PROPOSAL.md`。切割/摆放/三操作/辅助矩阵/本地计时评分和v3兼容策略按该基线执行，不重复把已确认值当候选。当前只冻结参数，v3代码/Schema/Golden尚未交付，M3-01–20仍TODO；不提前实现M4存档或M7/M8正式业务。
+M3 P1–P6已由用户全部确认，实施前必读 `protocol/specifications/game-core-v3.md`，确认来源为 `docs/milestones/M3-PARAMETER-PROPOSAL.md`。切割/摆放/三操作/辅助矩阵/本地计时评分和v3兼容策略按该基线执行，不重复把已确认值当候选。M3已按基线实现，v3代码/Schema/独立Golden正在整体TESTING，未完成验收不标DONE；不提前实现M4存档或M7/M8正式业务。
 
 ## 不可违反的约束
 - 玩家端 React + TypeScript + Phaser 4；管理端独立 React+TS；服务端统一 Kotlin+Ktor、Gradle 多模块模块化单体。PostgreSQL、Exposed、Redis、云厂商 OSS、JWT+Refresh、RBAC、Docker Compose。不得擅自更换或增设独立 Node.js 后端。
@@ -28,7 +28,7 @@ M3 P1–P6已由用户全部确认，实施前必读 `protocol/specifications/ga
 - frontend：`pnpm install --frozen-lockfile`（首次生成 lock 后），`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`，`pnpm --filter @puzzle/web dev`，admin 同理。
 - backend：`./gradlew check test assemble --dependency-verification strict`、`./gradlew :app:server-bootstrap:run`；Windows 用 gradlew.bat。migration-bootstrap、Flyway 与 DB/Redis 应用适配器在 M5 创建，M0 不做 DDL。
 - Compose：`docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml up -d postgres redis mailpit`；实际环境用 config 校验。
-- 共享协议：frontend 下 `pnpm protocol:check`；含 bootstrap 与 Game Core v1/v2 Schema / TS Golden；根目录 `bash scripts/check-core-fixtures.sh` 执行两个版本 TS=Kotlin=独立预期。核心改动执行两端 Fixtures；Kotlin M1/M2 不等于 M7 完整重放。
+- 共享协议：frontend 下 `pnpm protocol:check`；含 bootstrap 与 Game Core v1/v2/v3及通用几何v2 Schema / TS Golden；根目录 `bash scripts/check-core-fixtures.sh` 执行三个版本 TS=Kotlin=独立预期。核心改动执行两端 Fixtures；Kotlin M1–M3 不等于 M7 完整重放。
 - `pnpm test:e2e`覆盖M0 POC（?poc=1）和M2真实交互；`pnpm benchmark:game`执行真实1000块场景采样。POC与正式渲染模块独立。工具链及Phaser适配器声明检查例外见ADR-005/006。
 
 ## Definition of Done

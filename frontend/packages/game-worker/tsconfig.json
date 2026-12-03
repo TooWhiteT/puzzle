@@ -2,5 +2,5 @@
   "extends": "@puzzle/typescript-config/base.json",
   "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": [] },
   "include": ["src"],
-  "exclude": ["src/atlas.worker.ts"]
+  "exclude": ["src/atlas.worker.ts", "src/geometry.worker.ts"]
 }

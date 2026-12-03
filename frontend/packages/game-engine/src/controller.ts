@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
-import type { PuzzleState, StatePatch } from '@puzzle/puzzle-core';
-import { applyStatePatch } from '@puzzle/puzzle-core';
+import type { RenderState, RenderPatch } from '@puzzle/puzzle-core';
+import { applyRenderPatch } from '@puzzle/puzzle-core';
 import { ResourceScope } from './lifecycle.js';
 import { createScenes } from './scenes.js';
 import type { SceneSurface } from './scenes.js';
@@ -18,7 +18,7 @@ export class GameController {
   #game: Phaser.Game | undefined;
   #surface: SceneSurface | undefined;
   #host: HTMLElement | undefined;
-  #state: PuzzleState | undefined;
+  #state: RenderState | undefined;
   #mounted = false;
   #disposed = false;
   #paused = false;
@@ -148,12 +148,12 @@ export class GameController {
     this.#measure();
     this.#applySize();
   }
-  sync(state: PuzzleState): void {
+  sync(state: RenderState): void {
     this.#state = state;
     this.#surface?.sync(state);
   }
-  patch(patch: StatePatch): void {
-    if (this.#state) this.#state = applyStatePatch(this.#state, patch);
+  patch(patch: RenderPatch): void {
+    if (this.#state) this.#state = applyRenderPatch(this.#state, patch);
     this.#surface?.patch(patch);
   }
   pauseRendering(): void {

@@ -1,8 +1,93 @@
 import { rasterAtlas } from './raster.js';
 import type { RasterSurface } from './raster.js';
 import type { AtlasFrame, AtlasReply, AtlasRequest } from './types.js';
+import { generateDefinitionV3 } from '@puzzle/puzzle-core';
+import type { Cut, GameDefinition } from '@puzzle/puzzle-core';
 export { STANDARD_QUALITY } from './types.js';
 export type { AtlasFrame, AtlasOptions } from './types.js';
+
+export async function prepareReference(
+  image: Blob,
+  signal: AbortSignal,
+): Promise<HTMLCanvasElement> {
+  const decoded = await mainImage(image, signal);
+  try {
+    signal.throwIfAborted();
+    const scale = Math.min(1, 2048 / Math.max(decoded.width, decoded.height));
+    const surface = canvasSurface(
+      Math.max(1, Math.floor(decoded.width * scale)),
+      Math.max(1, Math.floor(decoded.height * scale)),
+    );
+    surface.context.drawImage(decoded.image, 0, 0, surface.width, surface.height);
+    return surface.image;
+  } finally {
+    decoded.close();
+  }
+}
+export interface GeometryRequest {
+  readonly cut: Cut;
+  readonly width: number;
+  readonly height: number;
+  readonly target: number;
+  readonly seed: string;
+}
+export async function prepareDefinition(
+  request: GeometryRequest,
+  signal: AbortSignal,
+  mode: 'auto' | 'main' | 'fail' = 'auto',
+): Promise<GameDefinition> {
+  signal.throwIfAborted();
+  if (mode !== 'main' && typeof Worker !== 'undefined') {
+    try {
+      return await new Promise<GameDefinition>((resolve, reject) => {
+        const worker = new Worker(new URL('./geometry.worker.ts', import.meta.url), {
+          type: 'module',
+        });
+        const cleanup = () => {
+          worker.terminate();
+          clearTimeout(timeout);
+          signal.removeEventListener('abort', abort);
+        };
+        const abort = () => {
+          cleanup();
+          reject(new DOMException('切割任务已取消', 'AbortError'));
+        };
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('切割Worker超时'));
+        }, 30000);
+        signal.addEventListener('abort', abort, { once: true });
+        worker.onmessage = (event: MessageEvent<GameDefinition | { error: string }>) => {
+          cleanup();
+          if ('error' in event.data) reject(new Error(event.data.error));
+          else resolve(event.data);
+        };
+        worker.onerror = (event) => {
+          event.preventDefault();
+          cleanup();
+          reject(new Error('切割Worker失败'));
+        };
+        if (signal.aborted) abort();
+        else if (mode === 'fail') {
+          cleanup();
+          reject(new Error('测试切割回退'));
+        } else worker.postMessage(request);
+      });
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+  }
+  // Fallback happens before START; there is no active game clock during generation.
+  await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  signal.throwIfAborted();
+  return generateDefinitionV3(
+    request.cut,
+    request.width,
+    request.height,
+    request.target,
+    request.seed,
+  );
+}
 
 export interface PreparedAtlas {
   readonly frames: readonly AtlasFrame[];

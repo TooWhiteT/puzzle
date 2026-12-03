@@ -4,7 +4,7 @@ M1 已建立 `backend/modules/puzzle-verifier-core` 最小纯 Kotlin 模块：�
 
 M2同步增加Core v2 DTO、必填有序tray增量、配置/快照标签及v2摘要域；不可变definition继续v1，旧协议全部保留。`CoreProtocol.command(value, protocol=1)`默认仍拒绝新托盘命令，显式2才读取。v1/v2独立Fixtures都执行TS=Kotlin=Expected，M2增加2项JUnit兼容测试；这些仍不执行完整权威重放，范围见M2-VALIDATION。
 
-M3已确认 [Core v3参数基线](../../protocol/specifications/game-core-v3.md)：后续配套读取新通用定义/规则/时间字段，验证新域摘要和精确本地评分算术，并保留v1/v2独立Fixtures。当前仅参数冻结，尚未增加M3代码；完整重放继续属于M7。
+M3已确认 [Core v3参数基线](../../protocol/specifications/game-core-v3.md)：已配套读取新通用定义/规则/时间字段，验证新域摘要和精确本地评分算术，并保留v1/v2独立Fixtures。CoreProtocolV3/GeometryV2执行最小DTO/几何面积/摘要/进度与评分兼容；不复制生成器，完整重放继续属于M7。
 
 ## 独立验证核心
 

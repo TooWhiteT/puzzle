@@ -17,4 +17,6 @@
 
 游戏协议、生成器、规则、评分、哈希版本独立；不自动用某一端输出覆盖预期。Schema 只描述结构，不能代替全量语义/历史校验；普通摘要不能证明正式成绩可信。
 
-M3已确认的 [Game Core v3参数基线](specifications/game-core-v3.md) 目前是设计文档，尚无对应可执行Schema、Golden或实现；当前检查命令仍只验证已交付的v1/v2。M3需配套新增最小Kotlin协议/摘要/精确评分算术及独立预期，完整重放留M7。
+[Game Core v3参数基线](specifications/game-core-v3.md)与精确线格式共同约束M3实现，完整权威重放留M7。
+
+M3已新增通用几何definition v2、Core v3 Schema与独立Golden；[线格式](specifications/game-core-v3-wire.md)记录精确生成表、时钟和摘要。`check-core-fixtures.sh`同时执行v1/v2/v3，两端必须等于独立预期；v3并不提前实现M7完整Verifier。

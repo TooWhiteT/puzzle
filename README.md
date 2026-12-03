@@ -2,7 +2,7 @@
 
 本地优先的网页拼图游戏平台。玩家端 React + TypeScript + Phaser 4，独立 React 管理端，服务端 Kotlin + Ktor 模块化单体。
 
-**M2已完成，G2已通过本机及[真实CI](https://github.com/TooWhiteT/puzzle/actions/runs/47005007483)四作业验收。** 默认页可取放、拖动、吸附合并、50步撤销、缩放/平移及完成冻结；支持实际1000块、虚拟托盘、Worker/Canvas回退及纹理恢复。Core v2显式扩展托盘，v1保持兼容。逐项状态和证据见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 和 [M2验收报告](docs/milestones/M2-VALIDATION.md)。M3–M11仍为TODO，M0/M1验收记录保留。
+**M3完整玩法已实现，当前处于整体验收（TESTING）。** 默认页显式启用Core v3，支持四种切割、三操作、四规则、原图/幽灵参考、边缘筛选、整理、小地图、背景及本地计时评分；资源就绪后手动开始。任务状态、真实测试和环境限制见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 与 [M3验收报告](docs/milestones/M3-VALIDATION.md)。M0/M1/M2既有验收与v1/v2兼容保留；M4–M11未开始。
 
 ## 工程目录
 
@@ -20,7 +20,7 @@ frontend/
 backend/
   app/server-bootstrap     # Netty + Ktor，只有健康检查
   shared/protocol          # Bootstrap 健康 DTO
-  modules/puzzle-verifier-core # M1 最小字段/整数/PRNG/JCS/摘要兼容，不是 M7 完整重放
+  modules/puzzle-verifier-core # M1–M3 最小DTO/整数/几何面积/PRNG/JCS/摘要/评分兼容，不是 M7 完整重放
   build-logic/             # JDK、编译、JUnit、ktlint、Detekt Convention Plugin
   gradle/                  # Version Catalog、Wrapper、依赖校验
 protocol/                  # OpenAPI、JSON Schema、规范、独立预期
@@ -53,7 +53,7 @@ pnpm --filter @puzzle/web dev
 pnpm --filter @puzzle/admin dev
 ```
 
-玩家端 [localhost:5173](http://127.0.0.1:5173)，管理端 [localhost:5174](http://127.0.0.1:5174)。M2演示无需Ktor，默认目标64实际60、全托盘，创建前展示实际数；可选实际1000块。刷新不保存，不含本地图片导入、完整规则、计时或评分。M0纹理检查保留在 `/?poc=1`。
+玩家端 [localhost:5173](http://127.0.0.1:5173)，管理端 [localhost:5174](http://127.0.0.1:5174)。M3无需Ktor，默认目标64、方块实际60、自由/休闲，摆放按实际数推荐并可覆盖；创建前显示实际数量，可输入4–1000目标。挑战可在开始前设置60–86400整数秒，暂停/退出仍倒计时。刷新不保存，仅仓库样图，不含本地图片导入和正式成绩。旧M2演示保留在`/?legacy=1`。M0纹理检查保留在 `/?poc=1`。
 
 ```bash
 cd backend
@@ -72,7 +72,8 @@ pnpm protocol:check      # 独立协议 CI 命令：Spectral + Ajv + 独立预�
 pnpm exec playwright install chromium firefox webkit
 pnpm test:e2e            # 对两个生产构建运行浏览器检查
 pnpm --filter @puzzle/puzzle-core benchmark # 实际1000块逻辑采样，非渲染FPS
-pnpm benchmark:game      # build后采样1000块真实Phaser场景，原始JSON在.cache/benchmarks
+pnpm benchmark:game      # build后采样M2场景及M3四切割实际1000块双视口，原始JSON在.cache/benchmarks
+node packages/puzzle-core/bench/m3.mjs # build后四生成器/移动/恢复的1000块逻辑基准
 
 # backend 下
 ./gradlew check test assemble --dependency-verification strict
@@ -82,7 +83,7 @@ bash scripts/check-infra.sh
 bash scripts/check-core-fixtures.sh # Python独立预期 + TS实际状态 + Kotlin协议，三方必须相等
 ```
 
-`check-infra.sh` 启动开发依赖后验证真实PG查询、Redis PING和Mailpit就绪状态，保留数据卷。E2E含M0兼容性和M2真实游戏交互，移动视口为模拟。基准记录实际GPU标识；本机headless实测为SwiftShader软件渲染，不能代替物理手机/硬件GPU或M11完整验收。
+`check-infra.sh` 启动开发依赖后验证真实PG查询、Redis PING和Mailpit就绪状态，保留数据卷。E2E含M0兼容性、M2回归和M3完整规则/真实交互，移动视口为模拟。基准记录实际GPU标识；本机headless实测为SwiftShader软件渲染，不能代替物理手机/硬件GPU或M11完整验收。
 
 [GitHub Actions](https://github.com/TooWhiteT/puzzle/actions) 配置为四个作业：frontend（含协议及浏览器）、backend（含 Netty HTTP 烟测）、infrastructure（真实 Compose）、core-contract（TS=Kotlin=独立预期，保存两端报告）。验收结果以 PROGRESS 中记录的实际运行链接和提交为准。
 
@@ -90,4 +91,4 @@ bash scripts/check-core-fixtures.sh # Python独立预期 + TS实际状态 + Kotl
 
 先读 [AGENTS.md](AGENTS.md)、[DECISIONS](docs/DECISIONS.md)、[PRD](docs/product/PRD.md)、当前里程碑和相关模块 AGENTS。已确认架构与规则不变：本地图片及衍生资源不上传；TS Core 与 Kotlin Verifier 独立；Phaser 不保存权威规则；正式成绩、积分和排名由服务端定义。M0 的 POC 不提供任何游戏规则、评分、认证或正式成绩能力。
 
-工程版本、Phaser声明检查例外及范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md) / [ADR-006](docs/adr/ADR-006-m2-rendering.md)。用户确认的 [Game Core v1](protocol/specifications/game-core-v1.md)保持兼容；[v2](protocol/specifications/game-core-v2.md)增加原子托盘事务，数量仍可近似、完整覆盖优先。M3的P1–P6已全部确认，见 [Game Core v3参数基线](protocol/specifications/game-core-v3.md)；当前仅冻结设计，M3实现仍为TODO，正式开始后从M3-01实施。Kotlin完整命令重放仍在M7。
+工程版本、Phaser声明检查例外及范围见 [ADR-005](docs/adr/ADR-005-m0-toolchain.md) / [ADR-006](docs/adr/ADR-006-m2-rendering.md)。用户确认的 [Game Core v1](protocol/specifications/game-core-v1.md)保持兼容；[v2](protocol/specifications/game-core-v2.md)增加原子托盘事务，数量仍可近似、完整覆盖优先。M3的P1–P6已全部确认，见 [Game Core v3参数基线](protocol/specifications/game-core-v3.md)；M3按该基线实现，精确字段/生成表见[v3线格式](protocol/specifications/game-core-v3-wire.md)。Kotlin完整命令重放仍在M7。

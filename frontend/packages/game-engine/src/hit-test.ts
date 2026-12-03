@@ -1,5 +1,5 @@
-import type { Bounds, PieceDefinition, Point, PuzzleDefinition } from '@puzzle/puzzle-core';
-import { FP_SCALE } from '@puzzle/puzzle-core';
+import type { Bounds, PieceDefinition, Point, GameDefinition } from '@puzzle/puzzle-core';
+import { FP_SCALE, reverseSegment } from '@puzzle/puzzle-core';
 
 export const intersects = (a: Bounds, b: Bounds) =>
   a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY;
@@ -28,20 +28,64 @@ export function polygonContains(vertices: readonly Point[], point: Point): boole
 }
 export class PieceHitGeometry {
   readonly #polygons: Map<number, readonly Point[]>;
-  constructor(definition: PuzzleDefinition) {
+  readonly #paths = new Map<number, Path2D>();
+  readonly #context: CanvasRenderingContext2D | null;
+  constructor(definition: GameDefinition) {
+    this.#context =
+      typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
     const edges = new Map(definition.sharedEdges.map((edge) => [edge.id, edge]));
     this.#polygons = new Map(
-      definition.pieces.map((piece) => [
-        piece.id,
-        piece.boundary.map((reference) => {
+      definition.pieces.map((piece) => {
+        const vertices: Point[] = [];
+        const path = this.#context && typeof Path2D !== 'undefined' ? new Path2D() : undefined;
+        for (const [index, reference] of piece.boundary.entries()) {
           const edge = edges.get(reference.edgeId);
           if (!edge) throw new Error('缺少共享边');
-          return reference.reversed ? edge.end : edge.start;
-        }),
-      ]),
+          const start = reference.reversed ? edge.end : edge.start;
+          const end = reference.reversed ? edge.start : edge.end;
+          if (!index) path?.moveTo(start.x, start.y);
+          vertices.push(start);
+          if (edge.kind === 'line') path?.lineTo(end.x, end.y);
+          else
+            for (const segment of reference.reversed
+              ? [...edge.segments].reverse().map(reverseSegment)
+              : edge.segments) {
+              path?.bezierCurveTo(
+                segment.control1.x,
+                segment.control1.y,
+                segment.control2.x,
+                segment.control2.y,
+                segment.end.x,
+                segment.end.y,
+              );
+              // Node-only test fallback. Browsers use the exact Canvas cubic path above.
+              for (let i = 1; i <= 32; i++) {
+                const t = i / 32,
+                  u = 1 - t;
+                vertices.push({
+                  x:
+                    u ** 3 * segment.start.x +
+                    3 * u * u * t * segment.control1.x +
+                    3 * u * t * t * segment.control2.x +
+                    t ** 3 * segment.end.x,
+                  y:
+                    u ** 3 * segment.start.y +
+                    3 * u * u * t * segment.control1.y +
+                    3 * u * t * t * segment.control2.y +
+                    t ** 3 * segment.end.y,
+                });
+              }
+            }
+        }
+        path?.closePath();
+        if (path) this.#paths.set(piece.id, path);
+        return [piece.id, vertices];
+      }),
     );
   }
   contains(pieceId: number, point: Point): boolean {
+    const path = this.#paths.get(pieceId);
+    if (path && this.#context) return this.#context.isPointInPath(path, point.x, point.y);
     return polygonContains(this.#polygons.get(pieceId) ?? [], point);
   }
 }

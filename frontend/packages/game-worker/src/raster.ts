@@ -1,4 +1,5 @@
-import type { PuzzleDefinition } from '@puzzle/puzzle-core';
+import type { GameDefinition } from '@puzzle/puzzle-core';
+import { reverseSegment } from '@puzzle/puzzle-core';
 import { packMaxRects } from './packing.js';
 import type { AtlasFrame, AtlasOptions } from './types.js';
 
@@ -17,7 +18,7 @@ export async function rasterAtlas(
   image: CanvasImageSource,
   sourceWidth: number,
   sourceHeight: number,
-  definition: PuzzleDefinition,
+  definition: GameDefinition,
   options: AtlasOptions,
   create: (width: number, height: number) => RasterSurface,
   yieldBatch: () => Promise<void>,
@@ -73,7 +74,19 @@ export async function rasterAtlas(
         const start = reference.reversed ? edge.end : edge.start;
         const end = reference.reversed ? edge.start : edge.end;
         if (edgeIndex === 0) path.moveTo(start.x * sx, start.y * sy);
-        path.lineTo(end.x * sx, end.y * sy);
+        if (edge.kind === 'line') path.lineTo(end.x * sx, end.y * sy);
+        else
+          for (const segment of reference.reversed
+            ? [...edge.segments].reverse().map(reverseSegment)
+            : edge.segments)
+            path.bezierCurveTo(
+              segment.control1.x * sx,
+              segment.control1.y * sy,
+              segment.control2.x * sx,
+              segment.control2.y * sy,
+              segment.end.x * sx,
+              segment.end.y * sy,
+            );
       }
       path.closePath();
       const ctx = scratch.context;

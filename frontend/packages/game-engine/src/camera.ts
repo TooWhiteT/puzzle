@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { FP_SCALE } from '@puzzle/puzzle-core';
-import type { Bounds, Point, PuzzleDefinition } from '@puzzle/puzzle-core';
+import type { Bounds, Point, GameDefinition } from '@puzzle/puzzle-core';
 
 export interface Viewport {
   readonly x: number;
@@ -48,7 +48,7 @@ export class CameraModel {
   fitZoom = 1;
   viewport: Viewport = { x: 0, y: 0, width: 1, height: 1 };
   workspace: Bounds;
-  constructor(readonly definition: PuzzleDefinition) {
+  constructor(readonly definition: GameDefinition) {
     this.workspace = {
       minX: 0,
       minY: 0,
@@ -161,7 +161,7 @@ export class CameraRig {
   #first = true;
   constructor(
     readonly scene: Phaser.Scene,
-    definition: PuzzleDefinition,
+    definition: GameDefinition,
   ) {
     this.model = new CameraModel(definition);
     this.world = scene.cameras.main.setBackgroundColor('#e9eee5');

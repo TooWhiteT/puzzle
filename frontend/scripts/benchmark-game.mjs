@@ -63,7 +63,7 @@ try {
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
       const bootStart = performance.now();
-      await page.goto(`${origin}/?benchmark=1&pieces=1000&fixture=${scenario}`);
+      await page.goto(`${origin}/?legacy=1&benchmark=1&pieces=1000&fixture=${scenario}`);
       await page.getByTestId('game-canvas').locator('canvas').waitFor();
       await page.waitForFunction(() => Boolean(window.puzzleDebug?.diagnostics()), undefined, {
         timeout: 30000,

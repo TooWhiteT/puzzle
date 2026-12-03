@@ -40,3 +40,33 @@ pnpm --filter @puzzle/puzzle-core benchmark
 # 仓库根目录
 bash scripts/check-core-fixtures.sh
 ```
+
+## M3 / Core v3
+
+新局显式使用独立v3入口；v1/v2入口和Golden继续可用。参数见[确认基线](../../../protocol/specifications/game-core-v3.md)，精确字段/生成表见[线格式](../../../protocol/specifications/game-core-v3-wire.md)。
+
+```ts
+import { generateDefinitionV3, createConfigV3, GameEngineV3 } from '@puzzle/puzzle-core';
+const cutSeed = '00000001000000020000000300000004';
+const scatterSeed = '00000005000000060000000700000008';
+const definition = generateDefinitionV3('classic', 1600, 1000, 64, cutSeed);
+const config = createConfigV3(
+  {
+    imageId: 'sample',
+    imageVersion: '1',
+    cutSeed,
+    scatterSeed,
+    playMode: 'mixed',
+    ruleMode: 'classic', // 默认摆放按actual数量推荐，允许覆盖
+  },
+  definition,
+);
+const game = new GameEngineV3(config, definition);
+game.execute({ type: 'START', atMs: 0 });
+game.execute({ type: 'TICK', atMs: 1000 });
+// 其余命令同样必须带显式逻辑毫秒；Core没有Date或DOM。
+```
+
+四切割、三操作、四规则及整理/锁定/计时均在Core；Phaser只消费definition和PatchV3。几何为空的时钟补丁不能取消拖动。`getSummary()`仅返回进度/统计/时钟/本地单局分数，不包含每帧全量拼块。完成冻结；正式成绩、存储与网络不在本包。
+
+`node bench/m3.mjs`在build后执行实际1000块四种生成/移动/历史恢复基准，原始JSON输出`.cache/benchmarks/core-m3.json`；不等同渲染或M7重放基准。

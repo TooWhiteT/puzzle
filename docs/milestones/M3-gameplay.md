@@ -10,7 +10,7 @@ M1、M2。先检查前置验收和 PROGRESS，不重复已有实现。
 
 ## Scope & references
 
-GAME_RULES、PUZZLE_CORE、PHASER_ENGINE；先读根 AGENTS 与 docs/DECISIONS.md。P1–P6已由用户完整确认，唯一参数基线为 [Game Core v3](../../protocol/specifications/game-core-v3.md)，确认记录见M3-PARAMETER-PROPOSAL。参数确认不等于实现完成，20项任务仍TODO。
+GAME_RULES、PUZZLE_CORE、PHASER_ENGINE；先读根 AGENTS 与 docs/DECISIONS.md。P1–P6已由用户完整确认，唯一参数基线为 [Game Core v3](../../protocol/specifications/game-core-v3.md)，确认记录见M3-PARAMETER-PROPOSAL。实现依据v3线格式，逐项验收状态见TASKS和M3-VALIDATION。
 
 ## Out of Scope
 
@@ -20,26 +20,26 @@ GAME_RULES、PUZZLE_CORE、PHASER_ENGINE；先读根 AGENTS 与 docs/DECISIONS.m
 
 | 任务编号 | 开发任务                    | 初始状态 |
 | -------- | --------------------------- | -------- |
-| M3-01    | 经典凹凸贝塞尔切割生成器    | TODO     |
-| M3-02    | 七巧板式几何模板生成器      | TODO     |
-| M3-03    | 受约束 Voronoi 多边形生成器 | TODO     |
-| M3-04    | 几何完整性验证器            | TODO     |
-| M3-05    | 四种初始碎片摆放策略        | TODO     |
-| M3-06    | 固定拼图板模式              | TODO     |
-| M3-07    | 混合拼图模式                | TODO     |
-| M3-08    | 休闲模式规则                | TODO     |
-| M3-09    | 经典模式规则                | TODO     |
-| M3-10    | 挑战模式连续倒计时          | TODO     |
-| M3-11    | 专家模式规则                | TODO     |
-| M3-12    | 原图预览                    | TODO     |
-| M3-13    | 幽灵参考图                  | TODO     |
-| M3-14    | 边缘碎片筛选                | TODO     |
-| M3-15    | 碎片自动整理                | TODO     |
-| M3-16    | 拼图桌背景切换              | TODO     |
-| M3-17    | 全局小地图                  | TODO     |
-| M3-18    | 游戏统计及本地单局评分      | TODO     |
-| M3-19    | 游戏暂停、完成、超时状态机  | TODO     |
-| M3-20    | 完整玩法测试矩阵            | TODO     |
+| M3-01    | 经典凹凸贝塞尔切割生成器    | TESTING  |
+| M3-02    | 七巧板式几何模板生成器      | TESTING  |
+| M3-03    | 受约束 Voronoi 多边形生成器 | TESTING  |
+| M3-04    | 几何完整性验证器            | TESTING  |
+| M3-05    | 四种初始碎片摆放策略        | TESTING  |
+| M3-06    | 固定拼图板模式              | TESTING  |
+| M3-07    | 混合拼图模式                | TESTING  |
+| M3-08    | 休闲模式规则                | TESTING  |
+| M3-09    | 经典模式规则                | TESTING  |
+| M3-10    | 挑战模式连续倒计时          | TESTING  |
+| M3-11    | 专家模式规则                | TESTING  |
+| M3-12    | 原图预览                    | TESTING  |
+| M3-13    | 幽灵参考图                  | TESTING  |
+| M3-14    | 边缘碎片筛选                | TESTING  |
+| M3-15    | 碎片自动整理                | TESTING  |
+| M3-16    | 拼图桌背景切换              | TESTING  |
+| M3-17    | 全局小地图                  | TESTING  |
+| M3-18    | 游戏统计及本地单局评分      | TESTING  |
+| M3-19    | 游戏暂停、完成、超时状态机  | TESTING  |
+| M3-20    | 完整玩法测试矩阵            | TESTING  |
 
 ## Deliverables
 
@@ -59,6 +59,6 @@ GAME_RULES、PUZZLE_CORE、PHASER_ENGINE；先读根 AGENTS 与 docs/DECISIONS.m
 
 ## Completion Report
 
-- 状态：TODO；尚无代码或测试结果。
+- 状态：TESTING；切割/规则/辅助/状态机已实现，正在执行完整门禁；未验收不标DONE。
 - 验收门禁：G2；建议版本：v0.3.0。
 - 完成后补充变更文件、实际命令、输出摘要、未解决问题及验收证据，更新 TASKS/PROGRESS。

@@ -104,5 +104,11 @@ fun main(args: Array<String>) {
         Files.createDirectories(output.parent)
         Files.writeString(output, CanonicalJson.encode(report) + "\n")
     }
-    println("Kotlin v1 + v2 = Expected: minimal protocol/hash compatibility; M7 command replay is not implemented.")
+    val gameplayFixture = loadFixture(repository, "core-v3")
+    val gameplay = gameplayReport(gameplayFixture)
+    check(gameplay == gameplayFixture.getValue("expected")) { "Kotlin v3 must equal independent Expected" }
+    Files.writeString(repository.resolve(".cache/fixtures/kotlin-v3.json"), CanonicalJson.encode(gameplay) + "\n")
+    println(
+        "Kotlin v1 + v2 + v3 = Expected: minimal protocol/hash compatibility; M7 command replay is not implemented.",
+    )
 }

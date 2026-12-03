@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { FP_SCALE } from '@puzzle/puzzle-core';
-import type { Point, PuzzleDefinition } from '@puzzle/puzzle-core';
+import type { Point, GameDefinition } from '@puzzle/puzzle-core';
 import type { TextureAtlasManager } from './atlas-manager.js';
 import type { CameraRig } from './camera.js';
 import type { PreviewPort, TrayInputPort } from './input.js';
@@ -25,7 +25,7 @@ export class TrayRenderer implements TrayInputPort {
     readonly scene: Phaser.Scene,
     readonly cameras: CameraRig,
     readonly atlas: TextureAtlasManager,
-    definition: PuzzleDefinition,
+    definition: GameDefinition,
   ) {
     this.#pieces = new Map(definition.pieces.map((piece) => [piece.id, piece]));
     this.#background = scene.add.graphics();
@@ -165,12 +165,13 @@ export class TrayRenderer implements TrayInputPort {
   screen(pieceId: number): Point | undefined {
     const slot = this.#slots.get(pieceId);
     const { tray, dpr } = this.cameras.layout;
-    return slot
-      ? {
-          x: tray.x + (slot.left + slot.width / 2) * dpr,
-          y: tray.y + (slot.top + slot.height / 2) * dpr,
-        }
-      : undefined;
+    if (!slot) return undefined;
+    const left = Math.max(0, slot.left),
+      right = Math.min(tray.width / dpr, slot.left + slot.width);
+    const top = Math.max(this.header, slot.top),
+      bottom = Math.min(tray.height / dpr, slot.top + slot.height);
+    if (right <= left || bottom <= top) return undefined;
+    return { x: tray.x + ((left + right) / 2) * dpr, y: tray.y + ((top + bottom) / 2) * dpr };
   }
   dispose(): void {
     this.#background.destroy();
@@ -186,7 +187,7 @@ export class DragPreview implements PreviewPort {
     readonly scene: Phaser.Scene,
     readonly cameras: CameraRig,
     readonly atlas: TextureAtlasManager,
-    definition: PuzzleDefinition,
+    definition: GameDefinition,
   ) {
     this.#pieces = new Map(definition.pieces.map((piece) => [piece.id, piece]));
   }

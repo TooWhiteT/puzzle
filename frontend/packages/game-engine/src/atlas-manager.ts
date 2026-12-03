@@ -9,6 +9,7 @@ export class TextureAtlasManager {
   constructor(
     readonly scene: Phaser.Scene,
     readonly atlas: PreparedAtlas,
+    readonly reference?: HTMLCanvasElement,
   ) {
     this.#frames = new Map(atlas.frames.map((frame) => [frame.id, frame]));
     try {
@@ -19,6 +20,11 @@ export class TextureAtlasManager {
         if (!texture) throw new Error('图集注册失败');
         for (const frame of atlas.frames.filter((item) => item.page === pageId))
           texture.add(String(frame.id), 0, frame.x, frame.y, frame.width, frame.height);
+        texture.refresh();
+      }
+      if (reference) {
+        const texture = scene.textures.addCanvas('puzzle-reference', reference);
+        if (!texture) throw new Error('参考图注册失败');
         texture.refresh();
       }
     } catch (error) {
@@ -42,6 +48,8 @@ export class TextureAtlasManager {
       const texture = this.scene.textures.get(key) as Phaser.Textures.CanvasTexture;
       texture.refresh();
     }
+    if (this.reference)
+      (this.scene.textures.get('puzzle-reference') as Phaser.Textures.CanvasTexture).refresh();
   }
   dispose(): void {
     if (this.#disposed) return;
@@ -49,6 +57,11 @@ export class TextureAtlasManager {
     for (const key of this.#keys)
       if (this.scene.textures.exists(key)) this.scene.textures.remove(key);
     this.atlas.dispose();
+    if (this.reference) {
+      if (this.scene.textures.exists('puzzle-reference'))
+        this.scene.textures.remove('puzzle-reference');
+      this.reference.width = this.reference.height = 1;
+    }
     this.#frames.clear();
   }
 }

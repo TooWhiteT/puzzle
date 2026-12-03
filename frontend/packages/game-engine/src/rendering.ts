@@ -1,13 +1,13 @@
 import type Phaser from 'phaser';
-import { FP_SCALE, applyStatePatch } from '@puzzle/puzzle-core';
+import { FP_SCALE, applyRenderPatch } from '@puzzle/puzzle-core';
 import type {
   Bounds,
   PieceDefinition,
-  PieceGroup,
+  GroupV3,
   Point,
-  PuzzleDefinition,
-  PuzzleState,
-  StatePatch,
+  GameDefinition,
+  RenderState,
+  RenderPatch,
 } from '@puzzle/puzzle-core';
 import type { TextureAtlasManager } from './atlas-manager.js';
 import type { CameraRig } from './camera.js';
@@ -45,7 +45,7 @@ export class GroupRenderer {
   offset: Point;
   bounds: Bounds;
   constructor(
-    public group: PieceGroup,
+    public group: GroupV3,
     readonly images: readonly { piece: PieceDefinition; image: Phaser.GameObjects.Image }[],
     readonly renderer: PieceRenderer,
     readonly depth: number,
@@ -86,7 +86,7 @@ export class GroupRenderer {
       if (item) this.renderer.position(item.image, item.piece, offset);
     }
   }
-  update(group: PieceGroup): void {
+  update(group: GroupV3): void {
     const dx = group.offset.x - this.group.offset.x;
     const dy = group.offset.y - this.group.offset.y;
     this.bounds = {
@@ -122,15 +122,16 @@ export class RenderRegistry {
   readonly index = new SpatialIndex();
   readonly hitGeometry: PieceHitGeometry;
   readonly pieceRenderer: PieceRenderer;
-  #state: PuzzleState;
+  #state: RenderState;
   #depth = 0;
   #dirty = true;
+  #edgesOnly = false;
   constructor(
     readonly scene: Phaser.Scene,
-    readonly definition: PuzzleDefinition,
+    readonly definition: GameDefinition,
     readonly atlas: TextureAtlasManager,
     readonly cameras: CameraRig,
-    state: PuzzleState,
+    state: RenderState,
   ) {
     this.#pieces = new Map(definition.pieces.map((piece) => [piece.id, piece]));
     this.hitGeometry = new PieceHitGeometry(definition);
@@ -138,11 +139,23 @@ export class RenderRegistry {
     this.#state = state;
     this.sync(state);
   }
-  get state(): PuzzleState {
+  get state(): RenderState {
     return this.#state;
   }
   get imageCount(): number {
     return this.#images.size;
+  }
+  setEdgesOnly(enabled: boolean): void {
+    this.#edgesOnly = enabled;
+    this.#dirty = true;
+  }
+  shown(group: GroupV3): boolean {
+    return (
+      !this.#edgesOnly ||
+      group.anchored ||
+      group.pieceIds.length > 1 ||
+      this.piece(group.pieceIds[0] ?? 0).isBorderPiece
+    );
   }
   piece(id: number): PieceDefinition {
     const piece = this.#pieces.get(id);
@@ -154,7 +167,7 @@ export class RenderRegistry {
     this.groups.delete(id);
     this.index.remove(id);
   }
-  #upsert(group: PieceGroup): void {
+  #upsert(group: GroupV3): void {
     if (group.pieceIds.length === 1 && this.#state.tray.includes(group.pieceIds[0] ?? 0)) return;
     const items = group.pieceIds.map((id) => {
       const piece = this.piece(id);
@@ -169,7 +182,7 @@ export class RenderRegistry {
     this.groups.set(group.id, record);
     this.index.set(group.id, record.bounds);
   }
-  sync(state: PuzzleState): void {
+  sync(state: RenderState): void {
     for (const id of [...this.groups.keys()]) this.#remove(id);
     this.#state = state;
     for (const [id, image] of this.#images)
@@ -181,8 +194,12 @@ export class RenderRegistry {
     this.cameras.model.workspace = state.workspace;
     this.#dirty = true;
   }
-  patch(patch: StatePatch): void {
-    const state = applyStatePatch(this.#state, patch);
+  patch(patch: RenderPatch): void {
+    const state = applyRenderPatch(this.#state, patch);
+    if (!patch.geometry) {
+      this.#state = state;
+      return;
+    }
     const reusable = new Set<number>();
     for (const group of patch.geometry.upsertGroups) {
       const current = this.groups.get(group.id);
@@ -236,7 +253,7 @@ export class RenderRegistry {
       .map((id) => this.groups.get(id))
       .filter((group) => group !== undefined)
       .sort((a, b) => b.root.depth - a.root.depth);
-    for (const group of candidates)
+    for (const group of candidates.filter((g) => !g.group.anchored && this.shown(g.group)))
       for (const { piece } of [...group.images].reverse())
         if (
           this.hitGeometry.contains(piece.id, {
@@ -259,7 +276,7 @@ export class RenderRegistry {
       maxY: visible.maxY + margin,
     };
     for (const group of this.groups.values()) {
-      const shown = intersects(group.currentBounds(), buffered);
+      const shown = this.shown(group.group) && intersects(group.currentBounds(), buffered);
       group.root.setVisible(shown);
       if (group.container && group.images.length > 16 && this.definition.actualPieceCount > 256)
         for (const { image, piece } of group.images)

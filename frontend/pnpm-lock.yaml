@@ -84,6 +84,9 @@ importers:
       '@puzzle/game-engine':
         specifier: workspace:*
         version: link:../../packages/game-engine
+      '@puzzle/game-worker':
+        specifier: workspace:*
+        version: link:../../packages/game-worker
       '@puzzle/puzzle-core':
         specifier: workspace:*
         version: link:../../packages/puzzle-core

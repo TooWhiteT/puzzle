@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:puzzle:definition:v2",
+  "title": "M3 shared line and cubic geometry v2",
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minX", "minY", "maxX", "maxY"],
+      "properties": {
+        "minX": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "minY": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "maxX": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        },
+        "maxY": {
+          "type": "integer",
+          "minimum": -16777216,
+          "maximum": 16777216
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "control1", "control2", "end"],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/point"
+        },
+        "control1": {
+          "$ref": "#/$defs/point"
+        },
+        "control2": {
+          "$ref": "#/$defs/point"
+        },
+        "end": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pieceA", "pieceB", "start", "end", "kind"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "pieceA": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "pieceB": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start": {
+          "$ref": "#/$defs/point"
+        },
+        "end": {
+          "$ref": "#/$defs/point"
+        },
+        "kind": {
+          "const": "line"
+        }
+      }
+    },
+    "cubic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "pieceA",
+        "pieceB",
+        "start",
+        "end",
+        "kind",
+        "segments"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "pieceA": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "pieceB": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start": {
+          "$ref": "#/$defs/point"
+        },
+        "end": {
+          "$ref": "#/$defs/point"
+        },
+        "kind": {
+          "const": "cubic"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        }
+      }
+    },
+    "piece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "origin",
+        "localBounds",
+        "area2",
+        "boundary",
+        "neighborIds",
+        "isBorderPiece"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "origin": {
+          "$ref": "#/$defs/point"
+        },
+        "localBounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "area2": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+        },
+        "boundary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["edgeId", "reversed"],
+            "properties": {
+              "edgeId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8000
+              },
+              "reversed": {
+                "type": "boolean"
+              }
+            }
+          },
+          "minItems": 3,
+          "maxItems": 8000
+        },
+        "neighborIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "minItems": 0,
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "isBorderPiece": {
+          "type": "boolean"
+        }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion",
+        "hashVersion",
+        "generatorVersion",
+        "logicalWidth",
+        "logicalHeight",
+        "targetPieceCount",
+        "actualPieceCount",
+        "rows",
+        "columns",
+        "pieces",
+        "sharedEdges",
+        "generation",
+        "definitionHash"
+      ],
+      "properties": {
+        "protocolVersion": {
+          "const": 2
+        },
+        "hashVersion": {
+          "const": "jcs-sha256-v2"
+        },
+        "generatorVersion": {
+          "enum": [
+            "classic-grid-v1",
+            "template-tiling-v1",
+            "voronoi-halfplane-v1"
+          ]
+        },
+        "logicalWidth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "logicalHeight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "targetPieceCount": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 1000
+        },
+        "actualPieceCount": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 1000
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "pieces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/piece"
+          },
+          "minItems": 4,
+          "maxItems": 1000
+        },
+        "sharedEdges": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/line"
+              },
+              {
+                "$ref": "#/$defs/cubic"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8000
+        },
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cutSeed", "perturbationBps", "templateIds"],
+          "properties": {
+            "cutSeed": {
+              "type": "string",
+              "pattern": "^(?!0{32}$)[0-9a-f]{32}$"
+            },
+            "perturbationBps": {
+              "enum": [0, 1250, 2500]
+            },
+            "templateIds": {
+              "type": "array",
+              "items": {
+                "enum": [4, 6, 7]
+              },
+              "minItems": 0,
+              "maxItems": 250
+            }
+          }
+        },
+        "definitionHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/definition"
+}
