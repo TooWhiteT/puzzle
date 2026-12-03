@@ -1,0 +1,60 @@
+{
+  "run": "https://github.com/TooWhiteT/puzzle/actions/runs/47030127765",
+  "headSha": "c636b04eb1ef3c906a050df9399631dac0ae7456",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 143992648210,
+      "name": "infrastructure",
+      "conclusion": "success",
+      "html_url": "https://github.com/TooWhiteT/puzzle/actions/runs/47030127765/job/143992648210"
+    },
+    {
+      "id": 143992648531,
+      "name": "core-contract",
+      "conclusion": "success",
+      "html_url": "https://github.com/TooWhiteT/puzzle/actions/runs/47030127765/job/143992648531"
+    },
+    {
+      "id": 143992648562,
+      "name": "frontend",
+      "conclusion": "success",
+      "html_url": "https://github.com/TooWhiteT/puzzle/actions/runs/47030127765/job/143992648562"
+    },
+    {
+      "id": 143992648901,
+      "name": "backend",
+      "conclusion": "success",
+      "html_url": "https://github.com/TooWhiteT/puzzle/actions/runs/47030127765/job/143992648901"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15683647948,
+      "name": "rendering-benchmark",
+      "size_in_bytes": 3313225,
+      "digest": "sha256:42bad91d51f9acc24f67a33d58b33568e3516959722e03b8ec90df7d07c4025a"
+    },
+    {
+      "id": 15684015142,
+      "name": "core-fixture-reports",
+      "size_in_bytes": 70972,
+      "digest": "sha256:b73f7d7f39fd55065ee376216ce2085446adbb17d8b6df4a7e47c78a5ba1a21e"
+    }
+  ],
+  "fixtureReportsVerified": [
+    "kotlin-v2.json",
+    "kotlin-v3.json",
+    "kotlin.json",
+    "typescript-v2.json",
+    "typescript-v3.json",
+    "typescript.json"
+  ],
+  "threeVersionsEqualIndependentExpected": true,
+  "browserPassed": 152,
+  "browserControlledSkipped": 13,
+  "geometryDefinitions": 8,
+  "v3Snapshots": 785,
+  "scoreVectors": 80,
+  "downloadedArtifactDigestsVerified": true
+}

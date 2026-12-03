@@ -2,7 +2,7 @@
 
 本地优先的网页拼图游戏平台。玩家端 React + TypeScript + Phaser 4，独立 React 管理端，服务端 Kotlin + Ktor 模块化单体。
 
-**M3完整玩法已实现，当前处于整体验收（TESTING）。** 默认页显式启用Core v3，支持四种切割、三操作、四规则、原图/幽灵参考、边缘筛选、整理、小地图、背景及本地计时评分；资源就绪后手动开始。任务状态、真实测试和环境限制见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 与 [M3验收报告](docs/milestones/M3-VALIDATION.md)。M0/M1/M2既有验收与v1/v2兼容保留；M4–M11未开始。
+**M3已完成，功能G2已通过本机及[真实CI](https://github.com/TooWhiteT/puzzle/actions/runs/47030127765)四作业验收。** 默认页显式启用Core v3，支持四种切割、三操作、四规则、原图/幽灵参考、边缘筛选、整理、小地图、背景及本地计时评分；资源就绪后手动开始。任务状态、真实测试和环境限制见 [TASKS](docs/milestones/TASKS.md)、[PROGRESS](docs/milestones/PROGRESS.md) 与 [M3验收报告](docs/milestones/M3-VALIDATION.md)。M0/M1/M2既有验收与v1/v2兼容保留；M4–M11未开始。 1000块软件渲染仍有性能差距，PC60FPS/真机目标尚未认证，实测与限制见验收报告。
 
 ## 工程目录
 

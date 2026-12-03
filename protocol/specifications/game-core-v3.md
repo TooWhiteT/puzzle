@@ -2,7 +2,7 @@
 
 确认日期：2026-12-03（Asia/Shanghai）。状态：**CONFIRMED**。用户明确回复“P1-P6全部同意”，按原建议完整确认，无额外修改。确认过程保留在 [M3参数确认记录](../../docs/milestones/M3-PARAMETER-PROPOSAL.md)。本文件为M3唯一参数基线。
 
-M3正在按本基线实施，精确字段/曲线/模板表见 [v3线格式](game-core-v3-wire.md)，验收证据见M3-VALIDATION。已实现的 [v1](game-core-v1.md) / [v2](game-core-v2.md) 规范和预期继续保留，不能把参数确认视为跨语言验证已通过。
+M3已按本基线实现并通过功能验收，精确字段/曲线/模板表见 [v3线格式](game-core-v3-wire.md)，验收证据见M3-VALIDATION。已实现的 [v1](game-core-v1.md) / [v2](game-core-v2.md) 规范和预期继续保留，不能把参数确认视为跨语言验证已通过。
 
 ## 沿用的已确认约束
 

@@ -1,6 +1,6 @@
 # M3 实际验收记录
 
-日期：2026-12-03（Asia/Shanghai）。状态：TESTING，尚未标DONE。按用户完整确认的 [Core v3参数](../../protocol/specifications/game-core-v3.md)实施；精确字段/模板/曲线表见 [线格式](../../protocol/specifications/game-core-v3-wire.md) / [ADR-007](../adr/ADR-007-m3-gameplay-v3.md)。M4–M11未实施。
+日期：2026-12-03（Asia/Shanghai）。状态：**DONE**，M3-01–20功能验收完成；[真实CI](https://github.com/TooWhiteT/puzzle/actions/runs/47030127765)四作业成功。实现提交`c636b04eb1ef3c906a050df9399631dac0ae7456`。按用户完整确认的 [Core v3参数](../../protocol/specifications/game-core-v3.md)实施；精确字段/模板/曲线表见 [线格式](../../protocol/specifications/game-core-v3-wire.md) / [ADR-007](../adr/ADR-007-m3-gameplay-v3.md)。M4–M11未实施。
 
 ## 已完成范围
 
@@ -32,16 +32,16 @@ React仅订阅摘要，不存每帧拼块数组；Phaser不持有Core规则实�
 
 环境：macOS arm64 / Node24.11.1 / pnpm9.5.0 / JDK21.0.5 / Gradle8.14.3，依赖锁和strict verification保留。浏览器使用仓库缓存的Playwright1.65.2目标引擎。
 
-| 真实命令                                                                                                                 | 当前结果                                                                                                                              |
-| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install --offline --frozen-lockfile`                                                                               | 成功；锁文件不变且无需下载；新增的只是web→既有game-worker工作区引用                                                                   |
-| `pnpm check`                                                                                                             | 成功；格式/ESLint/类型/119项Vitest/协议/两个生产构建                                                                                  |
-| `./gradlew check test assemble :modules:puzzle-verifier-core:fixtureReport --dependency-verification strict --no-daemon` | 成功；Kotlin10项及既有Ktor4项，Detekt/ktlint/编译通过                                                                                 |
-| `bash scripts/check-core-fixtures.sh`                                                                                    | 成功；v1/v2/v3完整门禁及最终六份报告逐字段等于独立Expected                                                                            |
-| `pnpm test:e2e`                                                                                                          | 成功；165项中152通过/13受控跳过，含Chromium原生48组合；其余四浏览器配置执行各切割/规则代表场景。9项受控GPU扩展跳过、4项重复48矩阵跳过 |
-| `node packages/puzzle-core/bench/m3.mjs`                                                                                 | 成功；每种实际1000块、生成5次、移动100次及保留21步恢复5次；原始报告见下表                                                             |
+| 真实命令                                                                                                                 | 当前结果                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm install --offline --frozen-lockfile`                                                                               | 成功；锁文件不变且无需下载；新增的只是web→既有game-worker工作区引用                                                                                                |
+| `pnpm check`                                                                                                             | 成功；格式/ESLint/类型/119项Vitest/协议/两个生产构建                                                                                                               |
+| `./gradlew check test assemble :modules:puzzle-verifier-core:fixtureReport --dependency-verification strict --no-daemon` | 成功；Kotlin10项及既有Ktor4项，Detekt/ktlint/编译通过                                                                                                              |
+| `bash scripts/check-core-fixtures.sh`                                                                                    | 成功；v1/v2/v3完整门禁及最终六份报告逐字段等于独立Expected                                                                                                         |
+| `pnpm test:e2e`                                                                                                          | 成功；165项中152通过/13受控跳过，含Chromium原生48组合；其余四浏览器配置执行各切割/规则代表场景。9项受控GPU扩展跳过、4项重复48矩阵跳过                              |
+| `node packages/puzzle-core/bench/m3.mjs`                                                                                 | 成功；每种实际1000块、生成5次、移动100次及保留21步恢复5次；原始报告见下表                                                                                          |
 | `node scripts/benchmark-game.mjs` / `benchmark-game-v3.mjs`                                                              | 成功；M2八场景及M3四切割×双视口，每场景300帧；M3每例实际1000块均可见，图集16MiB                                                                                    |
-| GitHub Actions四作业                                                                                                     | 待推送最终实现并等待真实结果                                                                                                          |
+| GitHub Actions四作业                                                                                                     | 成功；[GitHub Actions 47030127765](https://github.com/TooWhiteT/puzzle/actions/runs/47030127765)四作业全部成功，含152浏览器通过/13受控skip、三版本契约及双环境基准 |
 
 独立预期来源为Python Fraction/整数/手工事务，非TS导出：8个完整几何（含T4/T6/T7、正向凹凸与高位种子双镜像）、48组合768快照，4个截止/整理边界17快照，合计785快照、80评分。TS真实执行命令、比较全部快照和补丁副本；Kotlin读取新DTO/精确面积/摘要/进度/评分。v1/v2原规范、Schema、Golden及实现继续通过，未被覆盖。
 
@@ -71,16 +71,31 @@ React仅订阅摘要，不存每帧拼块数组；Phaser不持有Core规则实�
 
 原始报告：[M3最终采样](evidence/M3-rendering-benchmark-local.json)、[首次采样](evidence/M3-rendering-before-minimap-local.json)、[M2回归](evidence/M3-m2-regression-benchmark-local.json)。各场景warmup1秒，至少300个真实Phaser更新帧，记录所有原始间隔、GPU/CPU和预算；不关闭运行时钟、不用空场景替代实际纹理。M3每例1000块/1000可见纹理/1页16MiB；DPR移动上限1.5。
 
-| 切割 | 桌面平均FPS / P95帧ms | 移动模拟平均FPS / P95帧ms |
-|---|---|---|
-| square | 39.79 / 33.30 | 60.06 / 17.40 |
-| classic | 46.17 / 24.60 | 60.01 / 17.50 |
-| template | 38.22 / 28.90 | 59.88 / 17.50 |
-| voronoi | 43.54 / 27.20 | 60.03 / 17.50 |
+| 切割     | 桌面平均FPS / P95帧ms | 移动模拟平均FPS / P95帧ms |
+| -------- | --------------------- | ------------------------- |
+| square   | 39.79 / 33.30         | 60.06 / 17.40             |
+| classic  | 46.17 / 24.60         | 60.01 / 17.50             |
+| template | 38.22 / 28.90         | 59.88 / 17.50             |
+| voronoi  | 43.54 / 27.20         | 60.03 / 17.50             |
 
 真实GPU为ANGLE/Vulkan SwiftShader软件设备；移动为Pixel7模拟，**不能据此认定PC60FPS或真机性能已达标**。M3验收为完整功能、跨语言一致及实际基准建立/执行；候选性能差距继续由M4真机/动态画质和M11专项验证，未伪造通过。
 
 GPU恢复后的实际合成像素断言与截图：[桌面](evidence/M3-complete-desktop.png)、[移动](evidence/M3-complete-mobile.png)。
+
+## 远程最终证据
+
+[CI清单](evidence/M3-ci-evidence.json)绑定上述精确实现提交，四作业全部成功；制品ZIP的SHA-256已与GitHub返回的摘要核对。下载的六份TS/Kotlin报告分别与v1/v2/v3独立Expected逐字段相等。远程浏览器152通过/13受控skip，与本机一致。
+
+原始 [M3渲染](evidence/M3-rendering-benchmark-ci.json)、[M3逻辑](evidence/M3-core-benchmark-ci.json)、[M2回归](evidence/M3-m2-regression-benchmark-ci.json)均由成功CI制品下载，不由本机数据替代。
+
+| 切割               | CI桌面平均FPS / P95帧ms | CI移动模拟平均FPS / P95帧ms | CI生成P50 / P95 ms |
+| ------------------ | ----------------------- | --------------------------- | ------------------ |
+| square             | 13.88 / 138.60          | 31.26 / 35.70               | 33.13 / 58.14      |
+| classic            | 13.34 / 140.40          | 29.48 / 36.20               | 447.36 / 460.54    |
+| geometric-template | 10.51 / 184.70          | 22.61 / 46.60               | 549.46 / 562.29    |
+| voronoi            | 13.40 / 81.10           | 26.62 / 40.00               | 1222.16 / 1234.28  |
+
+CI运行于Ubuntu容器及SwiftShader Subzero软件设备，全部8例实际1000可见纹理、至少300帧、图集16MiB。候选PC60FPS及移动最低30FPS没有全面达到；本阶段只验收完整功能、协议一致及基准建立/执行。剩余性能瓶颈尚未确定，需M4/M11进一步剖析及硬件/真机验证，不把差距解释为目标已通过。
 
 ## 范围与遗留
 
@@ -88,6 +103,6 @@ GPU恢复后的实际合成像素断言与截图：[桌面](evidence/M3-complete
 - 评分仅本地单局，无积分/排行榜/正式成绩；M7完整权威重放和M8正式时间/结算尚未开发。
 - 真实headless GPU标识与原始帧间隔必须随报告保留；软件渲染和移动模拟不能替代物理手机/硬件GPU、合成器延迟或M11完整性能门禁。
 - Phaser约1.37MB未压缩chunk告警与受限声明检查例外沿用ADR-005/006，未为消除告警更换技术。
-- 无未确认的核心技术或产品参数变更。最终门禁通过前任务保持TESTING。
+- 无未确认的核心技术或产品参数变更。本阶段功能无已知P0阻断；候选性能差距明确保留，不能据此发布性能达标结论。
 
 下一阶段建议：按M4先实现本地资源/IndexedDB与存档恢复，包括50步历史/RNG和挑战原截止信息；坚持本地图片及衍生资源不上传，再做真机性能和动态画质。此处只列建议，不实施M4。
