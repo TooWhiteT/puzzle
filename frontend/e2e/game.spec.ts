@@ -7,6 +7,10 @@ interface Debug {
   point(id: number): Point | null;
   target(id: number, offset: Point): Point | null;
   project(point: Point): Point | null;
+  frames(): readonly number[];
+  resetFrames(): void;
+  pauseRendering(): void;
+  resumeRendering(): void;
   diagnostics(): {
     readonly attempts: number;
     readonly cameras: number;
@@ -195,6 +199,25 @@ test('M2 camera controls and React rerenders keep the same canvas and core revis
   await page.getByRole('combobox', { name: '目标片数' }).selectOption('1000');
   await expect(canvas).toHaveAttribute('data-identity', 'original');
   expect(await state(page)).toEqual(initial);
+});
+
+test('M2 preserves render pause requested before asynchronous mounting and resumes input', async ({
+  page,
+}) => {
+  await ready(page, '&fixture=desktop&pause=1');
+  const initial = await state(page);
+  await page.evaluate(() => window.puzzleDebug.resetFrames());
+  await dragPiece(page, 1, { x: 300 * 256, y: -180 * 256 });
+  await page.waitForTimeout(100);
+  expect(await state(page)).toEqual(initial);
+  expect(await page.evaluate(() => window.puzzleDebug.frames().length)).toBeLessThanOrEqual(1);
+  await page.evaluate(() => window.puzzleDebug.resumeRendering());
+  await dragPiece(page, 1, { x: 300 * 256, y: -180 * 256 });
+  await expect(page.getByTestId('sequence')).toHaveText('1');
+  await page.evaluate(() => window.puzzleDebug.pauseRendering());
+  const paused = await state(page);
+  await dragPiece(page, 3, { x: 300 * 256, y: 180 * 256 });
+  expect(await state(page)).toEqual(paused);
 });
 
 test('M2 virtualizes a 1000-piece tray and routes wheel events without changing core state', async ({

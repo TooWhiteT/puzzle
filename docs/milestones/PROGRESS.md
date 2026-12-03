@@ -6,7 +6,7 @@
 | ------ | -----: | ------- | ----------------------------------------------------------------------------------- |
 | M0     |     13 | DONE    | 本机及远程 CI 三作业成功；32 项浏览器通过、3 项受控跳过；证据见 M0-VALIDATION       |
 | M1     |     18 | DONE    | 本机及远程CI四作业成功；Core35项/跨语言Fixtures/实际1000块逻辑基准；见M1-VALIDATION |
-| M2     |     20 | TESTING | 本机构建/46单测/94浏览器通过及6受控skip、v1/v2三方Fixtures、1000块基准；远程待验收  |
+| M2     |     20 | TESTING | 本机构建/46单测/99浏览器通过及6受控skip、v1/v2三方Fixtures、1000块基准；远程待验收  |
 | M3     |     20 | TODO    | 未执行                                                                              |
 | M4     |     23 | TODO    | 未执行                                                                              |
 | M5     |     26 | TODO    | 未执行                                                                              |
@@ -53,6 +53,6 @@
 
 - 用户逐项确认P1–P3；先补齐Core v2托盘事务/正逆有序tray/摘要域，并同步Kotlin最小协议、v2 Schema及独立Python Golden，v1预期不变。跨语言实际执行两个版本 `TS = Kotlin = Expected`；没有提前实现M7重放。
 - 按M2-01–19接入GameController/Scenes、Worker/MaxRects/动态裁剪、共享图集与恢复、Image/扁平组/Registry、三Camera、空间哈希与成员精确命中、单次release命令、虚拟托盘、Bridge/Zustand摘要和React工作台、可取消动画及资源销毁。
-- 实际命令：frozen install、`pnpm check`成功（46测试/两个生产构建/Schema），严格Gradle check/test/assemble成功（Verifier7+既有Ktor4），完整E2E 94 passed/6受控skip/0 failed；收尾移动布局/回退复验6/6。Scope与逐任务映射见 [M2-VALIDATION](M2-VALIDATION.md)。
+- 实际命令：frozen install、`pnpm check`成功（46测试/两个生产构建/Schema），严格Gradle check/test/assemble成功（Verifier7+既有Ktor4），完整E2E 99 passed/6受控skip/0 failed；收尾移动布局/回退复验6/6。Scope与逐任务映射见 [M2-VALIDATION](M2-VALIDATION.md)。
 - M2-20：实际25×40=1000块，分散/重叠/999块组拖动/托盘×桌面/移动模拟，8×300真实帧间隔。SwiftShader软件渲染平均58.91–60.05FPS，P95 16.8–17.6ms，图集1页16MiB、托盘池20/7。原始数据已提交；不冒充硬件GPU、手机真机、最终显示延迟或M11长期内存验收。
 - 当前20项保留TESTING，待实际远程四作业验证；M3–M11未开始，核心架构未替换。已知限制包括Phaser大chunk警告/限定声明检查例外、刷新不保存和后续阶段功能缺口，详见验收报告。

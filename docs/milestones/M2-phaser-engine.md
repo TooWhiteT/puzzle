@@ -59,6 +59,6 @@ PHASER_ENGINE、PUZZLE_CORE、UI_UX；先读根 AGENTS 与 docs/DECISIONS.md。
 
 ## Completion Report
 
-- 状态：TESTING；本机46单测、94浏览器通过/6受控skip、严格Gradle构建及v1/v2三方Fixtures成功；1000块渲染基准已执行。远程CI待验收，未标DONE。
+- 状态：TESTING；本机46单测、99浏览器通过/6受控skip、严格Gradle构建及v1/v2三方Fixtures成功；1000块渲染基准已执行。远程CI待验收，未标DONE。
 - 验收门禁：G2；建议版本：v0.2.0。
 - 逐任务实现/命令/实测/限制见 [M2-VALIDATION](M2-VALIDATION.md)，参数和工程选择见M2-PARAMETER-PROPOSAL / ADR-006；TASKS/PROGRESS已同步，M3–M11未开始。

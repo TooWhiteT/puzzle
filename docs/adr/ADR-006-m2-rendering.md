@@ -22,6 +22,8 @@ M0发现的两个Phaser上游声明错误仍存在，因此game-engine与web同�
 
 ## 命令、视图和验收范围
 
+渲染暂停标志跨异步挂载和GPU恢复保持；Context Lost期间resumeRendering仍禁用输入。该暂停只控制渲染，不定义M3游戏时钟。
+
 GameBridge独占PuzzleEngine，渲染收到StatePatch，revision断档同步快照。Zustand仅有summary、trayCount、phase/error、selection及selectionSize。指针预览只改渲染对象，释放提交一次MOVE/PLACE/RETURN；取消、失焦、第二指、resize或外部补丁均丢弃未提交预览。托盘横竖滚动只保留可见项和overscan对象池；空洞精确命中按成员多边形处理。
 
 1000块基准使用真正25×40定义和1000张裁剪Frame，覆盖分散/重叠/999块组拖动/1000块托盘。实际Phaser update间隔与handler到下一次Scene.update分别记录；后者不等于浏览器最终显示延迟。移动视口模拟不等于物理真机，30分钟内存趋势、M4真机/动态画质及M11完整性能门禁留在原阶段。

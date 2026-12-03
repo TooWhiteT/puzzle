@@ -22,6 +22,7 @@ export class GameController {
   #mounted = false;
   #disposed = false;
   #paused = false;
+  #contextLost = false;
   #size = { width: 1, height: 1, dpr: 1 };
   constructor(readonly options: ControllerOptions) {}
   get canvas(): HTMLCanvasElement | undefined {
@@ -53,6 +54,10 @@ export class GameController {
         this.#surface = surface;
         this.#applySize();
         if (this.#state) surface.sync(this.#state);
+        if (this.#paused) {
+          surface.setInputEnabled(false);
+          this.#game?.loop.sleep();
+        }
         this.options.onPhase('ready');
       },
       failed: (error: unknown) =>
@@ -98,14 +103,20 @@ export class GameController {
       if (document.hidden) this.#surface?.cancelInput();
     });
     this.#scope.listen(game.canvas, 'webglcontextlost', () => {
+      this.#contextLost = true;
       this.#surface?.setInputEnabled(false);
       this.options.onPhase('context-lost');
     });
     const restore = () => {
       if (this.#disposed) return;
       try {
+        this.#contextLost = false;
         this.#surface?.recover();
         if (this.#state) this.#surface?.sync(this.#state);
+        if (this.#paused) {
+          this.#surface?.setInputEnabled(false);
+          this.#game?.loop.sleep();
+        }
         this.options.onPhase('restored');
       } catch {
         this.options.onPhase('error', '图形恢复失败，逻辑状态仍保留，请重新载入画面。');
@@ -153,7 +164,7 @@ export class GameController {
   resumeRendering(): void {
     if (this.#disposed) return;
     this.#paused = false;
-    this.#surface?.setInputEnabled(true);
+    this.#surface?.setInputEnabled(!this.#contextLost);
     this.#game?.loop.wake();
   }
   get paused(): boolean {

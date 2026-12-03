@@ -4,28 +4,28 @@
 
 ## 实际范围与任务证据
 
-| 任务  | 实现                                                                        | 实际验证                                                               |
-| ----- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| M2-01 | game-engine/GameController：单Game、lazy import、ResizeObserver、取消与销毁 | 生命周期单测；StrictMode、20次真实卸载重建，Canvas始终≤1，Core历史保留 |
-| M2-02 | BootScene→PuzzleScene，异步surface中止/错误清理                             | 所有五浏览器配置真实启动、重新挂载                                     |
-| M2-03 | Blob输入、Worker解码/转移Bitmap、AbortSignal与主线程16块分片回退            | Worker、失败Worker、Canvas回退及离线交互                               |
-| M2-04 | 由共享边构造Path2D裁剪；逻辑offset/frame独立于图像像素                      | 完成4块真实样图；合成器截图中窗口像素与源色对照                        |
-| M2-05 | 确定排序、不旋转MaxRects多页、预算拒绝                                      | 1000矩形多页无重叠/越界/遗漏，40组固定seed属性样本                     |
-| M2-06 | TextureAtlasManager共享页/Frame、CPU恢复、最后释放页                        | 真实注册和采样、Context Loss恢复、20次重建                             |
-| M2-07 | 单块Image，裁剪padding与逻辑锚点                                            | 桌面/托盘取出、最终拼合像素                                            |
-| M2-08 | 多块扁平Container，合并/拆分复用Image                                       | 拖动、吸附合并、UNDO、999块组基准                                      |
-| M2-09 | RenderRegistry管理ID、渲染副本、空间索引、可见性                            | 真实组/托盘对象数量和精确空洞命中；1000块诊断                          |
-| M2-10 | World/Tray/Overlay隔离，锚点缩放、平移、边界、fit/focus接口                 | Camera单测，五配置20次resize/orientation不重建、不改变Core             |
-| M2-11 | DOM PointerRouter鼠标、触摸、pinch、取消与失焦                              | 原生鼠标/触摸tap；Chromium原生双指取消待提交拖动                       |
-| M2-12 | 空间哈希候选、成员多边形精确命中、z序                                       | 负坐标、边界、组空洞单测与L形组E2E                                     |
-| M2-13 | 拖动只改视图，释放一次MOVE/PLACE/RETURN                                     | 历史/sequence/attempts断言；取消、blur、第二指不提交                   |
-| M2-14 | StatePatch增量应用，断档全量resync                                          | Core副本逐条对照，Bridge断档/同步失败单测                              |
-| M2-15 | 虚拟托盘/对象池/共享图集/跨区预览                                           | 实际1000托盘、滚动不改Core，池20（桌面）/7（移动模拟）                 |
-| M2-16 | Bridge独占Core，Zustand仅低频摘要/选择/阶段                                 | summary字段集合断言；无每帧全量React状态；dispose拒绝命令              |
-| M2-17 | React工作台、目标/实际数预览、新局、撤销/返回/视图/帮助                     | React重渲染同Canvas/同revision；默认目标64实际60，1000实际1000         |
-| M2-18 | 权威先提交、120ms可取消反馈，完成冻结提示                                   | 完成后UNDO禁用/新命令拒绝、真实完成图像                                |
-| M2-19 | Bitmap/Worker/BlobURL/监听器/纹理/Container资源所有权                       | 单测LIFO/幂等释放；20次重建、恢复后继续取放/撤销                       |
-| M2-20 | 实际1000块四场景×两视口，原始帧间隔与诊断                                   | 8×300样本；见下表及原始JSON                                            |
+| 任务  | 实现                                                                        | 实际验证                                                                                    |
+| ----- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| M2-01 | game-engine/GameController：单Game、lazy import、ResizeObserver、取消与销毁 | 生命周期单测；异步挂载前暂停/恢复、StrictMode、20次真实卸载重建，Canvas始终≤1，Core历史保留 |
+| M2-02 | BootScene→PuzzleScene，异步surface中止/错误清理                             | 所有五浏览器配置真实启动、重新挂载                                                          |
+| M2-03 | Blob输入、Worker解码/转移Bitmap、AbortSignal与主线程16块分片回退            | Worker、失败Worker、Canvas回退及离线交互                                                    |
+| M2-04 | 由共享边构造Path2D裁剪；逻辑offset/frame独立于图像像素                      | 完成4块真实样图；合成器截图中窗口像素与源色对照                                             |
+| M2-05 | 确定排序、不旋转MaxRects多页、预算拒绝                                      | 1000矩形多页无重叠/越界/遗漏，40组固定seed属性样本                                          |
+| M2-06 | TextureAtlasManager共享页/Frame、CPU恢复、最后释放页                        | 真实注册和采样、Context Loss恢复、20次重建                                                  |
+| M2-07 | 单块Image，裁剪padding与逻辑锚点                                            | 桌面/托盘取出、最终拼合像素                                                                 |
+| M2-08 | 多块扁平Container，合并/拆分复用Image                                       | 拖动、吸附合并、UNDO、999块组基准                                                           |
+| M2-09 | RenderRegistry管理ID、渲染副本、空间索引、可见性                            | 真实组/托盘对象数量和精确空洞命中；1000块诊断                                               |
+| M2-10 | World/Tray/Overlay隔离，锚点缩放、平移、边界、fit/focus接口                 | Camera单测，五配置20次resize/orientation不重建、不改变Core                                  |
+| M2-11 | DOM PointerRouter鼠标、触摸、pinch、取消与失焦                              | 原生鼠标/触摸tap；Chromium原生双指取消待提交拖动                                            |
+| M2-12 | 空间哈希候选、成员多边形精确命中、z序                                       | 负坐标、边界、组空洞单测与L形组E2E                                                          |
+| M2-13 | 拖动只改视图，释放一次MOVE/PLACE/RETURN                                     | 历史/sequence/attempts断言；取消、blur、第二指不提交                                        |
+| M2-14 | StatePatch增量应用，断档全量resync                                          | Core副本逐条对照，Bridge断档/同步失败单测                                                   |
+| M2-15 | 虚拟托盘/对象池/共享图集/跨区预览                                           | 实际1000托盘、滚动不改Core，池20（桌面）/7（移动模拟）                                      |
+| M2-16 | Bridge独占Core，Zustand仅低频摘要/选择/阶段                                 | summary字段集合断言；无每帧全量React状态；dispose拒绝命令                                   |
+| M2-17 | React工作台、目标/实际数预览、新局、撤销/返回/视图/帮助                     | React重渲染同Canvas/同revision；默认目标64实际60，1000实际1000                              |
+| M2-18 | 权威先提交、120ms可取消反馈，完成冻结提示                                   | 完成后UNDO禁用/新命令拒绝、真实完成图像                                                     |
+| M2-19 | Bitmap/Worker/BlobURL/监听器/纹理/Container资源所有权                       | 单测LIFO/幂等释放；20次重建、恢复后继续取放/撤销                                            |
+| M2-20 | 实际1000块四场景×两视口，原始帧间隔与诊断                                   | 8×300样本；见下表及原始JSON                                                                 |
 
 托盘核心前置随M2补齐：Core v2新命令、正逆tray增量、精确顺序UNDO、50条历史跨恢复、完成冻结；v1输入默认值和行为保留。无M3四种切割/完整操作规则/计时评分，亦无M4上传、存档、动态画质或M7权威重放。
 
@@ -54,7 +54,7 @@ git diff --check
 - Vitest：9文件、46项通过，其中Core39项（既有35+v2新增4）、Engine3、Worker2、Bridge1、M0回归1。v2新增测试覆盖原子取放/合并/顺序UNDO、非法/混合版本/篡改历史、完成冻结、60次交替取放后恢复并撤销保留50条。
 - `pnpm protocol:check`：Spectral无warn/error；bootstrap及v1保留；v2的15快照检查点与10个原子StatePatch通过Schema，额外校验非法DTO、混合版本和v1拒绝新命令。
 - `check-core-fixtures.sh`：Python独立核验已提交预期，TS真实执行并比较完整快照/增量副本，Kotlin独立计算摘要；v1和v2均明确 `TS = Kotlin = Expected`。Kotlin7项JUnit兼容测试及既有Ktor4项全部成功，无失败/skip；静态检查/打包及严格依赖验证成功。
-- 浏览器完整矩阵：Chromium、Firefox、WebKit、Pixel7 Chromium模拟、iPhone13 WebKit模拟；100项中94 passed、6 skipped、0 failed，42.1s。6个受控skip是M0/M2两个主动GPU丢失测试各跳过非Chromium三配置；其余功能在全部五配置实际执行。双指CDP路径限Chromium，其余配置执行原生tap而不宣称双指覆盖。
+- 浏览器完整矩阵：Chromium、Firefox、WebKit、Pixel7 Chromium模拟、iPhone13 WebKit模拟；105项中99 passed、6 skipped、0 failed，42.7s。6个受控skip是M0/M2两个主动GPU丢失测试各跳过非Chromium三配置；其余功能在全部五配置实际执行。双指CDP路径限Chromium，其余配置执行原生tap而不宣称双指覆盖。
 - Web/admin真实生产构建成功；Phaser独立懒加载chunk仍有>500kB警告（约1.368MB minified /357kB gzip）。它不阻断构建，也不通过改警告阈值隐藏；后续按实际加载/设备表现再优化。
 
 ## Core v1/v2 三方范围
@@ -92,9 +92,11 @@ FPS按 `1000/原始间隔均值` 计算，P95按升序nearest-rank；这里是�
 - 完成像素检查先做fullPage截图时发生视口/投影时序抖动：先等待两帧并验证真实Canvas合成器图像，随后保存全页截图；源窗口RGBA=[245,223,165,255]，容差4，未放宽断言。
 - Phaser销毁在RAF休眠时会延迟；用公开step刷新销毁并释放context，20次重建保留同一Core历史。Bridge同步失败提示不会被成功逻辑提交的摘要覆盖。
 
+- 收尾补齐异步挂载前pauseRendering的持久暂停标志；恢复GPU时保留渲染暂停、Context Lost期间resume不启用输入。五配置新增真实暂停/恢复用例，最终本机完整矩阵99 passed/6受控skip。
+
 ## 远程与遗留
 
-远程CI待当前实现推送后实际核验。CI保持frontend/backend/infrastructure/core-contract四作业，新增1000块软件渲染基准和截图artifact；不以性能候选值作未经设备确认的硬门禁。
+首轮实现 `5656fd62aaa7fed8f654e3cb00c03c3df88c85c8` 的 [CI 46935182414](https://github.com/TooWhiteT/puzzle/actions/runs/46935182414) 四作业全部成功；收尾暂停边界修复待最终提交的远程复验。CI保持frontend/backend/infrastructure/core-contract四作业，新增1000块软件渲染基准和截图artifact；不以性能候选值作未经设备确认的硬门禁。
 
 没有已知P0阻断。本阶段不交付本地图片导入/持久化、完整48组合、计时/评分/正式成绩；刷新演示会丢失本局，界面已明确提示。Phaser声明的两处上游错误仍以限定适配器skipLibCheck例外处理，详见ADR-005/006。
 

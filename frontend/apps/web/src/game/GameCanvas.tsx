@@ -58,6 +58,8 @@ export function GameCanvas({
       },
     });
     const detach = bridge.attach(controller);
+    if (parameters.get('test') === '1' && parameters.get('pause') === '1')
+      controller.pauseRendering();
     onActions({ zoom: (factor) => surface?.zoom(factor), fit: () => surface?.fit() });
     void controller.mount(host.current).catch((error: unknown) => {
       if (active)
@@ -97,6 +99,8 @@ export function GameCanvas({
       fit: () => surface?.fit(),
       cancel: () => surface?.cancelInput(),
       renderer: () => controller.rendererName,
+      pauseRendering: () => controller.pauseRendering(),
+      resumeRendering: () => controller.resumeRendering(),
     };
     const css = (point: Point) => {
       const canvas = controller.canvas;
